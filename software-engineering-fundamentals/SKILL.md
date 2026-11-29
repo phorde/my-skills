@@ -1,0 +1,34 @@
+---
+name: software-engineering-fundamentals
+description: Core software engineering invariants across backend, frontend, CLI, and systems code. Enforces high cohesion/low coupling, pure domain cores with explicit I/O shells, strict boundary validation, idempotency, state machines, structured errors, and balanced testing pyramids. Use alongside deep-modules and api-and-interface-design.
+---
+
+# Software Engineering Fundamentals
+
+Apply durable engineering principles before coding or refactoring across Python, TypeScript/Bun, SQL, and shell tooling.
+
+## 1. Architecture, Cohesion & Dependency Direction
+
+- **Functional Core, Imperative Shell:** Keep business rules, parsers, state transitions, and pricing/clinical logic in pure, deterministic functions; push filesystem, network, clocks, and DB side effects to narrow outer adapters.
+- **High Cohesion, Low Coupling:** Group code that changes together (`module` per capability, not `controllers/` + `helpers/` scatter). Keep module surfaces small and deep (`../deep-modules/SKILL.md`).
+- **One Direction of Dependencies:** Domain code must never import transport frameworks (`FastAPI`, `NextRequest`) or CLI parsers.
+
+## 2. Correctness, Boundaries & Failure Modes
+
+- **Validate Once at Trust Boundaries:** Parse untrusted inputs (HTTP payloads, webhooks, CLI flags, env vars, third-party JSON, Markdown frontmatter) into typed schemas (`zod`, `pydantic`, `dataclass`); trust validated types internally.
+- **Fail Loudly, Never Silently:** Preserve stack traces/context (`raise ... from exc`), avoid empty `catch`/`except: pass`, and return explicit typed errors or exit codes at boundaries.
+- **Explicit State Machines over Boolean Soup:** Replace combinations like `isLoading && !isError && isDone` with a single discriminated state (`"idle" | "running" | "healthy" | "rolled_back" | "failed"`).
+- **Idempotency & Concurrency Guards:** Protect shared filesystem/DB mutations with atomic `tempfile + fsync + os.replace`, file locks (`fcntl.flock`), unique DB constraints, or idempotency keys rather than TOCTOU check-then-act sequences.
+
+## 3. Code Hygiene & Dependency Discipline
+
+- **Single Logic Source:** Parameterize variants via lookup tables or shared helpers instead of copy-pasted `if/elif` branches.
+- **Minimize External Dependencies:** Standard libraries (`sqlite3`, `fcntl`, `hashlib`, `node:crypto`) beat fragile thin npm/PyPI packages, especially on ARM64 Linux servers.
+- **Observability by Default:** Emit structured, redacted logs and health endpoints reporting real state (not hardcoded `ok`); never log tokens, cookies, or PHI.
+
+## 4. Testing Pyramid & Refactoring Discipline
+
+- **Unit Tests (Fast, Deterministic):** Cover pure logic, edge cases, invariants, and error branches.
+- **Integration Tests (Real Boundaries):** Exercise real SQLite/Postgres queries, subprocess CLI exit codes, HTTP handlers, and atomic lock/rollback behavior instead of tautological mocks.
+- **Minimal E2E / Smoke Gates:** Verify critical end-to-end user journeys before release; run full typecheck, test suite, and build cleanly without relaxed assertions.
+- Cross-link `../simplify/SKILL.md` before shipping and `../verification-planning/SKILL.md` for non-trivial verification plans.

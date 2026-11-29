@@ -40,11 +40,13 @@ If neither file exists: Continue to Step 2 (Initialize).
 3. **Run codemap.mjs init** (`scripts/codemap.mjs` is relative to this skill's base directory — the host prints it as `Base directory for this skill`):
 
 ```bash
-node scripts/codemap.mjs init \
+bun "<skill-dir>/scripts/codemap.mjs" init \
   --root ./ \
   --include "src/**/*.ts" \
   --exclude "**/*.test.ts" --exclude "dist/**" --exclude "node_modules/**"
 ```
+
+*(Note: `node` also works identically if `bun` is unavailable.)*
 
 This creates:
 - `.slim/codemap.json` - File and folder hashes for change detection
@@ -57,7 +59,7 @@ This creates:
 1. **Run codemap.mjs changes** to see what changed:
 
 ```bash
-node scripts/codemap.mjs changes \
+bun "<skill-dir>/scripts/codemap.mjs" changes \
   --root ./
 ```
 
@@ -67,11 +69,11 @@ node scripts/codemap.mjs changes \
    - Modified files
    - Affected folders
 
-3. **Only update affected codemaps** - Spawn one fixer per affected folder to update its `codemap.md`.
+3. **Only update affected codemaps** - Spawn one subagent per affected folder to update its `codemap.md`.
 4. **Run update** to save new state:
 
 ```bash
-node scripts/codemap.mjs update \
+bun "<skill-dir>/scripts/codemap.mjs" update \
   --root ./
 ```
 
@@ -85,7 +87,7 @@ Once all specific directories are mapped, the Orchestrator must create or update
 
 ### Step 5: Register Codemap in AGENTS.md
 
-**OpenCode auto-loads `AGENTS.md` into agent context on every session.** To ensure agents automatically discover and use the codemap, update (or create) `AGENTS.md` at the repo root:
+**Coding harnesses (OpenCode, Codex, Claude Code, Antigravity) auto-load `AGENTS.md` into session context.** To help agents discover and use the codemap, update (or create) `AGENTS.md` at the repo root:
 
 1. If `AGENTS.md` already exists and already contains a `## Repository Map` section, **skip this step** - the reference is already set up.
 2. If `AGENTS.md` exists but has no `## Repository Map` section, **append** the section below.

@@ -17,27 +17,27 @@ Accessibility is not a polish step — it's a legal requirement in many jurisdic
 - When triaging axe-core or pa11y findings
 - When remediating verified accessibility violations
 
-**Do NOT use** for building new UI components from scratch; use `frontend-ui-engineering` for construction guidance. Do not use for backend-only changes, CLIs, or library code with no UI output.
+**Do NOT use** for building new UI components from scratch; use `../frontend-ui-ux/SKILL.md` for construction guidance. Do not use for backend-only changes, CLIs, or library code with no UI output.
 
 ## Workflow
 
 ### Phase 1: Route New UI Work
 
-For component construction, interaction patterns, and focus-management guidance, use `../ui-primitive-composition/SKILL.md`. Do not restate that skill here. Return to this workflow once an interface exists and needs auditing or remediation.
+For component construction, interaction patterns, and focus-management guidance, use `../frontend-ui-ux/SKILL.md`. Do not restate that skill here. Return to this workflow once an interface exists and needs auditing or remediation.
 
 ### Phase 2: Run Automated Audit
 
-Execute accessibility checks in this order:
+Execute accessibility checks in this order (`bunx` works wherever Bun is installed; fallback `npx`):
 
 ```bash
 # axe-core rules through pinned @axe-core/cli (the axe-core package ships no CLI)
-npx --yes @axe-core/cli@4.13.0 http://localhost:3000 --exit
+bunx --yes @axe-core/cli@4.13.0 http://localhost:3000 --exit
 
-# Keep the JSON for the accessibility-auditor
-npx --yes @axe-core/cli@4.13.0 http://localhost:3000 --dir ./a11y-reports --save axe.json
+# Keep the JSON for follow-up inspection
+bunx --yes @axe-core/cli@4.13.0 http://localhost:3000 --dir ./a11y-reports --save axe.json
 
 # Pinned pa11y for HTML validation (WCAG2AA rules via HTML_CodeSniffer)
-npx --yes pa11y@9.1.1 http://localhost:3000
+bunx --yes pa11y@9.1.1 http://localhost:3000
 ```
 
 For a combined report, resolve [scripts/audit-a11y.sh](scripts/audit-a11y.sh) relative to this skill's directory, then run `bash "<absolute-skill-directory>/scripts/audit-a11y.sh" url <url> --json`. Replace `<absolute-skill-directory>` with the absolute path to the directory containing this loaded `SKILL.md`; a plugin or per-skill install may place it outside the project being audited. It runs both pinned tools, records their status and versions, and fails rather than reporting a clean result when either tool does not produce a valid report.
@@ -114,7 +114,7 @@ Apply the accessibility checklist (`references/shared/accessibility-checklist.md
 ## See Also
 
 - `references/shared/accessibility-checklist.md` — Quick reference for WCAG 2.2 AA
-- `../ui-primitive-composition/SKILL.md` — Building accessible components from the start
+- `../frontend-ui-ux/SKILL.md` — Building accessible components from the start
 
 ## Verification
 

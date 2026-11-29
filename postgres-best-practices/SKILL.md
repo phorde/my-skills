@@ -44,7 +44,6 @@ Read individual rule files for detailed explanations and SQL examples:
 ```
 references/query-missing-indexes.md
 references/query-partial-indexes.md
-references/_sections.md
 ```
 
 Each rule file contains:
@@ -54,6 +53,11 @@ Each rule file contains:
 - Optional EXPLAIN output or metrics
 - Additional context and references
 - Supabase-specific notes (when applicable)
+
+## Related Skills
+
+- `../database-fundamentals/SKILL.md` — Normalization, ACID, indexing theory, SQLite WAL/FTS5, and backup verification.
+- `../database-migrations/SKILL.md` — Zero-downtime DDL expand-and-contract patterns.
 
 ## References
 

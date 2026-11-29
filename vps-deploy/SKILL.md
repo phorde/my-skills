@@ -1,89 +1,46 @@
 ---
 name: vps-deploy
-description: Canonical deployment and production lifecycle engine on VPS marvin (ARM64). Use whenever deploying, updating, onboarding, checking health, or rolling back any web application or microservice on the VPS. Enforces GitOps push-to-deploy, native ARM64 compilation, GHCR immutable artifacts, Caddy reverse-proxy routing, and the official `deploy` CLI.
+description: Canonical deployment and production lifecycle engine on VPS marvin (ARM64). Use whenever deploying, updating, onboarding, checking health, or rolling back any web application or microservice on the VPS. Enforces GitOps push-to-deploy, native ARM64 compilation, immutable GHCR @sha256 digests, Tailnet-first Caddy routing, and the official `deploy` CLI.
 ---
 
 # VPS Deployment & Production Lifecycle Engine
 
-Universal runbook and operating procedure for application deployment on VPS `marvin` (`phorde.com.br`).
-
----
+Canonical runbook and operating interface for application deployment on VPS `marvin` (`phorde.com.br`).
 
 ## 1. Architectural Invariants (Non-Negotiable)
 
-1. **VPS is for Running, NOT Compiling:** Heavy compilation, Docker builds, and testing run on GitHub Actions native ARM64 runners (`ubuntu-24.04-arm`). Never run raw `docker build` of production images on the VPS.
-2. **Localhost Binding Only:** All application containers must bind strictly to `127.0.0.1:<port>:<container-port>`. Never expose `0.0.0.0` or raw ports publicly. Caddy handles TLS termination, HTTP/2, HTTP/3, and reverse-proxying.
-3. **No Heavy PaaS Panels:** Do not install Dokploy, Coolify, Portainer, or CapRover. The system is declarative, lightweight, and managed via Docker Compose + `deploy` CLI.
-4. **Any-Device Git Push to Deploy:** Deploys are cloud-driven. A `git push origin main` from ANY device (VPS, laptop, desktop, GitHub web) automatically triggers the deployment.
-5. **3-Layer Health-Gate & Atomic Rollback:** Every deploy must verify Container Health -> Loopback HTTP (`127.0.0.1:<port>`) -> Public HTTPS TLS. If any layer fails within 60s, the engine automatically rolls back to the previous stable release.
+1. **VPS Runs, CI Compiles:** Heavy compilation, Docker builds, and test suites run on GitHub Actions native ARM64 runners (`ubuntu-24.04-arm`). Never build production images on the VPS.
+2. **Loopback Binding Only:** All containers bind strictly to `127.0.0.1:<port>:<container-port>` (never `0.0.0.0`). Caddy handles TLS (`cloudflare_tls` DNS-01) and reverse-proxying.
+3. **Tailnet-First Routing:** `/usr/local/bin/register-route` defaults to `--tailscale-only` (`import tailscale_only` + `import cloudflare_tls`). Use `--public` strictly for intentionally internet-exposed apps, and `--force` only when intentionally overwriting an existing route. Routes always run `caddy validate` (with `cloudflare.env`) before reload.
+4. **Universal Immutable `@sha256:` Digests:** `deploy run` enforces verified `@sha256:<64hex>` digests across all apps, resolves `sha-<40hex>` tags via `org.opencontainers.image.revision` + `RepoDigests`, rejects `:latest`, and persists `APP_IMAGE=<digest>` atomically into `.env`.
+5. **No Heavy PaaS Panels:** Zero Dokploy, Coolify, Portainer, or CapRover. Keep declarative Compose + `deploy`.
+6. **3-Layer Health-Gate & Post-Rollback Verification:** Every rollout verifies (1) Container health/status, (2) Loopback HTTP (`127.0.0.1:<port>` `/api/health` or `/`), and (3) Caddy TLS smoke check. On failure, `rollback_trap` restores `APP_IMAGE`, restarts previous compose state, runs a post-rollback health check, and writes `.deploy-state.json`.
 
----
-
-## 2. The Official `deploy` CLI Reference
-
-The VPS provides the official `/usr/local/bin/deploy` engine:
+## 2. Official CLI Reference (`/usr/local/bin/deploy` & `register-route`)
 
 | Command | Purpose |
 | :--- | :--- |
-| `deploy init <caminho> <subdominio> <porta>` | One-shot onboarding of a project (creates Dockerfile, docker-compose, Caddy route, and CI/CD workflow). |
-| `deploy run <app> <imagem-oci>` | Deterministic release execution with 3-layer health-gate and automated rollback. |
-| `deploy status <app>` | Inspects live release state (`.deploy-state.json`), container health, and last logs. |
-| `deploy rollback <app>` | Instantly rolls back to the previously recorded stable image. |
-| `deploy list` | Overview table of all deployed applications and container statuses. |
+| `deploy init [--public] <path> <subdomain> <port>` | Creates `~/apps/<app>/{docker-compose.yml,.env}`, registers Caddy route (`--tailscale-only` default), and installs hardened `.github/workflows/deploy.yml`. |
+| `deploy run <app> <image-ref>` | Deploys immutable `@sha256:` / verified `sha-<40hex>` image with `flock`, 3-layer health-gate, `.env` `APP_IMAGE` persistence, and atomic rollback. |
+| `deploy status <app>` | Shows `.deploy-state.json`, container health, and recent Compose logs. |
+| `deploy rollback <app>` | Rolls back deterministically to `.previous.digest // .previous.image`. |
+| `deploy list` | Lists all `~/apps/*` stacks, ports, Caddy subdomains, images, and status. |
+| `register-route [--tailscale-only\|--public] [--force] <subdom> <port>` | Validates subdomain/port, prevents port collisions, generates hardened Caddy config, and runs `caddy validate` before reloading. |
 
----
+## 3. Onboarding & GitOps Delivery Flow
 
-## 3. Onboarding a New Application (1 Command)
-
-To onboard any new service in `~/projects/<nome>`:
+Onboard a new service in `~/projects/<nome>`:
 ```bash
 deploy init ~/projects/<nome> <subdominio> <porta-local-livre>
-```
-*Example:* `deploy init ~/projects/hub personal 3000`
-
-### What `deploy init` Automates:
-1. Scans project type and writes a production-grade multi-stage `Dockerfile`.
-2. Sets up `~/apps/<nome>/docker-compose.yml` bound strictly to `127.0.0.1:<porta-local>`.
-3. Creates initial `~/apps/<nome>/.env` template.
-4. Registers the Caddy route (`<subdominio>.phorde.com.br -> 127.0.0.1:<porta-local>`) via `register-route`.
-5. Writes `.github/workflows/deploy.yml` with native ARM64 build, GHCR publishing, and Tailscale deploy trigger.
-
----
-
-## 4. Daily Development & Delivery Workflow
-
-### From Any Device (Desktop, Laptop, VPS, Agent):
-```bash
-git checkout main
-# Faça as alterações no código...
-git add .
-git commit -m "feat: sua nova feature"
-git push origin main
+# Pass --public strictly if public Internet exposure (with CF Access) is intended.
 ```
 
-### What Happens Automatically in GitHub Actions:
-1. **Runner `ubuntu-24.04-arm`:** Builds OCI container natively on 64-bit ARM with layer caching (`type=gha`).
-2. **GHCR:** Pushes immutable tag `ghcr.io/phorde/<app>:sha-<commit>` and updates `latest`.
-3. **Tailscale Connection:** Runner joins the private Tailnet as an ephemeral device using `TAILSCALE_AUTHKEY`.
-4. **SSH Trigger:** Runner runs `deploy run <app> <imagem>` on `100.67.85.3` passing a short-lived scoped GHCR token.
-5. **Verification & Audit:** VPS runs 3-layer health checks, marks `status: HEALTHY` in `.deploy-state.json`, and completes the run with exit code 0.
+Generated Compose files require `APP_IMAGE` explicitly (no `:latest` fallback) and include memory limits (`mem_limit: 512m`). Generated GitHub Actions workflows build on `ubuntu-24.04-arm`, push to GHCR, capture `steps.build.outputs.digest`, connect over ephemeral Tailscale, stream the registry token over stdin (`docker login --password-stdin`), and execute `deploy run <app> ghcr.io/<repo>@sha256:<digest>`.
 
----
+## 4. Diagnostics & Emergency Rollback
 
-## 5. Diagnostics & Emergency Troubleshooting
-
-### Checking Status:
 ```bash
 deploy status <app>
-```
-
-### Manual Rollback:
-If an issue arises after deployment, rollback takes less than 3 seconds:
-```bash
 deploy rollback <app>
-```
-
-### Checking Application Logs:
-```bash
 cd ~/apps/<app> && docker compose logs -f --tail=100
 ```

@@ -17,6 +17,7 @@ Create and edit valid Obsidian Flavored Markdown. Obsidian extends CommonMark an
 6. **Verify** the note renders correctly in Obsidian's reading view.
 
 > When choosing between wikilinks and Markdown links: use `[[wikilinks]]` for notes within the vault (Obsidian tracks renames automatically) and `[text](url)` for external URLs only.
+> **Brain Vault Artifacts Guard:** Inside `brain/artifacts/*.md`, **never** emit `[[wikilinks]]`, ` ```mermaid `, `> [!callout]`, `- [ ]` checkboxes, or `$...$` math — those files render to static HTML via `brain-engine` (see `../brain-artifacts/SKILL.md`).
 
 ## Internal Links (Wikilinks)
 

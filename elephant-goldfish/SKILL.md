@@ -8,13 +8,13 @@ description: Dual-agent Elephant (full-context architect/builder) and Goldfish (
 Split creation from adversarial review across **context boundaries** so the reviewer never shares the author's blind spots:
 
 - **Elephant (Orchestrator / Author):** Holds full thread history, constraints, trade-offs, and prior attempts. Produces the specification, architecture plan, or code diff.
-- **Goldfish (Fresh-Context Reviewer):** Runs in a clean, zero-history subagent (`delegate_task`) with **read-only expectations** and sees **only** the target artifact/diff plus the actual files on disk—zero persuasive narrative from the conversation.
+- **Goldfish (Fresh-Context Reviewer):** Runs in a clean, zero-history subagent (`invoke_subagent`, `delegate_task`, or `Agent` depending on harness) with **read-only expectations** and sees **only** the target artifact/diff plus the actual files on disk—zero persuasive narrative from the conversation.
 
 ## When to Use
 
 - High-stakes specs, database migrations, security boundaries, or multi-file refactors.
 - Before calling a complex implementation "done" or opening/merging a PR.
-- Whenever you notice tunnel vision or repeated patches (`step-back` territory).
+- Whenever you notice tunnel vision or repeated patches (pair with `../critical-thinking-guards/SKILL.md`).
 
 ## Step 1 — Frame the Review Packet (Elephant)
 
@@ -28,7 +28,7 @@ Prepare a brief, neutral packet naming ONLY objective inputs:
 
 ## Step 2 — Dispatch Independent Goldfish Subagent
 
-Launch a fresh-context subagent via `delegate_task` (`role: "review"`) with explicit instructions:
+Launch a fresh-context review subagent via your harness tool (`invoke_subagent`, `delegate_task`, or `Agent`, `role: "review"`) with explicit instructions:
 - **Zero assumptions:** Treat every claim in the document/PR description as unverified until confirmed directly in workspace files or test commands.
 - **No chitchat / no code edits:** Report findings ranked strictly by severity:
   - `Blocker` — correctness, data loss, security flaw, broken invariant, or blocking gap.

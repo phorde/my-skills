@@ -122,12 +122,13 @@ After simplifying, confirm:
 - Project conventions still match
 - No behavior, error handling, or side effects changed
 
-## Guidance for This Repository
+## Cross-Stack Guidance
 
-- Prefer straightforward TypeScript over clever compression
-- Preserve existing runtime behavior, tests, and hooks
-- Favor explicit names and smaller focused helpers when they improve readability
-- Keep refactors tightly scoped to the task or review feedback
+- Prefer explicit, straightforward TypeScript/Bun, Python, SQL, or Bash over dense clever tricks
+- Preserve existing runtime behavior, tests, hooks, and error semantics
+- Extract small, well-named helpers when flattening nesting or deduplicating logic (`../deep-modules/SKILL.md`)
+- If simplification reveals stacked workarounds or broken assumptions, pause with `../critical-thinking-guards/SKILL.md`
+- Keep refactors tightly scoped to changed lines or explicit review feedback
 
 ## Final-state verification
 

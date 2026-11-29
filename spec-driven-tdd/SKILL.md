@@ -21,8 +21,8 @@ When initiating a new application or subsystem from scratch:
 - Do not default to complex distributed architectures or SPAs when a simpler, more robust alternative exists:
   - If the domain demands blistering concurrency, tiny memory footprint, and single-binary deployment: evaluate **Go (Fiber/Echo)** or **Rust**.
   - If the domain is heavily data-oriented, algorithmic, or medical RAG/AI pipeline: evaluate **Python (FastAPI)**.
-  - If the domain requires rapid full-stack monoliths with batteries-included auth and ORM: evaluate **Laravel** or **Rails**.
-  - If the domain demands fine-grained reactivity and component ecosystem: evaluate **TypeScript/Next.js/Bun**.
+  - If the domain requires a lean local-first CLI/service or static-HTML vault pipeline: evaluate **SQLite (WAL + FTS5)** + **Bun/TypeScript** or **Python**.
+  - If the domain demands fine-grained reactivity and component ecosystem: evaluate **Next.js / React / TypeScript (Bun)**.
 - **Propose the Trade-Off**: If an alternative stack offers overwhelming superiority in performance, simplicity, or reliability for that specific domain, present a concise comparison (Option A: Recommended Familiar Stack vs. Option B: High-Leverage Alternative) before locking down the specification.
 
 ---
@@ -43,7 +43,7 @@ Once the stack is established:
 
 ### 3. The Single Source of Truth (`PRD.md`)
 - Consolidate all domain models, state machines, normative acceptance criteria (`DOC-*`, `SEC-*`, `DATA-*`), and synthetic test catalogs (`E01-*`) into a **single, authoritative `PRD.md`** at the project root.
-- **Zero Ceremony Slop**: Do not pollute the repository with sprawling planning directories (`tasks/*.md`, `001-day1.md`, `AGENTS.md`, `PLAN.md`). Everything lives in `PRD.md`.
+- **Zero Ceremony Slop:** Do not pollute the repository with sprawling planning directories (`tasks/*.md`, `001-day1.md`, `PLAN.md`). Feature specs live in `PRD.md`; preserve any existing repository `AGENTS.md` contract without rewriting it unasked.
 - Divide the roadmap into **Vertical Functional Slices (Cycles 1 to N)**.
 
 ---
