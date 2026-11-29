@@ -14,6 +14,7 @@ Shared across all AI agent harnesses on this machine (Antigravity, OpenCode, Cla
 | **`ui-primitive-composition`** | Frontend Engineering | Enforces design-system-first component assembly. Prioritizes shadcn/ui, Radix primitives, Lucide icons, and semantic Tailwind tokens. Forbids reinventing UI primitives. |
 | **`systematic-debugging`** | Diagnostics & Quality | 4-phase scientific root-cause investigation. The Iron Law: *No fixes without root cause investigation first*. Eliminates guesswork and symptom patches. |
 | **`database-migrations`** | Data & Backend | Safe, zero-downtime schema evolution: expand-and-contract, concurrent indexing, batched data backfills, and idempotent DDL across Postgres, SQLite, Prisma, Drizzle, and Go. |
+| **`vps-deploy`** | Operations & DevOps | Canonical deployment and production lifecycle engine on VPS marvin (ARM64). Enforces GitOps push-to-deploy, native ARM64 compilation, GHCR immutable artifacts, Caddy reverse-proxy routing, and the official `deploy` CLI. |
 | **`deep-modules`** | Software Architecture | John Ousterhout's *Philosophy of Software Design*: simple interfaces hiding complex implementations. Forbids shallow pass-through abstractions, file splattering, and classitis. |
 | **`security-audit`** | Security & Compliance | Threat-modeling and code auditing for vulnerabilities, injection vectors, authorization bypass, tenant exposure, privilege escalation, and unsafe execution. |
 | **`verification-planning`** | QA & Verification | Deterministic verification plans, edge case enumeration, and automated test matrices before declaring features complete. |
@@ -29,6 +30,14 @@ Shared across all AI agent harnesses on this machine (Antigravity, OpenCode, Cla
 | **`deanchor`** | Meta-Cognitive | Detects and neutralizes cognitive anchoring or premature conclusions during technical analysis. |
 | **`reflect`** | Retrospective | Systematic post-mortem analysis following feature delivery or defect remediation. |
 | **`ai-estimates`** | Operations | Evaluates execution complexity, model routing, and token budget efficiency. |
+| **`brain-artifacts`** | Knowledge & Brain | Publishes reports, audits, dossiers, and long summaries as compact OKF Markdown artifacts in the Brain Vault for deterministic offline HTML rendering. |
+| **`api-and-interface-design`** | Architecture & API | Stable API, REST/GraphQL endpoint, and module boundary design (`addyosmani/agent-skills`). |
+| **`performance-optimization`** | Performance | Frontend, backend, database query, and N+1 latency optimization (`addyosmani/agent-skills`). |
+| **`accessibility-engineering`** | Frontend & A11y | WCAG 2.2 AA conformance auditing and remediation (`addyosmani/agent-skills`). |
+| **`context-engineering`** | Agent Engineering | Optimizes agent context setup, rules hygiene, and session freshness (`addyosmani/agent-skills`). |
+| **`elephant-goldfish`** | Review Architecture | Dual-agent Elephant (full-context design/build) vs Goldfish (zero-context `delegate_task` critic) protocol. |
+| **`obsidian-markdown`** | Knowledge & PKM | Obsidian Flavored Markdown wikilinks, callouts, frontmatter, and embeds (`obsidianmd/obsidian-skills`). |
+| **`obsidian-bases`** | Knowledge & PKM | Obsidian `.base` files, filters, formulas, and dynamic table/card views (`obsidianmd/obsidian-skills`). |
 
 ---
 
@@ -38,16 +47,24 @@ Flat structure: one directory per skill containing `SKILL.md` (and any associate
 
 ```
 my-skills/
+├── accessibility-engineering/
 ├── agent-browser/
 ├── ai-estimates/
+├── api-and-interface-design/
+├── brain-artifacts/
 ├── clonedeps/
 ├── codemap/
 │   └── scripts/
+├── context-engineering/
 ├── database-migrations/
 ├── deanchor/
 ├── deep-modules/
 ├── deepwork/
+├── elephant-goldfish/
 ├── loop-engineering/
+├── obsidian-bases/
+├── obsidian-markdown/
+├── performance-optimization/
 ├── pr-audit/
 │   └── agents/
 ├── reflect/
@@ -61,6 +78,7 @@ my-skills/
 ├── systematic-debugging/
 ├── ui-primitive-composition/
 ├── verification-planning/
+├── vps-deploy/
 ├── worktrees/
 ├── .gitignore
 └── README.md

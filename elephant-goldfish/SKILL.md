@@ -1,0 +1,43 @@
+---
+name: elephant-goldfish
+description: Dual-agent Elephant (full-context architect/builder) and Goldfish (zero-context independent critic) review workflow. Use before implementing complex changes or before merging significant diffs to eliminate tunnel vision and confirmation bias.
+---
+
+# Elephant–Goldfish Review Protocol
+
+Split creation from adversarial review across **context boundaries** so the reviewer never shares the author's blind spots:
+
+- **Elephant (Orchestrator / Author):** Holds full thread history, constraints, trade-offs, and prior attempts. Produces the specification, architecture plan, or code diff.
+- **Goldfish (Fresh-Context Reviewer):** Runs in a clean, zero-history subagent (`delegate_task`) with **read-only expectations** and sees **only** the target artifact/diff plus the actual files on disk—zero persuasive narrative from the conversation.
+
+## When to Use
+
+- High-stakes specs, database migrations, security boundaries, or multi-file refactors.
+- Before calling a complex implementation "done" or opening/merging a PR.
+- Whenever you notice tunnel vision or repeated patches (`step-back` territory).
+
+## Step 1 — Frame the Review Packet (Elephant)
+
+Prepare a brief, neutral packet naming ONLY objective inputs:
+1. Exact file paths or git commit/diff range to inspect.
+2. Stated invariants and non-goals (1–3 bullets, no persuasive framing like "verify this clean fix works").
+3. Review lens to apply (choose 1–3 based on risk):
+   - **Zoom-Out / YAGNI:** Over-engineering, reinvented local utilities, premature optimization, wrong abstraction altitude.
+   - **Spec / Design Critic:** Missing failure modes, edge cases, silent state corruption, unverified assumptions.
+   - **Implementation / Code Quality:** Logic bugs, race conditions, broken error paths, missing tests, security/secret hygiene.
+
+## Step 2 — Dispatch Independent Goldfish Subagent
+
+Launch a fresh-context subagent via `delegate_task` (`role: "review"`) with explicit instructions:
+- **Zero assumptions:** Treat every claim in the document/PR description as unverified until confirmed directly in workspace files or test commands.
+- **No chitchat / no code edits:** Report findings ranked strictly by severity:
+  - `Blocker` — correctness, data loss, security flaw, broken invariant, or blocking gap.
+  - `Major` — fragile error handling, missing edge-case test, harmful duplication, or YAGNI bloat.
+  - `Nit` — naming, minor clarity, or polish.
+- Each finding MUST cite exact `file:line`, concrete failure scenario, and minimal fix.
+
+## Step 3 — Triage & Close Loop (Elephant)
+
+1. Verify every `Blocker` and `Major` directly against code/behavior (reject false positives with evidence; fix genuine issues).
+2. Re-run the project verification gate (`tests`, `lint`, `typecheck`).
+3. If architectural changes were required, run one more fresh `Goldfish` pass on the final diff (max 2 loops; stop and consult the user on fundamental design ambiguity).
