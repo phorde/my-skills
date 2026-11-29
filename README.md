@@ -38,6 +38,9 @@ Shared across all AI agent harnesses on this machine (Antigravity, OpenCode, Cla
 | **`elephant-goldfish`** | Review Architecture | Dual-agent Elephant (full-context design/build) vs Goldfish (zero-context `delegate_task` critic) protocol. |
 | **`obsidian-markdown`** | Knowledge & PKM | Obsidian Flavored Markdown wikilinks, callouts, frontmatter, and embeds (`obsidianmd/obsidian-skills`). |
 | **`obsidian-bases`** | Knowledge & PKM | Obsidian `.base` files, filters, formulas, and dynamic table/card views (`obsidianmd/obsidian-skills`). |
+| **`vercel-react-best-practices`** | Frontend & Next.js | 57+ prioritized React 19 & Next.js performance/bundle/RSC rules (`vercel-labs/agent-skills`). |
+| **`postgres-best-practices`** | Data & Postgres | Query, indexing, RLS, locking, and connection-pool guidelines for Neon/Supabase/Postgres (`supabase/agent-skills`). |
+| **`mcp-builder`** | Agent Tooling | Production Python (FastMCP) and TypeScript MCP server architecture, ergonomics, and testing (`anthropics/skills`). |
 
 ---
 
@@ -62,9 +65,11 @@ my-skills/
 ├── deepwork/
 ├── elephant-goldfish/
 ├── loop-engineering/
+├── mcp-builder/
 ├── obsidian-bases/
 ├── obsidian-markdown/
 ├── performance-optimization/
+├── postgres-best-practices/
 ├── pr-audit/
 │   └── agents/
 ├── reflect/
@@ -77,6 +82,7 @@ my-skills/
 ├── step-back/
 ├── systematic-debugging/
 ├── ui-primitive-composition/
+├── vercel-react-best-practices/
 ├── verification-planning/
 ├── vps-deploy/
 ├── worktrees/
