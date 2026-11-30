@@ -2,6 +2,12 @@
 name: mcp-builder
 description: Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).
 license: Apache-2.0
+metadata:
+  author: anthropics
+  version: 1.0.0
+  upstream: anthropics/skills (e4bb5d9)
+  last_synced: '2026-11-29'
+  local_changes: Removed legacy node_mcp_server.md (v1), adapted npx->bunx, trimmed duplicate reference footer.
 ---
 
 # MCP Server Development Guide
@@ -204,47 +210,4 @@ Create an XML file with this structure:
 
 ---
 
-# Reference Files
-
-## 📚 Documentation Library
-
-Load these resources as needed during development:
-
-### Core MCP Documentation (Load First)
-- **MCP Protocol**: Start with sitemap at `https://modelcontextprotocol.io/sitemap.xml`, then fetch specific pages with `.md` suffix
-- [📋 MCP Best Practices](./references/mcp_best_practices.md) - Universal MCP guidelines including:
-  - Server and tool naming conventions
-  - Response format guidelines (JSON vs Markdown)
-  - Pagination best practices
-  - Transport selection (streamable HTTP vs stdio)
-  - Security and error handling standards
-
-### SDK Documentation (Load During Phase 1/2)
-- **Python SDK**: Fetch from `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`
-- **TypeScript SDK (v2)**: Fetch from `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md`; full docs index at `https://ts.sdk.modelcontextprotocol.io/v2/llms.txt`
-- **TypeScript SDK (v1, existing v1 projects only)**: Fetch from `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/v1.x/README.md`
-
-### Language-Specific Implementation Guides (Load During Phase 2)
-- [🐍 Python Implementation Guide](./references/python_mcp_server.md) - Complete Python/FastMCP guide with:
-  - Server initialization patterns
-  - Pydantic model examples
-  - Tool registration with `@mcp.tool`
-  - Complete working examples
-  - Quality checklist
-
-- [⚡ TypeScript Implementation Guide (SDK v2)](./references/node_mcp_server_v2.md) - Complete TypeScript guide for `@modelcontextprotocol/server` with:
-  - Project setup and the server factory
-  - Tool design: Zod 4 schemas, output formats, pagination, errors
-  - A complete example serving stdio and Streamable HTTP, plus bearer auth
-  - Resources, prompts, and notifications
-  - A self-check script to verify the built server
-  - Links to SDK examples for advanced features
-  - A v1 → v2 translation table, migration steps, and a quality checklist
-
-### Evaluation Guide (Load During Phase 4)
-- [✅ Evaluation Guide](./references/evaluation.md) - Complete evaluation creation guide with:
-  - Question creation guidelines
-  - Answer verification strategies
-  - XML format specifications
-  - Example questions and answers
-  - Running evaluations with MCP Inspector, pytest, or Vitest integration harnesses (upstream standalone `scripts/` omitted for hygiene)
+All reference guides (`./references/mcp_best_practices.md`, `./references/node_mcp_server_v2.md`, `./references/python_mcp_server.md`, `./references/evaluation.md`) are linked in their corresponding phases above; upstream standalone `scripts/` omitted for hygiene.

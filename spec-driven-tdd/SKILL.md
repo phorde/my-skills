@@ -1,6 +1,13 @@
 ---
 name: spec-driven-tdd
 description: Autonomous Spec-Driven Development (SDD) and Test-Driven Development (TDD) engine. Performs evidence-based stack brainstorming, parametric domain modeling (anti-hardcoding), single-document specifications (PRD.md), zero-bloat clarification, and continuous autonomous execution until 100% completion.
+license: MIT
+metadata:
+  author: phorde
+  version: 1.1.0
+  upstream: local (phorde/my-skills)
+  last_synced: '2026-11-29'
+  local_changes: Autonomous SDD + parametric modeling + strict Red-Green-Refactor loop.
 ---
 
 # Spec-Driven TDD (Autonomous, Evidence-Based & Parametric)

@@ -1,6 +1,13 @@
 ---
 name: technical-communication
 description: ASD-STE100 (~80%) technical communication standard for human replies, operational runbooks, architecture dossiers, and code-adjacent documentation. Enforces short sentences, active voice, strict state taxonomy, verifiable file references, and zero sycophancy.
+license: MIT
+metadata:
+  author: phorde
+  version: 1.1.0
+  upstream: local (phorde/my-skills)
+  last_synced: '2026-11-29'
+  local_changes: ASD-STE100 (~80%) human reply and 6-state taxonomy rules.
 ---
 
 # Technical Communication Standard (ASD-STE100 ~80%)

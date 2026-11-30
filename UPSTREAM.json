@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-29",
+  "upstreams": [
+    {
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "branch": "main",
+      "sha": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "date": "2026-11-16",
+      "license": "Apache-2.0",
+      "skills": {
+        "mcp-builder": {
+          "upstream_path": "skills/mcp-builder",
+          "mode": "curated-upstream",
+          "local_changes": "Removed legacy node_mcp_server.md (v1), adapted npx->bunx, trimmed duplicate reference footer."
+        }
+      },
+      "informed_skills": [
+        "frontend-ui-ux"
+      ]
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "branch": "main",
+      "sha": "89dd7ea1627fa5a68fc528212293fa9e46ee8972",
+      "date": "2026-11-28",
+      "license": "Apache-2.0",
+      "skills": {},
+      "informed_skills": [
+        "frontend-ui-ux"
+      ]
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "branch": "main",
+      "sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "date": "2026-11-20",
+      "license": "MIT",
+      "skills": {
+        "vercel-react-best-practices": {
+          "upstream_path": "skills/react-best-practices",
+          "mode": "curated-upstream",
+          "local_changes": "Pointed references to rules/ directory instead of compiled AGENTS.md; standardized metadata."
+        }
+      }
+    },
+    {
+      "repo": "supabase/agent-skills",
+      "url": "https://github.com/supabase/agent-skills",
+      "branch": "main",
+      "sha": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "date": "2026-10-02",
+      "license": "MIT",
+      "skills": {
+        "postgres-best-practices": {
+          "upstream_path": "skills/supabase-postgres-best-practices",
+          "mode": "curated-upstream",
+          "local_changes": "Renamed from supabase-postgres-best-practices; omitted _contributing/_template; cross-linked database-fundamentals & database-migrations."
+        }
+      }
+    },
+    {
+      "repo": "obsidianmd/obsidian-skills",
+      "url": "https://github.com/obsidianmd/obsidian-skills",
+      "branch": "main",
+      "sha": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+      "date": "2026-11-26",
+      "license": "MIT",
+      "skills": {
+        "obsidian-bases": {
+          "upstream_path": "plugins/obsidian/skills/obsidian-bases",
+          "mode": "curated-upstream",
+          "local_changes": "Extracted functions into references/FUNCTIONS_REFERENCE.md and added Brain Vault .md-only indexing note."
+        },
+        "obsidian-markdown": {
+          "upstream_path": "plugins/obsidian/skills/obsidian-markdown",
+          "mode": "curated-upstream",
+          "local_changes": "Added Brain Vault artifacts/ guard cross-linking ../brain-artifacts/SKILL.md."
+        }
+      }
+    },
+    {
+      "repo": "vercel-labs/agent-browser",
+      "url": "https://github.com/vercel-labs/agent-browser",
+      "branch": "main",
+      "sha": "3f43a2affd9944298104b7bb39d5f241aef85e91",
+      "date": "2026-11-26",
+      "license": "Apache-2.0",
+      "skills": {
+        "agent-browser": {
+          "upstream_path": "skills/agent-browser",
+          "mode": "curated-upstream",
+          "local_changes": "Concise description, bun add -g preference, and T3 preview_* precedence rule."
+        }
+      }
+    },
+    {
+      "repo": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "branch": "main",
+      "sha": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "date": "2026-11-24",
+      "license": "MIT",
+      "skills": {
+        "accessibility-engineering": {
+          "upstream_path": "skills/accessibility-engineering",
+          "mode": "curated-upstream",
+          "local_changes": "Cross-linked ../frontend-ui-ux/SKILL.md and swapped npx->bunx with fallback."
+        },
+        "api-and-interface-design": {
+          "upstream_path": "skills/api-and-interface-design",
+          "mode": "refactored-split",
+          "local_changes": "Replaced deprecation-and-migration link with Deprecation/Sunset + database-migrations; split worked patterns to references/idempotency-and-patterns.md."
+        },
+        "performance-optimization": {
+          "upstream_path": "skills/performance-optimization",
+          "mode": "refactored-split",
+          "local_changes": "Split diagnostic trees/budgets/rationalizations to references/measurement-and-triage.md; cross-linked vercel-react-best-practices and database-fundamentals."
+        }
+      }
+    },
+    {
+      "repo": "alvinunreal/oh-my-opencode-slim",
+      "url": "https://github.com/alvinunreal/oh-my-opencode-slim",
+      "branch": "master",
+      "sha": "d78adcea1dc42b62288d13390fedcd53cfc49309",
+      "date": "2026-11-29",
+      "license": "MIT",
+      "skills": {
+        "codemap": {
+          "upstream_path": "src/skills/codemap",
+          "mode": "curated-upstream",
+          "local_changes": "Switched script runner to bun with node fallback; adjusted subagent wording."
+        },
+        "critical-thinking-guards": {
+          "upstream_path": "src/skills/step-back + src/skills/deanchor",
+          "mode": "consolidated",
+          "local_changes": "Merged step-back and deanchor into one compact skill with cross-links to deep-modules and simplify."
+        },
+        "simplify": {
+          "upstream_path": "src/skills/simplify",
+          "mode": "curated-upstream",
+          "local_changes": "Generalized final section to Cross-Stack Guidance (TS/Bun, Python, SQL, Bash) and cross-linked deep-modules."
+        },
+        "verification-planning": {
+          "upstream_path": "src/skills/verification-planning",
+          "mode": "curated-upstream",
+          "local_changes": "Standardized frontmatter metadata."
+        },
+        "worktrees": {
+          "upstream_path": "src/skills/worktrees",
+          "mode": "curated-upstream",
+          "local_changes": "Added .ignore allowlist management alongside .gitignore for OpenCode visibility."
+        }
+      },
+      "pruned_skills": [
+        "ai-estimates",
+        "clonedeps",
+        "deepwork",
+        "reflect"
+      ]
+    },
+    {
+      "repo": "cloudflare/security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "branch": "main",
+      "sha": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "date": "2026-09-14",
+      "license": "MIT",
+      "skills": {
+        "security-audit": {
+          "upstream_path": "skills/security-audit",
+          "mode": "adapted",
+          "local_changes": "Adapted for Marvin with scripts/security-surface.sh, prompt-injection boundary, and split Phases 3-6 + GitHub alerts into references/."
+        }
+      }
+    }
+  ],
+  "local_skills": [
+    "brain-artifacts",
+    "database-fundamentals",
+    "database-migrations",
+    "deep-modules",
+    "elephant-goldfish",
+    "frontend-ui-ux",
+    "pr-audit",
+    "software-engineering-fundamentals",
+    "spec-driven-tdd",
+    "systematic-debugging",
+    "technical-communication",
+    "vps-deploy"
+  ],
+  "pruned_skills": [
+    {
+      "name": "ai-estimates",
+      "upstream": "alvinunreal/oh-my-opencode-slim",
+      "reason": "Broken YAML frontmatter and generic non-actionable truism (skill encostada)."
+    },
+    {
+      "name": "clonedeps",
+      "upstream": "alvinunreal/oh-my-opencode-slim",
+      "reason": "240L OpenCode-only .slim/clonedeps ceremony unused on Marvin; deps already inspectable in node_modules/.venv."
+    },
+    {
+      "name": "context-engineering",
+      "upstream": "addyosmani/agent-skills",
+      "reason": "353L (15.5 KB) generic tutorial competing with Marvin AGENTS.md and vps-handbook."
+    },
+    {
+      "name": "deepwork",
+      "upstream": "alvinunreal/oh-my-opencode-slim",
+      "reason": "134L .slim/deepwork workflow overlapping with spec-driven-tdd, verification-planning, and T3 /plan /goal."
+    },
+    {
+      "name": "reflect",
+      "upstream": "alvinunreal/oh-my-opencode-slim",
+      "reason": "364L (13.4 KB) OpenCode session SQLite scraper unused on Marvin (marvin-ai-usage-collector owns telemetry)."
+    }
+  ]
+}

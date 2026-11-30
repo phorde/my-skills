@@ -1,6 +1,13 @@
 ---
 name: worktrees
 description: Manage Git worktrees as OMO safe isolated coding lanes for complex, risky, or parallel work.
+license: MIT
+metadata:
+  author: alvinunreal
+  version: 1.0.0
+  upstream: alvinunreal/oh-my-opencode-slim (d78adce)
+  last_synced: '2026-11-29'
+  local_changes: Added .ignore allowlist management alongside .gitignore for OpenCode visibility.
 ---
 
 # Worktrees Orchestration Protocol

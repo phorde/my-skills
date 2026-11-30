@@ -1,6 +1,13 @@
 ---
 name: critical-thinking-guards
 description: Step-back and de-anchoring guards for engineering decisions. Use when a task accumulates patches/workarounds or when a request includes examples, templates, or reference outputs that risk narrowing exploration or inducing shallow imitation.
+license: MIT
+metadata:
+  author: alvinunreal
+  version: 1.0.0
+  upstream: alvinunreal/oh-my-opencode-slim (d78adce)
+  last_synced: '2026-11-29'
+  local_changes: Merged step-back and deanchor into one compact skill with cross-links to deep-modules and simplify.
 ---
 
 # Critical Thinking Guards

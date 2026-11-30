@@ -1,6 +1,13 @@
 ---
 name: verification-planning
 description: Use before implementing a feature, bug fix, refactor, or cross-system change to plan a credible project-specific verification path.
+license: MIT
+metadata:
+  author: alvinunreal
+  version: 1.0.0
+  upstream: alvinunreal/oh-my-opencode-slim (d78adce)
+  last_synced: '2026-11-29'
+  local_changes: Standardized frontmatter metadata.
 ---
 
 # Verification Planning

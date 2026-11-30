@@ -4,7 +4,10 @@ description: React and Next.js performance optimization guidelines from Vercel E
 license: MIT
 metadata:
   author: vercel
-  version: "1.0.0"
+  version: 1.0.0
+  upstream: vercel-labs/agent-skills (5a37a63)
+  last_synced: '2026-11-29'
+  local_changes: Pointed references to rules/ directory instead of compiled AGENTS.md; standardized metadata.
 ---
 
 # Vercel React Best Practices

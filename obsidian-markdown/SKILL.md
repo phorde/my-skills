@@ -1,6 +1,13 @@
 ---
 name: obsidian-markdown
 description: Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes.
+license: MIT
+metadata:
+  author: obsidianmd
+  version: 1.0.0
+  upstream: obsidianmd/obsidian-skills (9c9560a)
+  last_synced: '2026-11-29'
+  local_changes: Added Brain Vault artifacts/ guard cross-linking ../brain-artifacts/SKILL.md.
 ---
 
 # Obsidian Flavored Markdown Skill

@@ -1,6 +1,13 @@
 ---
 name: software-engineering-fundamentals
 description: Core software engineering invariants across backend, frontend, CLI, and systems code. Enforces high cohesion/low coupling, pure domain cores with explicit I/O shells, strict boundary validation, idempotency, state machines, structured errors, and balanced testing pyramids. Use alongside deep-modules and api-and-interface-design.
+license: MIT
+metadata:
+  author: phorde
+  version: 1.1.0
+  upstream: local (phorde/my-skills)
+  last_synced: '2026-11-29'
+  local_changes: Added scripts/engineering-db-gate.py deterministic check reference.
 ---
 
 # Software Engineering Fundamentals
@@ -32,3 +39,4 @@ Apply durable engineering principles before coding or refactoring across Python,
 - **Integration Tests (Real Boundaries):** Exercise real SQLite/Postgres queries, subprocess CLI exit codes, HTTP handlers, and atomic lock/rollback behavior instead of tautological mocks.
 - **Minimal E2E / Smoke Gates:** Verify critical end-to-end user journeys before release; run full typecheck, test suite, and build cleanly without relaxed assertions.
 - Cross-link `../simplify/SKILL.md` before shipping and `../verification-planning/SKILL.md` for non-trivial verification plans.
+- Run the deterministic static gate `python3 ../scripts/engineering-db-gate.py <repo>` (relative to the skills root) to catch unparameterized SQL, `SELECT *`, unguarded DDL, empty `catch {}`/`except: pass`, missing API boundary validation, and unindexed FKs.

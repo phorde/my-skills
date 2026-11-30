@@ -1,6 +1,13 @@
 ---
 name: systematic-debugging
 description: Use when encountering any bug, test failure, runtime error, or unexpected behavior before proposing or applying fixes. Enforces the 4-phase scientific root-cause investigation. Forbids blind guessing and symptom patches.
+license: MIT
+metadata:
+  author: phorde
+  version: 1.0.0
+  upstream: local (phorde/my-skills)
+  last_synced: '2026-11-29'
+  local_changes: Four-phase scientific root-cause investigation protocol.
 ---
 
 # Systematic Debugging
