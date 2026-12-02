@@ -3,7 +3,7 @@
 
 Checks:
   1. Strict YAML frontmatter & agentskills.io required/standardized fields
-  2. SKILL.md line (<= 220) and byte (<= 10240) progressive-disclosure budgets
+  2. SKILL.md line (<= 150) and byte (<= 10240) progressive-disclosure budgets
   3. Internal relative markdown links inside SKILL.md resolve on disk
   4. UPSTREAM.json 100% coverage of retained skills & absence of pruned skills
   5. Zero broken symlinks and exact skill parity across all configured harnesses
@@ -31,9 +31,13 @@ DEFAULT_HARNESS_DIRS = [
     "~/.codex/skills",
     "~/.agents/skills",
     "~/.gemini/config/skills",
+    "~/.gemini/antigravity-cli/skills",
     "~/.config/opencode/skills",
 ]
-T3_AGY_GLOB = "~/.t3/userdata/providers/antigravity/*/config/skills"
+T3_AGY_GLOBS = (
+    "~/.t3/userdata/providers/antigravity/*/config/skills",
+    "~/.t3/userdata/providers/antigravity/*/antigravity-cli/skills",
+)
 
 
 class _StrictSafeLoader(yaml.SafeLoader):
@@ -197,10 +201,11 @@ def validate_harnesses(
     summary: dict[str, dict] = {}
     if harness_dirs is None:
         targets = [Path(os.path.expanduser(p)) for p in DEFAULT_HARNESS_DIRS]
-        ag_matches = [Path(p) for p in sorted(glob.glob(os.path.expanduser(T3_AGY_GLOB)))]
-        if not ag_matches:
-            errors.append(f"no T3 Antigravity skill directories matched {T3_AGY_GLOB}")
-        targets.extend(ag_matches)
+        for pattern in T3_AGY_GLOBS:
+            matches = sorted(glob.glob(os.path.expanduser(pattern)))
+            if not matches:
+                errors.append(f"no T3 Antigravity skill directories matched {pattern}")
+            targets.extend(map(Path, matches))
     else:
         targets = harness_dirs
 
@@ -247,7 +252,8 @@ def validate_harnesses(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Validate skills catalog and harness symlinks.")
     parser.add_argument("--repo", default=str(Path(__file__).resolve().parent.parent))
-    parser.add_argument("--max-lines", type=int, default=220)
+    parser.add_argument("--max-lines", type=int, default=150)
+    parser.add_argument("--expect-count", type=int)
     parser.add_argument("--max-bytes", type=int, default=10240)
     parser.add_argument("--skip-harnesses", action="store_true")
     parser.add_argument("--json", action="store_true")
@@ -258,6 +264,8 @@ def main(argv: list[str] | None = None) -> int:
     skill_names = {p.name for p in skill_dirs}
 
     errors: list[str] = []
+    if args.expect_count is not None and len(skill_names) != args.expect_count:
+        errors.append(f"expected {args.expect_count} skills; found {len(skill_names)}")
     stats: dict[str, dict] = {}
     for sd in skill_dirs:
         s_errs, s_stat = validate_skill_dir(sd, repo_root, args.max_lines, args.max_bytes)

@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: "${POSTGRES_TEST_IMAGE:?Set a project-pinned PostgreSQL image digest}"
+    environment:
+      POSTGRES_DB: marvin_test
+      POSTGRES_USER: marvin_test
+      POSTGRES_PASSWORD: marvin_test_only
+      PGDATA: /var/lib/postgresql/test-data
+    tmpfs:
+      - /var/lib/postgresql/test-data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U marvin_test -d marvin_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 20

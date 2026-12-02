@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-02",
   "upstreams": [
     {
       "repo": "anthropics/skills",
@@ -17,7 +17,7 @@
         }
       },
       "informed_skills": [
-        "frontend-ui-ux"
+        "ui-craft"
       ]
     },
     {
@@ -29,7 +29,7 @@
       "license": "Apache-2.0",
       "skills": {},
       "informed_skills": [
-        "frontend-ui-ux"
+        "ui-craft"
       ]
     },
     {
@@ -40,7 +40,7 @@
       "date": "2026-11-20",
       "license": "MIT",
       "skills": {
-        "vercel-react-best-practices": {
+        "react-audit": {
           "upstream_path": "skills/react-best-practices",
           "mode": "curated-upstream",
           "local_changes": "Pointed references to rules/ directory instead of compiled AGENTS.md; standardized metadata."
@@ -55,7 +55,7 @@
       "date": "2026-10-02",
       "license": "MIT",
       "skills": {
-        "postgres-best-practices": {
+        "pg-tuning": {
           "upstream_path": "skills/supabase-postgres-best-practices",
           "mode": "curated-upstream",
           "local_changes": "Renamed from supabase-postgres-best-practices; omitted _contributing/_template; cross-linked database-fundamentals & database-migrations."
@@ -70,12 +70,12 @@
       "date": "2026-11-26",
       "license": "MIT",
       "skills": {
-        "obsidian-bases": {
+        "vault-bases": {
           "upstream_path": "plugins/obsidian/skills/obsidian-bases",
           "mode": "curated-upstream",
           "local_changes": "Extracted functions into references/FUNCTIONS_REFERENCE.md and added Brain Vault .md-only indexing note."
         },
-        "obsidian-markdown": {
+        "vault-md": {
           "upstream_path": "plugins/obsidian/skills/obsidian-markdown",
           "mode": "curated-upstream",
           "local_changes": "Added Brain Vault artifacts/ guard cross-linking ../brain-artifacts/SKILL.md."
@@ -105,17 +105,17 @@
       "date": "2026-11-24",
       "license": "MIT",
       "skills": {
-        "accessibility-engineering": {
+        "a11y-audit": {
           "upstream_path": "skills/accessibility-engineering",
           "mode": "curated-upstream",
           "local_changes": "Cross-linked ../frontend-ui-ux/SKILL.md and swapped npx->bunx with fallback."
         },
-        "api-and-interface-design": {
+        "api-design": {
           "upstream_path": "skills/api-and-interface-design",
           "mode": "refactored-split",
           "local_changes": "Replaced deprecation-and-migration link with Deprecation/Sunset + database-migrations; split worked patterns to references/idempotency-and-patterns.md."
         },
-        "performance-optimization": {
+        "perf-audit": {
           "upstream_path": "skills/performance-optimization",
           "mode": "refactored-split",
           "local_changes": "Split diagnostic trees/budgets/rationalizations to references/measurement-and-triage.md; cross-linked vercel-react-best-practices and database-fundamentals."
@@ -135,7 +135,7 @@
           "mode": "curated-upstream",
           "local_changes": "Switched script runner to bun with node fallback; adjusted subagent wording."
         },
-        "critical-thinking-guards": {
+        "step-back": {
           "upstream_path": "src/skills/step-back + src/skills/deanchor",
           "mode": "consolidated",
           "local_changes": "Merged step-back and deanchor into one compact skill with cross-links to deep-modules and simplify."
@@ -145,7 +145,7 @@
           "mode": "curated-upstream",
           "local_changes": "Generalized final section to Cross-Stack Guidance (TS/Bun, Python, SQL, Bash) and cross-linked deep-modules."
         },
-        "verification-planning": {
+        "verify-gate": {
           "upstream_path": "src/skills/verification-planning",
           "mode": "curated-upstream",
           "local_changes": "Standardized frontmatter metadata."
@@ -159,9 +159,9 @@
       "pruned_skills": [
         "ai-estimates",
         "clonedeps",
-        "deepwork",
-        "reflect"
-      ]
+        "deepwork"
+      ],
+      "notes": "Upstream reflect session scraper remains excluded; local reflect is an original workflow."
     },
     {
       "repo": "cloudflare/security-audit-skill",
@@ -181,16 +181,19 @@
   ],
   "local_skills": [
     "brain-artifacts",
-    "database-fundamentals",
-    "database-migrations",
+    "db-design",
+    "db-migrate",
     "deep-modules",
-    "elephant-goldfish",
-    "frontend-ui-ux",
+    "dep-audit",
+    "dual-review",
+    "eng-invariants",
+    "marvin-finish",
     "pr-audit",
-    "software-engineering-fundamentals",
-    "spec-driven-tdd",
-    "systematic-debugging",
-    "technical-communication",
+    "reflect",
+    "root-debug",
+    "spec-tdd",
+    "tech-write",
+    "ui-craft",
     "vps-deploy"
   ],
   "pruned_skills": [
@@ -212,12 +215,7 @@
     {
       "name": "deepwork",
       "upstream": "alvinunreal/oh-my-opencode-slim",
-      "reason": "134L .slim/deepwork workflow overlapping with spec-driven-tdd, verification-planning, and T3 /plan /goal."
-    },
-    {
-      "name": "reflect",
-      "upstream": "alvinunreal/oh-my-opencode-slim",
-      "reason": "364L (13.4 KB) OpenCode session SQLite scraper unused on Marvin (marvin-ai-usage-collector owns telemetry)."
+      "reason": "134L .slim/deepwork workflow overlapping with spec-tdd, verify-gate, and T3 /plan /goal."
     }
   ]
 }

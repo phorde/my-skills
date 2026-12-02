@@ -134,7 +134,7 @@ After simplifying, confirm:
 - Prefer explicit, straightforward TypeScript/Bun, Python, SQL, or Bash over dense clever tricks
 - Preserve existing runtime behavior, tests, hooks, and error semantics
 - Extract small, well-named helpers when flattening nesting or deduplicating logic (`../deep-modules/SKILL.md`)
-- If simplification reveals stacked workarounds or broken assumptions, pause with `../critical-thinking-guards/SKILL.md`
+- If simplification reveals stacked workarounds or broken assumptions, pause with `../step-back/SKILL.md`
 - Keep refactors tightly scoped to changed lines or explicit review feedback
 
 ## Final-state verification
