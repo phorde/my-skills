@@ -1,6 +1,6 @@
 ---
 name: spec-driven-tdd
-description: Autonomous Spec-Driven Development (SDD) and Test-Driven Development (TDD) engine. Performs evidence-based stack brainstorming, parametric domain modeling (anti-hardcoding), single-document specifications (PRD.md), zero-bloat clarification, and continuous autonomous execution until 100% completion.
+description: Autonomous Spec-Driven Development (SDD) and Test-Driven Development (TDD) engine. Performs evidence-based stack brainstorming, parametric domain modeling (anti-hardcoding), modular spec-anchored documentation, zero-bloat clarification, and continuous autonomous execution until 100% completion.
 license: MIT
 metadata:
   author: phorde
@@ -48,16 +48,18 @@ Once the stack is established:
   - If the prompt is self-contained: Ask **ZERO** questions. Formulate the specification and proceed.
   - If there are structural, irreversible forks (e.g., centralized DB vs. local-first offline PWA, auth architecture): Ask only the minimal essential questions, always providing a concrete recommended option.
 
-### 3. The Single Source of Truth (`PRD.md`)
-- Consolidate all domain models, state machines, normative acceptance criteria (`DOC-*`, `SEC-*`, `DATA-*`), and synthetic test catalogs (`E01-*`) into a **single, authoritative `PRD.md`** at the project root.
-- **Zero Ceremony Slop:** Do not pollute the repository with sprawling planning directories (`tasks/*.md`, `001-day1.md`, `PLAN.md`). Feature specs live in `PRD.md`; preserve any existing repository `AGENTS.md` contract without rewriting it unasked.
-- Divide the roadmap into **Vertical Functional Slices (Cycles 1 to N)**.
+### 3. Modular Spec Anchors
+
+- Use `docs/product-brief.md` for goals, users and scope. Keep it within two pages.
+- Maintain domain behavior, invariants and stable acceptance IDs in `docs/specs/<domain>.md`.
+- For a substantial change, use `docs/changes/<slug>/{proposal,spec-delta,tasks}.md` for rationale, acceptance deltas and vertical implementation slices. After merge, fold accepted deltas into the domain specs and archive the change packet.
+- Record durable architecture decisions in `docs/adr/`. Preserve repository conventions that provide equivalent anchors. Do not create a monolithic `PRD.md`.
 
 ---
 
 ## STAGE II: CONTINUOUS AUTONOMOUS EXECUTION (Run to Completion)
 
-Once the `PRD.md` is approved:
+Once the relevant spec and acceptance criteria are agreed:
 
 ### 1. Autonomous Engine
 - Do **NOT** stop after every step, file, or small change to ask for permission.
@@ -67,7 +69,7 @@ Once the `PRD.md` is approved:
 ### 2. The Strict TDD Construction Loop (Per Cycle)
 For every functional obligation in the cycle:
 1. **Verified Red**:
-   - Write automated tests derived directly from the PRD criteria and synthetic cases.
+   - Write automated tests derived directly from the spec criteria and synthetic cases.
    - Assert on real domain behavior and outputs (no tautological mocks).
    - Run the test in the shell: it MUST execute and fail on an assertion (`Expected X, got Y`). If it fails on a syntax/import error, fix the test first.
 2. **Minimal Green**:

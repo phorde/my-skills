@@ -116,3 +116,21 @@ what remains outside its reach.
 Use this skill proportionately. Small mechanical changes can follow ordinary
 project checks directly. For larger multi-phase work, let this skill establish
 the evidence path that later work follows.
+
+## Project verification command
+
+Expose a noninteractive `verify:all` command that runs applicable lint, typecheck,
+unit, integration, build and Playwright E2E stages and returns their first failure.
+State each skipped or blocked stage and why. Tie commands and observable assertions to
+the spec anchors.
+
+Use an ephemeral `docker-compose.test.yml` for integration dependencies when the
+project uses Compose. Give each run a unique project name and use `tmpfs` for disposable
+database state. Wait for health checks, use synthetic fixtures and tear down test
+services and volumes on success, failure or interruption. Keep production state and
+credentials outside the test stack.
+
+Run the scripted browser flow with Playwright. Inspect applicable responsive and
+interactive flows with T3 `preview_*` when available and authorized. Use Playwright
+CLI as the first fallback and agent-browser CLI as the second. Record visual evidence
+and every required command's real exit code before claiming completion.
