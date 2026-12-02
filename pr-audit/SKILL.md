@@ -3,9 +3,8 @@ name: pr-audit
 description: Audit GitHub pull requests before merge, including contributor-claim verification, prompt-injection resistance, malicious-code and supply-chain review, regressions, tests, documentation, compatibility, base-branch targeting, and project-specific gates. Use when auditing PRs, deciding merge readiness, or landing approved PRs safely.
 license: MIT
 metadata:
-  author: phorde
   version: 1.1.0
-  upstream: local (phorde/my-skills)
+  upstream: Local
   last_synced: '2026-11-29'
   local_changes: Condensed hostile-PR static gate and landing workflow.
 ---

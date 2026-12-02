@@ -3,9 +3,8 @@ name: vault-bases
 description: Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, kanban boards, filters, or formulas in Obsidian.
 license: MIT
 metadata:
-  author: obsidianmd
   version: 1.0.0
-  upstream: obsidianmd/obsidian-skills (9c9560a)
+  upstream: UPSTREAM.json (9c9560a)
   last_synced: '2026-11-29'
   local_changes: Extracted functions into references/FUNCTIONS_REFERENCE.md and added Brain Vault .md-only indexing note.
 ---

@@ -3,9 +3,8 @@ name: vps-deploy
 description: Canonical deployment and production lifecycle engine on VPS marvin (ARM64). Use whenever deploying, updating, onboarding, checking health, or rolling back any web application or microservice on the VPS. Enforces GitOps push-to-deploy, native ARM64 compilation, immutable GHCR @sha256 digests, Tailnet-first Caddy routing, and the official `deploy` CLI.
 license: MIT
 metadata:
-  author: phorde
   version: 1.1.0
-  upstream: local (phorde/my-skills)
+  upstream: Local
   last_synced: '2026-11-29'
   local_changes: Marvin ARM64 GitOps -> GHCR @sha256 -> deploy/register-route workflow.
 ---

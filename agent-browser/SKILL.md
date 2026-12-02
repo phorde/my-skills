@@ -3,9 +3,8 @@ name: agent-browser
 description: Browser automation CLI for AI agents. Use when automating websites, E2E checks, form filling, screenshots, or data extraction when host preview tools are absent or standalone headless CLI automation is needed.
 license: Apache-2.0
 metadata:
-  author: vercel-labs
   version: 1.0.0
-  upstream: vercel-labs/agent-browser (3f43a2a)
+  upstream: UPSTREAM.json (3f43a2a)
   last_synced: '2026-11-29'
   local_changes: Concise description, bun add -g preference, and T3 preview_* precedence rule.
 allowed-tools: Bash(agent-browser:*), Bash(bunx agent-browser:*), Bash(npx agent-browser:*)

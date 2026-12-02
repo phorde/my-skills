@@ -3,11 +3,10 @@ name: reflect
 description: Propose one durable workflow improvement supported by evidence from a completed session.
 license: MIT
 metadata:
-  author: phorde
   version: 1.0.0
-  upstream: local (phorde/my-skills)
+  upstream: Local
   last_synced: '2026-12-02'
-  local_changes: Original Marvin workflow inspired by akitaonrails/my-skills.
+  local_changes: Evidence-based workflow review.
 ---
 
 # Reflect after a session

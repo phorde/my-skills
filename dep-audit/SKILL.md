@@ -3,11 +3,10 @@ name: dep-audit
 description: Block dependency changes with untrusted sources, suspicious names, new install hooks or unverified lockfiles.
 license: MIT
 metadata:
-  author: phorde
   version: 1.0.0
-  upstream: local (phorde/my-skills)
+  upstream: Local
   last_synced: '2026-12-02'
-  local_changes: Original Marvin workflow inspired by akitaonrails/my-skills.
+  local_changes: Dependency provenance and lifecycle checks.
 ---
 
 # Audit dependency changes

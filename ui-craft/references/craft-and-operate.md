@@ -1,6 +1,6 @@
 # Craft Floor & Operate-Mode Reference
 
-Distilled non-conflicting checks from `anthropics/skills` (`frontend-design`) and `pbakaus/impeccable` (`craft-floor.md`, `operate.md`, `harden.md`), adapted for Marvin operational, clinical, and React/Tailwind v4 surfaces.
+Checks for operational, clinical, and React/Tailwind v4 surfaces on Marvin. Source versions are recorded in UPSTREAM.json.
 
 ## 1. Mode Calibration
 

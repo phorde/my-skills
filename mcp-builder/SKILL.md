@@ -3,9 +3,8 @@ name: mcp-builder
 description: Design, implement and evaluate MCP servers in TypeScript or Python.
 license: Apache-2.0
 metadata:
-  author: anthropics
   version: 1.0.0
-  upstream: anthropics/skills (e4bb5d9)
+  upstream: UPSTREAM.json (e4bb5d9)
   last_synced: '2026-11-29'
   local_changes: Removed legacy node_mcp_server.md (v1), adapted npx->bunx, trimmed duplicate reference footer.
 ---

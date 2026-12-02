@@ -3,9 +3,8 @@ name: db-migrate
 description: Safe, zero-downtime database schema migration patterns. Covers expand-and-contract renames, concurrent indexing, batched backfills, idempotent DDL, and transactional safety across PostgreSQL, SQLite, Prisma, Drizzle, and Go migrations.
 license: MIT
 metadata:
-  author: phorde
   version: 1.0.0
-  upstream: local (phorde/my-skills)
+  upstream: Local
   last_synced: '2026-11-29'
   local_changes: Zero-downtime DDL expand-and-contract patterns.
 ---

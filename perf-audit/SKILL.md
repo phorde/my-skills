@@ -3,9 +3,8 @@ name: perf-audit
 description: Optimizes application performance across frontend, backend, queries, and databases. Use when performance requirements exist, when you suspect performance regressions, when Core Web Vitals or load times need improvement, when N+1 query patterns need fixing, or when profiling reveals bottlenecks.
 license: MIT
 metadata:
-  author: phorde
   version: 2.0.0
-  upstream: addyosmani/agent-skills (e997ac5)
+  upstream: UPSTREAM.json (e997ac5)
   last_synced: '2026-11-29'
   local_changes: Split diagnostic trees/budgets/rationalizations to references/measurement-and-triage.md; cross-linked react-audit and db-design.
 ---

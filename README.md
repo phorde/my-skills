@@ -1,8 +1,8 @@
 # my-skills
 
-Canonical master repository (`phorde/my-skills`) for autonomous agent skills across full-stack engineering, clinical AI safety, spec-driven development, databases, technical communication, and VPS architecture.
+Shared agent skills for software engineering, verification, databases, technical communication and VPS operations.
 
-Curated under Akita-style signal-over-noise discipline: high-value upstream skills retain official fidelity (`ui-craft`, `react-audit`, `pg-tuning`, `mcp-builder`, `vault-md`, `vault-bases`, `agent-browser`) alongside scar-driven Marvin engineering/operations skills.
+Each skill defines when to load it, which checks to run and what evidence to report. Supporting examples and long checklists live beside the skill entrypoint.
 
 Shared across all AI agent harnesses on this machine (Agent Standard, OpenCode, Claude Code, Codex, Gemini, and Antigravity CLI). Each harness's `skills/` directory holds per-skill symlinks pointing into `/home/ubuntu/projects/skills/<skill-name>` so editing a skill once updates every tool immediately while keeping harness-native directories isolated.
 
@@ -21,7 +21,7 @@ Shared across all AI agent harnesses on this machine (Agent Standard, OpenCode, 
 | **`db-design`** | Data & Storage | Relational modeling (3NF), ACID transactions, B-Tree/GIN/FTS5 indexing, `EXPLAIN`, SQLite WAL, and backup verify. |
 | **`db-migrate`** | Data & Backend | Zero-downtime DDL schema evolution (expand-and-contract, concurrent indexes, batched backfills). |
 | **`dep-audit`** | Supply Chain | Gate dependency changes against trusted sources, install hooks and lockfile drift. |
-| **`deep-modules`** | Software Architecture | Ousterhout deep modules: small interfaces hiding complex internals; eliminates pass-through classes. |
+| **`deep-modules`** | Software Architecture | Small interfaces hide implementation complexity and eliminate pass-through classes. |
 | **`dual-review`** | Review Architecture | Dual-agent full-context builder (Elephant) vs clean zero-history reviewer (Goldfish). |
 | **`ui-craft`** | Frontend Engineering | Design-system-first (`shadcn/ui` + Radix + Lucide), Dark/Light Tailwind v4 tokens (`#155dfc`), Operate-mode craft floor, and anti-slop checks. |
 | **`marvin-finish`** | Merge Gate | Verify the exact candidate SHA and reject unfinished work or weakened coverage. |
@@ -52,7 +52,7 @@ Shared across all AI agent harnesses on this machine (Agent Standard, OpenCode, 
 - **`scripts/engineering-db-gate.py`**: Read-only static analyzer for Python/TS/SQL/Prisma repos detecting unparameterized SQL interpolation, `SELECT *`, unguarded destructive DDL, empty `catch {}`/`except: pass`, missing API boundary validation markers, and unindexed foreign keys.
 
 ```bash
-python3 scripts/validate-skills.py
+python3 scripts/validate-skills.py --expect-count 30
 python3 -m unittest discover -s scripts -p "test_*.py"
 cd codemap/scripts && bun test codemap.test.ts
 ```
@@ -104,5 +104,5 @@ for h in "${HARNESS_DIRS[@]}"; do
     ln -sT "${skill%/}" "$h/$name" || exit 1
   done
 done
-python3 "$REPO/scripts/validate-skills.py"
+python3 "$REPO/scripts/validate-skills.py" --expect-count 30
 ```

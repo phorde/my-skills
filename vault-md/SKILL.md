@@ -3,9 +3,8 @@ name: vault-md
 description: Write Obsidian notes with valid wikilinks, embeds, callouts and properties.
 license: MIT
 metadata:
-  author: obsidianmd
   version: 1.0.0
-  upstream: obsidianmd/obsidian-skills (9c9560a)
+  upstream: UPSTREAM.json (9c9560a)
   last_synced: '2026-11-29'
   local_changes: Added Brain Vault artifacts/ guard cross-linking ../brain-artifacts/SKILL.md.
 ---

@@ -3,9 +3,8 @@ name: worktrees
 description: Use when isolating independent agent changes in Git worktrees under T3 Code.
 license: MIT
 metadata:
-  author: phorde
   version: 2.0.0
-  upstream: local (phorde/my-skills)
+  upstream: Local
   last_synced: '2026-12-02'
   local_changes: Use T3-managed worktrees and read-only Brain access.
 ---

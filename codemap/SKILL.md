@@ -3,9 +3,8 @@ name: codemap
 description: Generate comprehensive hierarchical codemaps for UNFAMILIAR repositories. Expensive operation - only use when explicitly asked for codebase documentation or initial repository mapping
 license: MIT
 metadata:
-  author: alvinunreal
   version: 1.0.0
-  upstream: alvinunreal/oh-my-opencode-slim (d78adce)
+  upstream: UPSTREAM.json (d78adce)
   last_synced: '2026-11-29'
   local_changes: Switched script runner to bun with node fallback; adjusted subagent wording.
 ---

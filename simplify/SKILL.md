@@ -3,9 +3,8 @@ name: simplify
 description: Simplifies code for clarity without changing behavior. Use for readability, maintainability, and complexity reduction after behavior is understood.
 license: MIT
 metadata:
-  author: alvinunreal
   version: 1.0.0
-  upstream: alvinunreal/oh-my-opencode-slim (d78adce)
+  upstream: UPSTREAM.json (d78adce)
   last_synced: '2026-11-29'
   local_changes: Generalized final section to Cross-Stack Guidance (TS/Bun, Python, SQL, Bash) and cross-linked deep-modules.
 ---

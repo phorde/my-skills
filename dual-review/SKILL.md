@@ -3,9 +3,8 @@ name: dual-review
 description: Dual-agent Elephant (full-context architect/builder) and Goldfish (zero-context independent critic) review workflow. Use before implementing complex changes or before merging significant diffs to eliminate tunnel vision and confirmation bias.
 license: MIT
 metadata:
-  author: phorde
   version: 1.0.0
-  upstream: local (phorde/my-skills)
+  upstream: Local
   last_synced: '2026-11-29'
   local_changes: Portable dual-agent zero-context review protocol.
 ---

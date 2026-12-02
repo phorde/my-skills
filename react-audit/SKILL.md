@@ -3,16 +3,15 @@ name: react-audit
 description: Audit React and Next.js code for waterfalls, bundle cost and unnecessary rendering.
 license: MIT
 metadata:
-  author: vercel
   version: 1.0.0
-  upstream: vercel-labs/agent-skills (5a37a63)
+  upstream: UPSTREAM.json (5a37a63)
   last_synced: '2026-11-29'
   local_changes: Pointed references to rules/ directory instead of compiled AGENTS.md; standardized metadata.
 ---
 
-# Vercel React Best Practices
+# React and Next.js performance audit
 
-Comprehensive performance optimization guide for React and Next.js applications, maintained by Vercel. Contains 70 rules across 8 categories, prioritized by impact to guide automated refactoring and code generation.
+Use the 70 rules across eight categories to prioritize React and Next.js performance fixes.
 
 ## When to Apply
 

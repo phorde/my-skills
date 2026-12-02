@@ -3,9 +3,8 @@ name: api-design
 description: Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.
 license: MIT
 metadata:
-  author: phorde
   version: 2.0.0
-  upstream: addyosmani/agent-skills (e997ac5)
+  upstream: UPSTREAM.json (e997ac5)
   last_synced: '2026-11-29'
   local_changes: Replaced deprecation-and-migration link with Deprecation/Sunset + db-migrate; split worked patterns to references/idempotency-and-patterns.md.
 ---

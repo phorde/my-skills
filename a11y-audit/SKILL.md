@@ -3,9 +3,8 @@ name: a11y-audit
 description: Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found. Use when auditing a page or component for accessibility, running axe-core or pa11y, triaging a11y violations, or checking screen reader and contrast issues before shipping.
 license: MIT
 metadata:
-  author: addyosmani
   version: 1.0.0
-  upstream: addyosmani/agent-skills (e997ac5)
+  upstream: UPSTREAM.json (e997ac5)
   last_synced: '2026-11-29'
   local_changes: Cross-linked ../ui-craft/SKILL.md and swapped npx->bunx with fallback.
 ---

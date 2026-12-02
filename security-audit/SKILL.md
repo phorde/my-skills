@@ -3,9 +3,8 @@ name: security-audit
 description: Threat-model and audit a codebase, commit range, or pull request for exploitable vulnerabilities, prompt and data injection, authentication or authorization bypass, tenant-data exposure, privilege escalation, malicious code/backdoors, unsafe execution, secrets leakage, supply-chain and CI compromise, insecure persistence, and denial of service. Use for dedicated security reviews, release gates, suspicious contributions, or requests to verify that a project protects users and their data.
 license: MIT
 metadata:
-  author: phorde
   version: 2.0.0
-  upstream: cloudflare/security-audit-skill (c1c8a8c)
+  upstream: UPSTREAM.json (c1c8a8c)
   last_synced: '2026-11-29'
   local_changes: Adapted for Marvin with scripts/security-surface.sh, prompt-injection boundary, and split Phases 3-6 + GitHub alerts into references/.
 ---

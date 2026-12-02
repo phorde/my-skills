@@ -3,9 +3,8 @@ name: eng-invariants
 description: Core software engineering invariants across backend, frontend, CLI, and systems code. Enforces high cohesion/low coupling, pure domain cores with explicit I/O shells, strict boundary validation, idempotency, state machines, structured errors, and balanced testing pyramids. Use alongside deep-modules and api-design.
 license: MIT
 metadata:
-  author: phorde
   version: 1.1.0
-  upstream: local (phorde/my-skills)
+  upstream: Local
   last_synced: '2026-11-29'
   local_changes: Added scripts/engineering-db-gate.py deterministic check reference.
 ---

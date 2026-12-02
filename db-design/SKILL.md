@@ -3,9 +3,8 @@ name: db-design
 description: Core storage and database engineering fundamentals across PostgreSQL (Neon/Supabase), SQLite (WAL, FTS5, online .backup), and Redis. Covers normalization vs intentional denormalization, ACID transactions, isolation levels, B-Tree/GIN/partial indexing, EXPLAIN plans, locking, N+1 prevention, and backup restore verification.
 license: MIT
 metadata:
-  author: phorde
   version: 1.0.0
-  upstream: local (phorde/my-skills)
+  upstream: Local
   last_synced: '2026-11-29'
   local_changes: Marvin Postgres/SQLite WAL+FTS5/Redis invariants.
 ---

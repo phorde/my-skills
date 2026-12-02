@@ -3,9 +3,8 @@ name: ui-craft
 description: Design-system-first frontend architecture and accessible UI composition. Enforces shadcn/ui + Radix primitives, Lucide icons, Tailwind v4 Dark/Light semantic tokens (#155dfc accent), Operate-mode restraint, anti-slop craft checks, responsive layout verification, and keyboard/ARIA ergonomics. Use whenever building or updating React/Next.js interfaces, HTML ops screens, components, forms, dialogs, or interactive workflows.
 license: MIT
 metadata:
-  author: phorde
   version: 2.0.0
-  upstream: local (informed by anthropics/skills frontend-design & pbakaus/impeccable)
+  upstream: Local with external references in UPSTREAM.json
   last_synced: '2026-11-29'
   local_changes: Curated Operate-mode craft floor, anti-slop refusals, and browser-surface rules onto shadcn/ui + Tailwind v4 (#155dfc) base without marketing bias or binary launcher dependencies.
 ---

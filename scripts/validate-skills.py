@@ -23,7 +23,7 @@ import yaml
 
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MD_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
-REQUIRED_META_KEYS = ("author", "version", "upstream", "last_synced", "local_changes")
+REQUIRED_META_KEYS = ("version", "upstream", "last_synced", "local_changes")
 NON_SKILL_DIRS = {"scripts", ".git"}
 
 DEFAULT_HARNESS_DIRS = [

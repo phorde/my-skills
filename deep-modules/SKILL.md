@@ -1,13 +1,12 @@
 ---
 name: deep-modules
-description: Architecture design principles inspired by John Ousterhout's Philosophy of Software Design. Enforces deep modules with simple interfaces hiding high complexity, eliminates shallow pass-through abstractions, forbids classitis/file-splattering, and defines errors out of existence.
+description: Design deep modules that hide implementation complexity behind simple interfaces.
 license: MIT
 metadata:
-  author: phorde
   version: 1.0.0
-  upstream: local (phorde/my-skills)
+  upstream: Local
   last_synced: '2026-11-29'
-  local_changes: Ousterhout deep module design invariants.
+  local_changes: Deep-module design and error-handling invariants.
 ---
 
 # Deep Modules Architecture

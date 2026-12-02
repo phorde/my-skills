@@ -3,11 +3,10 @@ name: marvin-finish
 description: Gate a Marvin merge on clean scope, intact tests and verify:all evidence for the candidate SHA.
 license: MIT
 metadata:
-  author: phorde
   version: 1.0.0
-  upstream: local (phorde/my-skills)
+  upstream: Local
   last_synced: '2026-12-02'
-  local_changes: Original Marvin workflow inspired by akitaonrails/my-skills.
+  local_changes: Merge gate for the candidate SHA.
 ---
 
 # Finish a Marvin change

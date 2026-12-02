@@ -3,9 +3,8 @@ name: brain-artifacts
 description: Publish reports, audits, dossiers, and long summaries as compact OKF Markdown artifacts in the Brain Vault for deterministic offline HTML rendering and cross-device Syncthing distribution.
 license: MIT
 metadata:
-  author: phorde
   version: 1.1.0
-  upstream: local (phorde/my-skills)
+  upstream: Local
   last_synced: '2026-11-29'
   local_changes: Brain Vault v2 HTML-safe OKF publishing rules.
 ---
