@@ -64,7 +64,7 @@ cd codemap/scripts && bun test codemap.test.ts
 | Harness | Skills Directory | Link Type |
 | :--- | :--- | :--- |
 | **Shared / Agent Standard** | `~/.agents/skills/` | Per-skill symlink |
-| **OpenCode** | `~/.config/opencode/skills/` | Per-skill symlink (+ local `oh-my-opencode-slim/`) |
+| **OpenCode** | `~/.config/opencode/skills/` | Per-skill symlink |
 | **Claude Code** | `~/.claude/skills/` | Per-skill symlink |
 | **Codex** | `~/.codex/skills/` | Per-skill symlink (+ built-in `.system/`) |
 | **Gemini** | `~/.gemini/config/skills/` | Per-skill symlink |
