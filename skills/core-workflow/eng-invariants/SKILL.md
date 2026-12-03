@@ -1,6 +1,6 @@
 ---
 name: eng-invariants
-description: Core software engineering invariants across backend, frontend, CLI, and systems code. Enforces high cohesion/low coupling, pure domain cores with explicit I/O shells, strict boundary validation, idempotency, state machines, structured errors, and balanced testing pyramids. Use alongside deep-modules and api-design.
+description: Core software engineering invariants across backend, frontend, CLI, and systems code. Enforces high cohesion/low coupling, pure domain cores with explicit I/O shells, strict boundary validation, idempotency, state machines, structured errors, and balanced testing pyramids. Use alongside api-design.
 license: MIT
 metadata:
   version: 1.1.0
@@ -16,7 +16,7 @@ Apply durable engineering principles before coding or refactoring across Python,
 ## 1. Architecture, Cohesion & Dependency Direction
 
 - **Functional Core, Imperative Shell:** Keep business rules, parsers, state transitions, and pricing/clinical logic in pure, deterministic functions; push filesystem, network, clocks, and DB side effects to narrow outer adapters.
-- **High Cohesion, Low Coupling:** Group code that changes together (`module` per capability, not `controllers/` + `helpers/` scatter). Keep module surfaces small and deep (`SKILL.md`).
+- **High Cohesion, Low Coupling:** Group code that changes together (`module` per capability, not `controllers/` + `helpers/` scatter). Keep module surfaces small. See [Simplify within the existing contract](#simplify-within-the-existing-contract).
 - **One Direction of Dependencies:** Domain code must never import transport frameworks (`FastAPI`, `NextRequest`) or CLI parsers.
 
 ## 2. Correctness, Boundaries & Failure Modes
@@ -38,7 +38,7 @@ Apply durable engineering principles before coding or refactoring across Python,
 - **Integration Tests (Real Boundaries):** Exercise real SQLite/Postgres queries, subprocess CLI exit codes, HTTP handlers, and atomic lock/rollback behavior instead of tautological mocks.
 - **Minimal E2E / Smoke Gates:** Verify critical end-to-end user journeys before release; run full typecheck, test suite, and build cleanly without relaxed assertions.
 - Use `verify-gate` to plan non-trivial verification.
-- Run the deterministic static gate `python3 ../scripts/engineering-db-gate.py <repo>` (relative to the skills root) to catch unparameterized SQL, `SELECT *`, unguarded DDL, empty `catch {}`/`except: pass`, missing API boundary validation, and unindexed FKs.
+- Run the deterministic static gate `python3 ~/projects/skills/scripts/engineering-db-gate.py <repo>` to catch unparameterized SQL, `SELECT *`, unguarded DDL, empty `catch {}`/`except: pass`, missing API boundary validation, and unindexed FKs.
 
 ## Simplify within the existing contract
 

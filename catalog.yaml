@@ -42,8 +42,6 @@ harnesses:
   ~/.config/opencode/skills: native-only
   ~/.gemini/config/skills: curated
   ~/.gemini/antigravity-cli/skills: native-only
-  ~/.t3/userdata/providers/antigravity/*/config/skills: curated
-  ~/.t3/userdata/providers/antigravity/*/antigravity-cli/skills: native-only
 opencode_profiles:
   explorer:
   - api-design
