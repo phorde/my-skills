@@ -385,6 +385,7 @@ def main(argv: list[str] | None = None) -> int:
     present = set(repo_root.glob("skills/**/SKILL.md"))
     expected = {path / "SKILL.md" for path in skill_dirs}
     errors = [f"orphan entrypoint: {path}" for path in sorted(present - expected)]
+    warnings = []
     if args.expect_count is not None and len(skill_names) != args.expect_count:
         errors.append(f"expected {args.expect_count} skills; found {len(skill_names)}")
     stats: dict[str, dict] = {}
@@ -440,8 +441,10 @@ def main(argv: list[str] | None = None) -> int:
             if active - allowed:
                 errors.append("Codex has an enabled plugin outside the allowlist")
             remote_cache = args.check_codex_config.parent / "plugins/cache/openai-curated-remote"
-            if remote_cache.is_dir() and any(remote_cache.iterdir()):
-                errors.append("Codex remote plugin cache was repopulated")
+            if (remote_cache / "superpowers").exists():
+                errors.append("Removed Superpowers cache has reappeared")
+            elif remote_cache.is_dir() and any(remote_cache.iterdir()):
+                warnings.append("Managed client recreated remote cache; local discovery remains disabled")
         except (OSError, ValueError):
             errors.append("cannot inspect Codex plugin policy")
     if args.check_brain:
@@ -461,6 +464,7 @@ def main(argv: list[str] | None = None) -> int:
         "skill_count": len(skill_dirs),
         "error_count": len(errors),
         "errors": errors,
+        "warnings": warnings,
         "harnesses": harness_summary,
         "skills": stats,
     }
@@ -471,6 +475,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Skills checked: {len(skill_dirs)} | Errors: {len(errors)}")
         if harness_summary:
             print(f"Harnesses checked: {len(harness_summary)}")
+        for warning in warnings:
+            print(f"  WARN: {warning}")
         for e in errors:
             print(f"  FAIL: {e}")
 
