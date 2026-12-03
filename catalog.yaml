@@ -1,0 +1,84 @@
+domains:
+  core-workflow:
+  - codemap
+  - dual-review
+  - eng-invariants
+  - marvin-finish
+  - root-debug
+  - spec-tdd
+  - worktrees
+  frontend-design:
+  - a11y-audit
+  - agent-browser
+  - perf-audit
+  - ui-craft
+  backend-infra:
+  - api-design
+  - db-design
+  - db-migrate
+  - mcp-builder
+  - pg-tuning
+  - vps-deploy
+  security-verify:
+  - dep-audit
+  - pr-audit
+  - security-audit
+  - verify-gate
+  brain-docs:
+  - brain-artifacts
+  - tech-write
+  - vault-bases
+  - vault-md
+merged:
+  deep-modules: eng-invariants
+  simplify: eng-invariants
+  react-audit: perf-audit
+  step-back: root-debug
+  reflect: root-debug
+harnesses:
+  ~/.agents/skills: curated
+  ~/.claude/skills: curated
+  ~/.codex/skills: native-only
+  ~/.config/opencode/skills: native-only
+  ~/.gemini/config/skills: curated
+  ~/.gemini/antigravity-cli/skills: native-only
+  ~/.t3/userdata/providers/antigravity/*/config/skills: curated
+  ~/.t3/userdata/providers/antigravity/*/antigravity-cli/skills: native-only
+opencode_profiles:
+  explorer:
+  - api-design
+  - codemap
+  - eng-invariants
+  - root-debug
+  - security-audit
+  - verify-gate
+  implementer:
+  - a11y-audit
+  - api-design
+  - db-design
+  - db-migrate
+  - eng-invariants
+  - mcp-builder
+  - perf-audit
+  - pg-tuning
+  - root-debug
+  - spec-tdd
+  - ui-craft
+  - verify-gate
+  reviewer:
+  - a11y-audit
+  - dep-audit
+  - dual-review
+  - eng-invariants
+  - marvin-finish
+  - perf-audit
+  - pr-audit
+  - security-audit
+  - verify-gate
+  designer:
+  - a11y-audit
+  - agent-browser
+  - perf-audit
+  - ui-craft
+codex_local_plugins:
+- visualize@openai-bundled

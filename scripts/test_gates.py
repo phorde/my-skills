@@ -54,8 +54,18 @@ class ValidateSkillsTests(unittest.TestCase):
             harness.mkdir()
             (harness / "alpha").symlink_to(repo / "beta")
             (harness / "beta").symlink_to(repo / "beta")
-            errs, _ = validate_skills.validate_harnesses(repo, {"alpha", "beta"}, [harness])
-            self.assertTrue(any("invalid symlink target alpha" in e for e in errs))
+            errs, _ = validate_skills.validate_harnesses(
+                [(harness, "curated")], {"alpha": repo / "alpha", "beta": repo / "beta"}
+            )
+            self.assertTrue(any("invalid or dangling symlink alpha" in e for e in errs))
+
+
+    def test_reports_unknown_skill_even_without_a_symlink(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "foreign").mkdir()
+            errors, _ = validate_skills.validate_harnesses([(root, "native-only")], {})
+            self.assertTrue(any("unexpected skill entry foreign" in error for error in errors))
 
 
 class EngineeringDbGateTests(unittest.TestCase):

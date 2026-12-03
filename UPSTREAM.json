@@ -39,13 +39,7 @@
       "sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "date": "2026-11-20",
       "license": "MIT",
-      "skills": {
-        "react-audit": {
-          "upstream_path": "skills/react-best-practices",
-          "mode": "curated-upstream",
-          "local_changes": "Pointed references to rules/ directory instead of compiled AGENTS.md; standardized metadata."
-        }
-      }
+      "skills": {}
     },
     {
       "repo": "supabase/agent-skills",
@@ -108,7 +102,7 @@
         "a11y-audit": {
           "upstream_path": "skills/accessibility-engineering",
           "mode": "curated-upstream",
-          "local_changes": "Cross-linked ../frontend-ui-ux/SKILL.md and swapped npx->bunx with fallback."
+          "local_changes": "Cross-linked ui-craft, pinned accessibility scanners, and aligned UI checks with Marvin tokens."
         },
         "api-design": {
           "upstream_path": "skills/api-and-interface-design",
@@ -134,16 +128,6 @@
           "upstream_path": "src/skills/codemap",
           "mode": "curated-upstream",
           "local_changes": "Switched script runner to bun with node fallback; adjusted subagent wording."
-        },
-        "step-back": {
-          "upstream_path": "src/skills/step-back + src/skills/deanchor",
-          "mode": "consolidated",
-          "local_changes": "Merged step-back and deanchor into one compact skill with cross-links to deep-modules and simplify."
-        },
-        "simplify": {
-          "upstream_path": "src/skills/simplify",
-          "mode": "curated-upstream",
-          "local_changes": "Generalized final section to Cross-Stack Guidance (TS/Bun, Python, SQL, Bash) and cross-linked deep-modules."
         },
         "verify-gate": {
           "upstream_path": "src/skills/verification-planning",
@@ -183,13 +167,11 @@
     "brain-artifacts",
     "db-design",
     "db-migrate",
-    "deep-modules",
     "dep-audit",
     "dual-review",
     "eng-invariants",
     "marvin-finish",
     "pr-audit",
-    "reflect",
     "root-debug",
     "spec-tdd",
     "tech-write",
@@ -217,5 +199,57 @@
       "upstream": "alvinunreal/oh-my-opencode-slim",
       "reason": "134L .slim/deepwork workflow overlapping with spec-tdd, verify-gate, and T3 /plan /goal."
     }
-  ]
+  ],
+  "incorporated": {
+    "react-audit": {
+      "into": "perf-audit",
+      "provenance": {
+        "repo": "vercel-labs/agent-skills",
+        "url": "https://github.com/vercel-labs/agent-skills",
+        "sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+        "license": "MIT"
+      },
+      "source": {
+        "upstream_path": "skills/react-best-practices",
+        "mode": "curated-upstream",
+        "local_changes": "Pointed references to rules/ directory instead of compiled AGENTS.md; standardized metadata."
+      }
+    },
+    "simplify": {
+      "into": "eng-invariants",
+      "provenance": {
+        "repo": "alvinunreal/oh-my-opencode-slim",
+        "url": "https://github.com/alvinunreal/oh-my-opencode-slim",
+        "sha": "d78adcea1dc42b62288d13390fedcd53cfc49309",
+        "license": "MIT"
+      },
+      "source": {
+        "upstream_path": "src/skills/simplify",
+        "mode": "curated-upstream",
+        "local_changes": "Generalized final section to Cross-Stack Guidance (TS/Bun, Python, SQL, Bash) and cross-linked deep-modules."
+      }
+    },
+    "step-back": {
+      "into": "root-debug",
+      "provenance": {
+        "repo": "alvinunreal/oh-my-opencode-slim",
+        "url": "https://github.com/alvinunreal/oh-my-opencode-slim",
+        "sha": "d78adcea1dc42b62288d13390fedcd53cfc49309",
+        "license": "MIT"
+      },
+      "source": {
+        "upstream_path": "src/skills/step-back + src/skills/deanchor",
+        "mode": "consolidated",
+        "local_changes": "Merged step-back and deanchor into one compact skill with cross-links to deep-modules and simplify."
+      }
+    },
+    "deep-modules": {
+      "into": "eng-invariants",
+      "provenance": "Local my-skills history"
+    },
+    "reflect": {
+      "into": "root-debug",
+      "provenance": "Local my-skills history"
+    }
+  }
 }
