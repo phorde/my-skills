@@ -3,6 +3,7 @@ domains:
   - codemap
   - dual-review
   - eng-invariants
+  - fleet-routing
   - marvin-finish
   - root-debug
   - spec-tdd

@@ -170,6 +170,7 @@
     "dep-audit",
     "dual-review",
     "eng-invariants",
+    "fleet-routing",
     "marvin-finish",
     "pr-audit",
     "root-debug",
