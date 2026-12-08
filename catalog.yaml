@@ -1,6 +1,7 @@
 domains:
   core-workflow:
   - codemap
+  - deterministic-pipelines
   - dual-review
   - eng-invariants
   - fleet-routing

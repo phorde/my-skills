@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-08",
   "upstreams": [
     {
       "repo": "anthropics/skills",
@@ -168,6 +168,7 @@
     "db-design",
     "db-migrate",
     "dep-audit",
+    "deterministic-pipelines",
     "dual-review",
     "eng-invariants",
     "fleet-routing",
