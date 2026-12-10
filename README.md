@@ -8,7 +8,7 @@ Shared across all AI agent harnesses on this machine (Antigravity / 4x T3 profil
 
 ---
 
-## Skills Catalog (27 Curated Skills)
+## Skills Catalog (29 Curated Skills)
 
 | Skill | Category | Trigger / Purpose |
 | :--- | :--- | :--- |
@@ -21,8 +21,10 @@ Shared across all AI agent harnesses on this machine (Antigravity / 4x T3 profil
 | **`database-fundamentals`** | Data & Storage | Relational modeling (3NF), ACID transactions, B-Tree/GIN/FTS5 indexing, `EXPLAIN`, SQLite WAL, and backup verify. |
 | **`database-migrations`** | Data & Backend | Zero-downtime DDL schema evolution (expand-and-contract, concurrent indexes, batched backfills). |
 | **`deep-modules`** | Software Architecture | Ousterhout deep modules: small interfaces hiding complex internals; eliminates pass-through classes. |
+| **`deterministic-pipelines`** | Engineering & Automation | Reproducible transformations, incremental builds, content-addressed caching and bounded model inference. |
 | **`elephant-goldfish`** | Review Architecture | Dual-agent full-context builder (Elephant) vs clean zero-history reviewer (Goldfish). |
 | **`frontend-ui-ux`** | Frontend Engineering | Design-system-first (`shadcn/ui` + Radix + Lucide), Dark/Light Tailwind v4 tokens (`#155dfc`), Operate-mode craft floor, and anti-slop checks. |
+| **`interactive-content-engineering`** | Interactive Publishing | Typed component registries, scientific visualization, simulations, audio, accessible fallbacks and deterministic export. |
 | **`mcp-builder`** | Agent Tooling | Production Python (`FastMCP`) and TypeScript (`@modelcontextprotocol/server` v2) MCP design, testing, and evals. |
 | **`obsidian-bases`** | Knowledge & PKM | `.base` YAML views (`table`, `cards`, `list`, `kanban`, `map`), filters, Duration math, and summaries. |
 | **`obsidian-markdown`** | Knowledge & PKM | Obsidian Flavored Markdown wikilinks, embeds, callouts, properties, and Brain Vault artifact separation. |
@@ -32,7 +34,7 @@ Shared across all AI agent harnesses on this machine (Antigravity / 4x T3 profil
 | **`security-audit`** | Security & Compliance | Threat modeling, injection, auth/tenant isolation, supply-chain/CI review, adversarial verification, and secrets/PHI hygiene. |
 | **`simplify`** | Code Health | Preserves behavior while reducing accidental complexity, nesting, and dead code across stacks. |
 | **`software-engineering-fundamentals`** | Software Architecture | Pure core/imperative shell, boundary validation, state machines, idempotency, static DB/code gate, and testing pyramid invariants. |
-| **`spec-driven-tdd`** | Architecture & Process | Evidence-based stack selection, parametric modeling, single-doc `PRD.md`, and Red-Green-Refactor execution. |
+| **`spec-driven-tdd`** | Architecture & Process | Evidence-based stack selection, parametric modeling, adaptive specification architecture, and risk-proportionate TDD. |
 | **`systematic-debugging`** | Diagnostics & Quality | Four-phase scientific root-cause investigation before any patch. |
 | **`technical-communication`** | Writing & Reporting | ASD-STE100 (~80%) clarity (`pt-BR` human replies / English contracts), 6-state taxonomy, and evidence discipline. |
 | **`vercel-react-best-practices`** | Frontend & Next.js | Prioritized React 19 & Next.js App Router performance, RSC boundary, and bundle rules. |

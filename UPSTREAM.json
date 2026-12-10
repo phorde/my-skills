@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-10",
   "upstreams": [
     {
       "repo": "anthropics/skills",
@@ -184,8 +184,10 @@
     "database-fundamentals",
     "database-migrations",
     "deep-modules",
+    "deterministic-pipelines",
     "elephant-goldfish",
     "frontend-ui-ux",
+    "interactive-content-engineering",
     "pr-audit",
     "software-engineering-fundamentals",
     "spec-driven-tdd",
