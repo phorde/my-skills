@@ -20,7 +20,7 @@ Split creation from adversarial review across **context boundaries** so the revi
 
 - High-stakes specs, database migrations, security boundaries, or multi-file refactors.
 - Before calling a complex implementation "done" or opening/merging a PR.
-- Whenever you notice tunnel vision or repeated patches (use `root-debug` to reassess the invariant).
+- Whenever you notice tunnel vision or repeated patches (use `root-debug` to reassess the invariant). Skip a separate review for low-risk increments with sufficient deterministic evidence.
 
 ## Step 1 — Frame & Deterministically Verify Packet (Elephant)
 
@@ -52,4 +52,4 @@ Launch a fresh-context review subagent via your harness tool (`invoke_subagent`,
 
 1. Verify every `Blocker` and `Major` directly against code/behavior (reject false positives with evidence; fix genuine issues).
 2. Re-run the project verification gate (`tests`, `lint`, `typecheck`).
-3. If architectural changes were required, run one more fresh `Goldfish` pass on the final diff (max 2 loops; stop and consult the user on fundamental design ambiguity).
+3. Re-review materially changed findings or boundaries. Record unresolved critical decisions with their affected acceptance criteria, and continue independent work.

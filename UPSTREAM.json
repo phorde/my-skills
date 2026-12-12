@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-12",
   "upstreams": [
     {
       "repo": "anthropics/skills",
@@ -127,7 +127,7 @@
         "codemap": {
           "upstream_path": "src/skills/codemap",
           "mode": "curated-upstream",
-          "local_changes": "Switched script runner to bun with node fallback; adjusted subagent wording."
+          "local_changes": "Scoped discovery, incremental maps and optional bounded delegation; Bun/Node runner."
         },
         "verify-gate": {
           "upstream_path": "src/skills/verification-planning",
@@ -137,7 +137,7 @@
         "worktrees": {
           "upstream_path": "src/skills/worktrees",
           "mode": "curated-upstream",
-          "local_changes": "Added .ignore allowlist management alongside .gitignore for OpenCode visibility."
+          "local_changes": "Retain T3-managed isolation and use the existing scheduler’s checkout and cleanup protocol."
         }
       },
       "pruned_skills": [
@@ -165,8 +165,10 @@
   ],
   "local_skills": [
     "brain-artifacts",
+    "context-economy",
     "db-design",
     "db-migrate",
+    "decision-models",
     "dep-audit",
     "deterministic-pipelines",
     "dual-review",

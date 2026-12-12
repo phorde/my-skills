@@ -1,6 +1,8 @@
 domains:
   core-workflow:
   - codemap
+  - context-economy
+  - decision-models
   - deterministic-pipelines
   - dual-review
   - eng-invariants
