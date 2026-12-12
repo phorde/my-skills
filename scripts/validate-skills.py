@@ -28,6 +28,8 @@ MD_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 REQUIRED_META_KEYS = ("version", "upstream", "last_synced", "local_changes")
 NATIVE_CODEX = {"create-statusline", "imagegen", "openai-docs", "review-agent",
                 "skill-creator", "skill-installer"}
+# Bundled in newer Codex versions. Keep the current and preceding layouts valid.
+OPTIONAL_NATIVE_CODEX = {"match-settings-to-the-task"}
 
 
 class _StrictSafeLoader(yaml.SafeLoader):
@@ -219,8 +221,9 @@ def validate_harnesses(roots: list[tuple[Path, str]],
         for entry in sorted(root.iterdir()):
             if entry.name == ".system" and root.parts[-2:] == (".codex", "skills"):
                 native = {path.parent.name for path in entry.rglob("SKILL.md")}
-                if native != NATIVE_CODEX:
-                    errors.append(f"{entry}: native skill drift: {sorted(native ^ NATIVE_CODEX)}")
+                drift = (NATIVE_CODEX - native) | (native - NATIVE_CODEX - OPTIONAL_NATIVE_CODEX)
+                if drift:
+                    errors.append(f"{entry}: native skill drift: {sorted(drift)}")
                 continue
             if entry.name in {".DS_Store", ".gitignore", ".gitkeep"}:
                 continue
