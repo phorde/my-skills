@@ -1,13 +1,13 @@
 ---
 name: codemap
-description: Generate comprehensive hierarchical codemaps for UNFAMILIAR repositories. Expensive operation - only use when explicitly asked for codebase documentation or initial repository mapping
+description: Generate or incrementally refresh a repository map when unfamiliar architecture repeatedly causes costly discovery, or when explicitly requested. Prefer scoped search for ordinary edits.
 license: MIT
 metadata:
   author: alvinunreal
-  version: 1.0.0
+  version: 1.1.0
   upstream: alvinunreal/oh-my-opencode-slim (d78adce)
-  last_synced: '2026-11-29'
-  local_changes: Switched script runner to bun with node fallback; adjusted subagent wording.
+  last_synced: '2026-12-12'
+  local_changes: Retain incremental mapping; use scoped discovery and bounded optional delegation.
 ---
 
 # Codemap Skill
@@ -18,7 +18,7 @@ You help users understand and map repositories by creating hierarchical codemaps
 
 - User asks to understand/map a repository
 - User wants codebase documentation
-- Starting work on an unfamiliar codebase
+- Starting broad work on an unfamiliar codebase when a reusable map will amortize its creation cost
 
 ## Workflow
 
@@ -59,7 +59,7 @@ This creates:
 - `.slim/codemap.json` - File and folder hashes for change detection
 - Empty `codemap.md` files in all relevant subdirectories
 
-4. **Delegate codemap writing to Fixer agents** - Spawn one fixer per folder to read code and create or update its specific `codemap.md` file.
+4. **Map only the relevant folders.** Use existing symbols, manifests and entry points first. Delegate independent areas only when their size or complexity justifies the overhead; otherwise map them in one session. Bound parallel writers.
 
 ### Step 3: Detect Changes (If state already exists)
 
@@ -76,7 +76,7 @@ bun "<skill-dir>/scripts/codemap.mjs" changes \
    - Modified files
    - Affected folders
 
-3. **Only update affected codemaps** - Spawn one subagent per affected folder to update its `codemap.md`.
+3. **Only update affected codemaps** - Batch related folders; delegate independent, substantial areas only when beneficial. Do not start an agent per directory by default.
 4. **Run update** to save new state:
 
 ```bash
@@ -105,12 +105,12 @@ Once all specific directories are mapped, the Orchestrator must create or update
 
 A full codemap is available at `codemap.md` in the project root.
 
-Before working on any task, read `codemap.md` to understand:
+For broad or unfamiliar work, consult the relevant sections of `codemap.md` to understand:
 - Project architecture and entry points
 - Directory responsibilities and design patterns
 - Data flow and integration points between modules
 
-For deep work on a specific folder, also read that folder's `codemap.md`.
+For focused work, use scoped search first and consult only the relevant sub-map if useful. Verify maps against current source.
 ```
 
 This is idempotent - repeated codemap runs will detect the existing section and skip. No duplication.

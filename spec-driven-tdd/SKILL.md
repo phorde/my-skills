@@ -4,10 +4,10 @@ description: Define and evolve software requirements, architecture, domain contr
 license: MIT
 metadata:
   author: phorde
-  version: 2.0.0
+  version: 2.1.0
   upstream: local (phorde/my-skills)
-  last_synced: '2026-12-10'
-  local_changes: Adaptive specification architecture, evidence-based stack selection, vertical slices and risk-proportionate TDD.
+  last_synced: '2026-12-12'
+  local_changes: Adaptive SDD, incremental delivery, persistent acceptance trace and nonblocking decision queue.
 ---
 
 # Specification-driven engineering
@@ -18,7 +18,7 @@ metadata:
 - Distinguish binding requirements, preferences, assumptions, examples and open questions. Parameterize domain entities; example instances are seeds, not hardcoded branches.
 - Define scope, non-goals, domain invariants, interfaces/state transitions, failure cases, measurable acceptance criteria and relevant nonfunctional requirements. Assign stable identifiers when useful for traceability.
 - Select a stack by evidence: team familiarity, domain fit, lifecycle, licenses, accessibility, security, deployment architecture, performance and total maintenance cost. Compare the existing stack with the simplest credible alternatives; spike uncertain choices before committing.
-- Clarify only material unresolved decisions that cannot safely be inferred; resolve reversible choices autonomously and record consequential assumptions.
+- Resolve reversible choices autonomously inside authorization. Record material unresolved decisions with alternatives, recommendation and blocked dependencies; continue independent work. Never infer consent for new costs or actions outside authorization.
 
 ## 2. Choose the specification architecture
 
@@ -38,7 +38,7 @@ Document authority, ownership, status, cross-links and synchronization rules. Re
 
 ## 3. Deliver vertical slices
 
-For each bounded slice: specify behavior and acceptance -> identify negative/edge tests -> implement -> verify -> reconcile specs/code/evidence.
+For each bounded slice: specify behavior and acceptance -> identify negative/edge tests -> implement -> verify -> reconcile specs/code/evidence -> deploy if authorized and safe. Record acceptance IDs, commit, test evidence and rollback for material changes.
 
 - For behavioral changes, prefer verified Red (fails for expected behavioral reason), minimal Green, then Refactor. Do not weaken tests to fit broken implementation; revise the requirement explicitly when necessary.
 - For migrations, UI, operational, research or content changes, choose the appropriate executable or manual evidence instead of fabricating a red test. Use contract, integration, property, visual or restore tests as warranted.
@@ -48,4 +48,4 @@ For each bounded slice: specify behavior and acceptance -> identify negative/edg
 
 ## Completion
 
-Report criteria met, evidence actually obtained, regressions checked, deviations and unresolved blockers. Do not claim tests or independent review that were not performed. A slice is complete only when applicable acceptance criteria pass; report partial completion honestly. Avoid expanding scope to achieve an artificial 100% milestone.
+Report criteria met, evidence actually obtained, regressions checked, deviations and unresolved blockers. Do not claim tests or independent review that were not performed. A slice is complete only when applicable acceptance criteria pass; report partial completion honestly. Avoid expanding scope to achieve an artificial 100% milestone. For explicitly continuous missions, review residual risks, feedback and improvement opportunities as a prioritized backlog after accepting each slice; do not reopen accepted work without new evidence.

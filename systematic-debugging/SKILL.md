@@ -4,15 +4,15 @@ description: Use when encountering any bug, test failure, runtime error, or unex
 license: MIT
 metadata:
   author: phorde
-  version: 1.0.0
+  version: 1.1.0
   upstream: local (phorde/my-skills)
-  last_synced: '2026-11-29'
-  local_changes: Four-phase scientific root-cause investigation protocol.
+  last_synced: '2026-12-12'
+  local_changes: Risk-proportionate causal investigation and non-duplicative regression verification.
 ---
 
 # Systematic Debugging
 
-Eliminate guesswork. Find the single root cause before touching any production code.
+Eliminate guesswork. Identify the causal mechanism before applying a production fix; multiple contributing causes are possible.
 
 ---
 
@@ -22,7 +22,7 @@ Eliminate guesswork. Find the single root cause before touching any production c
 NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
 ```
 
-If you have not verified the root cause, you are strictly forbidden from editing production code or proposing fixes.
+Do not land a speculative fix. Reversible diagnostic probes and competing hypotheses are allowed; validate the causal explanation with evidence.
 
 ---
 
@@ -71,10 +71,10 @@ Do **NOT** skip this process when:
 
 ### Phase 4: Implementation & Regression Verification
 1. **Red Test First**:
-   - Write an automated regression test reproducing the exact failure. The test MUST fail.
+   - For behavioral defects, reproduce with a focused failing test when feasible. For environmental, operational or visual defects use equivalent controlled evidence; do not manufacture a failing test.
 2. **Surgical Fix**:
    - Apply the minimal code change necessary to satisfy the invariant at its root cause.
    - Never apply speculative cleanup or unrelated changes in the same patch.
 3. **Full Suite Verification**:
    - Run the regression test: verify it passes (Green).
-   - Run the entire project test suite: verify zero collateral regressions.
+   - Run focused regression checks, then all required project/release gates. Broaden for affected boundaries or unresolved risk; record untested scope instead of claiming zero regressions.

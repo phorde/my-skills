@@ -4,10 +4,10 @@ description: Use before implementing a feature, bug fix, refactor, or cross-syst
 license: MIT
 metadata:
   author: alvinunreal
-  version: 1.0.0
+  version: 1.1.0
   upstream: alvinunreal/oh-my-opencode-slim (d78adce)
-  last_synced: '2026-11-29'
-  local_changes: Standardized frontmatter metadata.
+  last_synced: '2026-12-12'
+  local_changes: Proportionate evidence reuse, optional delegation, and scoped autonomous diagnostic changes.
 ---
 
 # Verification Planning
@@ -75,8 +75,9 @@ its stakes, and any needed affordance has a defined lifecycle.
 ## 4. Research when the path is unknown
 
 When the right evidence path depends on an unfamiliar dependency, framework,
-external service, or rapidly changing capability, ask `@explorer` for focused
-research before committing to an approach.
+external service, or rapidly changing capability, research the narrow uncertainty
+from official sources. Delegate to an explorer only when independent research is
+worth its coordination cost.
 
 Ask for official or project-specific facilities, constraints, and trade-offs
 that affect this exact verification problem. Use existing project evidence
@@ -94,8 +95,9 @@ Decide whether that support has recurring value or exists only to resolve the
 current uncertainty. Retain durable value deliberately; remove temporary
 support once it has served its purpose.
 
-Ask before introducing dependencies, persistent diagnostic surfaces, or
-structural changes whose sole purpose is evidence gathering.
+Prefer existing tools and disposable probes. Within authorized scope, add a
+reversible diagnostic dependency or surface only when justified; record its
+lifecycle. Escalate decisions that expand scope, cost, permissions or material risk.
 
 **Complete when:** the path can be followed without guessing about setup,
 state, or interpretation.
