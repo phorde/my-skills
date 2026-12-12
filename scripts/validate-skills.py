@@ -324,8 +324,8 @@ def render_brain(catalog: dict, revision: str, date: str) -> str:
 
 def check_workspace_skills(roots: list[Path]) -> list[str]:
     errors = []
-    skip = {".git", ".cache", ".venv", ".marvin", "_archive", "node_modules",
-            "vendor", "dist", "build", "__pycache__"}
+    skip = {".git", ".cache", ".venv", "venv", "site-packages", ".marvin", "_archive",
+            "node_modules", "vendor", "dist", "build", "__pycache__"}
     for root in roots:
         if not root.is_dir():
             continue
