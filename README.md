@@ -22,3 +22,5 @@ python3 -B scripts/validate-skills.py --render-brain --skip-harnesses
 The sync updates only known catalog links. The validator reports extra entries, invalid targets, workspace skill sources and Brain revision drift when the corresponding checks are enabled. OpenCode gives the versioned source precedence over ordinary workspace aliases and restricts IDs per profile. The provider-specific native skills are tracked separately.
 
 The control plane release at `3699ae6` adds context economy and decision-model qualification. The grouped Marvin catalog applies its workflow updates to the existing skill IDs. Verify runtime discovery and benchmark both additions before broad use.
+
+Revision `e868fc1` reconciles authored creative direction, interactive multimodal standards, and rendered visual acceptance gates into `skills/frontend-design/ui-craft/` (`SKILL.md` and `references/creative-direction.md`, `references/craft-and-operate.md`).

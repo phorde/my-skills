@@ -16,6 +16,7 @@ Maximize work per quota unit without sacrificing execution accuracy or prompt-ca
 ## 1. Read Live Quota State First
 
 Before dispatching a batch of `delegate_task` calls, read `/home/ubuntu/.local/state/marvin-watchdog/quota-state.json` (or run `/home/ubuntu/scripts/marvin-t3-quota-watchdog.py --status` if missing/stale):
+- Before each long batch in an existing Gemini coordinator thread, check both quota windows. At 25% remaining or less in either window, save the checkpoint and use the recommended healthy alternative for the next batch when the session permits a handoff. Project default rotation applies to new threads. The watchdog recovers existing runs after a quota stop, and T3 may already have shown the provider error by then.
 - Use `recommended_workers` directly for `explorer`, `implementer`, `reviewer`, `designer`, and `local_triage`.
 - Respect `brt_windows`:
   - **`zai_offpeak`** (`07:00–03:00 BRT` weekdays + all weekend): `0.5x` Z.AI credit burn (double effective quota). Avoid heavy Z.AI `glm-5.4` batches in the `03:00–07:00 BRT` weekday peak (`1x`).
