@@ -14,6 +14,7 @@ domains:
   frontend-design:
   - a11y-audit
   - agent-browser
+  - interactive-content-engineering
   - perf-audit
   - ui-craft
   backend-infra:
@@ -39,6 +40,9 @@ merged:
   react-audit: perf-audit
   step-back: root-debug
   reflect: root-debug
+upstream_mappings:
+  frontend-ui-ux: ui-craft
+  spec-driven-tdd: spec-tdd
 harnesses:
   ~/.agents/skills: curated
   ~/.claude/skills: curated
@@ -80,6 +84,7 @@ opencode_profiles:
   designer:
   - a11y-audit
   - agent-browser
+  - interactive-content-engineering
   - perf-audit
   - ui-craft
 codex_local_plugins:
