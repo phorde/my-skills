@@ -1,55 +1,63 @@
 ---
 name: frontend-ui-ux
-description: Design-system-first frontend architecture and accessible UI composition. Enforces shadcn/ui + Radix primitives, Lucide icons, Tailwind v4 Dark/Light semantic tokens (#155dfc accent), Operate-mode restraint, anti-slop craft checks, responsive layout verification, and keyboard/ARIA ergonomics. Use whenever building or updating React/Next.js interfaces, HTML ops screens, components, forms, dialogs, or interactive workflows.
+description: Design-system-first frontend architecture, art direction and accessible UI composition. Use for operational apps, editorial reading, learning, exploratory interfaces and marketing surfaces. Enforces domain-appropriate visual hierarchy, primitive reuse, semantic tokens, anti-slop craft, progressive enhancement, responsive verification and keyboard/ARIA ergonomics.
 license: MIT
 metadata:
   author: phorde
-  version: 2.0.0
+  version: 2.1.0
   upstream: local (informed by anthropics/skills frontend-design & pbakaus/impeccable)
-  last_synced: '2026-11-29'
-  local_changes: Curated Operate-mode craft floor, anti-slop refusals, and browser-surface rules onto shadcn/ui + Tailwind v4 (#155dfc) base without marketing bias or binary launcher dependencies.
+  last_synced: '2026-12-11'
+  local_changes: Scope Operate defaults; add editorial, Learn/Explore and immersive art direction, purposeful motion and progressive enhancement; retain accessible primitive reuse and craft floor.
 ---
 
 # Frontend UI & UX Architecture
 
-Build interfaces by composing established, accessible design-system primitives with intentional visual hierarchy, strict semantic theming, and zero template slop.
+Compose established accessible primitives with intentional art direction, semantic theming and zero template slop. Design for the subject and user task, not the component catalog.
 
 ## 1. Pre-Build Plan (Subject & Mode First)
 
-Before writing markup or styles, state a compact 4-line design plan grounded in the domain:
+Inspect existing routes, design system, content, audience and critical workflows. State a compact design plan before implementation; no separate approval gate unless explicitly required.
 
-1. **Surface Mode:** `Operate` (clinical/ops apps, dashboards, tables — scanability and restraint win), `Read` (docs/reports — `65–75ch` measure), or `Persuade` (landing pages).
-2. **Palette & Tokens:** Map 4–6 semantic tokens (`--background`, `--card`, `--muted`, `--foreground`, `--border`, `--primary: #155dfc`, `--destructive`) for both light and dark modes.
-3. **Typography & Alignment:** One primary sans family with clear `rem` scale steps (`tabular-nums` for clinical/financial figures); monospace strictly for IDs, codes, or measurements.
-4. **Focal Hierarchy:** Identify the single primary user task; keep surrounding chrome quiet and left-aligned.
+1. **Surface mode:** `Operate` (clinical/ops, dashboards, tables: scanability and task velocity), `Read` (editorial/docs: sustained reading), `Learn/Explore` (education, simulations, interactive exhibits: comprehension and control), or `Persuade` (marketing: clarity and conversion). A project can mix modes; select per surface.
+2. **Palette & tokens:** Define semantic background, surface, ink, muted, border, primary/ring and status tokens. Preserve brand identity; use #155dfc as the existing Operate default, not a universal brand mandate. Support required themes.
+3. **Typography & composition:** Establish a coherent type scale, spacing rhythm, grid, alignment, imagery and focal hierarchy. Use one primary sans in dense Operate views; editorial display/serif and technical mono are valid when justified by the content. Use fluid typography where appropriate.
+4. **Task & expression:** Identify the primary task, meaningful interactions, visual focal point and fallback. Record what must remain intact during refactors.
 
 ## 2. Design-System Primitive Reuse
 
-1. **Inspect Existing Primitives First:** Read `src/components/ui/` (or project UI root) before writing markup.
-2. **Compose Official Primitives:** Use `shadcn/ui`, Radix primitives, and `lucide-react` icons for Buttons, Dialogs/Modals, Sheets, Select, Tabs, Popovers, Tooltips, and Tables.
-3. **Install Missing Components via Bun:** Run `bunx shadcn@latest add <component>` rather than coding custom `<div>` overlays, dropdowns, or keyboard handlers from scratch.
-4. **Preserve Compound Anatomy:** Compose modular parts (`Dialog` -> `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogFooter`) instead of prop-bloated wrappers.
+1. Inspect existing UI primitives and dependencies first. Preserve compatible components and project conventions.
+2. For React/Next.js, prefer existing shadcn/ui, Radix or Base UI primitives and Lucide icons where compatible. For other stacks, use their established accessible equivalents. Preserve native HTML where sufficient.
+3. Add missing primitives using the project's package manager and supported tooling (e.g. `bunx shadcn@latest add <component>` in applicable projects). Do not install competing component systems for decoration.
+4. Preserve compound anatomy (DialogTrigger, DialogContent, DialogHeader, DialogFooter), accessible semantics and state behavior. Separate domain logic from presentation; customize visual style through tokens and variants.
 
-## 3. Dark/Light Semantic Token Discipline (Tailwind v4)
+## 3. Semantic Token Discipline
 
-- **Brand Accent:** `#155dfc` bound to `--primary` / `--ring` tokens in theme stylesheets, never inline hex overrides inside JSX.
-- **Surfaces & Ink:** `bg-background`, `bg-card`, `bg-popover`, `bg-muted`, `text-foreground`, `text-muted-foreground`.
-- **Borders & Focus:** `border-border`, `focus-visible:ring-2`, `focus-visible:ring-ring`, `ring-offset-background`.
-- **Status Semantics:** Contrast-checked semantic tokens (`destructive`, `warning`, `success`) with >= 4.5:1 body text contrast and >= 3:1 large text/UI border contrast across both themes.
-- **Zero Hardcoded Arbitrary Colors:** Forbid `bg-blue-600`, `text-[#1e293b]`, or light-only grays in components.
+- Bind brand colors to primary/ring tokens in theme stylesheets, not inline hex overrides in components.
+- Use semantic surfaces/ink and focus tokens (e.g. Tailwind v4 `bg-background`, `bg-card`, `text-foreground`, `border-border`, `focus-visible:ring-ring`).
+- Contrast-check status semantics: >= 4.5:1 normal text, >= 3:1 large text and relevant non-text UI contrast. Never communicate state by color alone.
+- No arbitrary component-level colors for semantic UI. Data visualization or authored artwork may use dedicated, documented domain palettes.
 
-## 4. Ergonomics, Copy, Anti-Slop & Responsive Hardening
+## 4. Art Direction & Craft
 
-Read [references/craft-and-operate.md](references/craft-and-operate.md) before writing or polishing UI code. Non-negotiable baseline:
+Read [references/craft-and-operate.md](references/craft-and-operate.md). Treat its Operate defaults as mode-specific, not global aesthetic constraints.
 
-- **Clean Layer Separation:** Keep fetching, `zod` validation, and mutations in hooks/server modules; keep components declarative.
-- **Explicit States & Actionable Copy:** Provide loading skeletons (preventing CLS), empty states with a concrete next action, inline field errors naming cause + recovery, and confirmation on destructive actions. Use active outcome verbs (`"Salvar alterações"`, never `"Submit"`).
-- **Anti-Slop Floor:** No ALL-CAPS eyebrow kickers above headings, no gratuitous `01/02/03` numbering, no identical card-grid filler or nested cards, no one-sided `border-l-4` bars, no emoji icons, no decorative gradients/motion.
-- **Keyboard, Touch & Overflow Parity:** Preserve high-contrast `focus-visible` rings, pair every input with `<label>`, wrap flex/grid text containers with `min-width: 0`, keep mobile inputs `>= 16px`, and ensure `>= 24x24` px targets (`44x44` preferred on primary mobile controls).
-- **Responsive Verification:** Validate desktop (`1366x768`, `1280x720`) and mobile (`375px`) viewports in both light and dark modes with zero horizontal overflow (`scrollWidth <= clientWidth`).
+- **Editorial rhythm:** Compose by content hierarchy, not identical cards. Use deliberate whitespace, optical alignment, measured reading widths (typically 65–75ch for sustained prose), typography and imagery. Give each section one dominant focal point; subordinate competing ornament. Use asymmetry or dense compositions only when the content benefits.
+- **Distinct identity:** Derive visual motifs and motion from the subject matter. Avoid generic SaaS heroes, arbitrary bento grids, redundant badges, faux dashboards, decorative glass/glow, gratuitous neon, gradient text, invented metrics and unmotivated eyebrow labels/numbering. Real indexes, semantic cards, restrained texture or a domain-specific visual effect are allowed when they serve the content.
+- **Motion & immersive media:** Default to native scrolling and CSS/WAAPI for simple transitions. Choose one orchestration owner per animated property; justify additional libraries by measurable need. Use Canvas/WebGL, scroll narratives, shader effects, sound or spatial composition only when they convey content or meaningfully improve the experience. Never hide primary content behind a loader, animation, scroll hijack or audio consent gate. Use semantic DOM for content and controls.
+- **Progressive enhancement:** Preserve usable static/no-JS content where appropriate; honor reduced motion; never autoplay sound; provide explicit controls. Lazy-load expensive media, pause inactive work, release resources and validate real mobile performance. Degrade effects before legibility or functionality.
+- **Interactive content:** Use [interactive-content-engineering](../interactive-content-engineering/SKILL.md) for typed visualizations, educational widgets, simulations, synchronized audio and static fallbacks. Reuse domain models rather than constructing one-off decorative components.
 
-## 5. Verification & Related Skills
+## 5. Ergonomics, Copy & Responsive Hardening
 
-- Run WCAG 2.2 AA audits via `../accessibility-engineering/SKILL.md` before shipping user-facing flows.
-- Apply `../vercel-react-best-practices/SKILL.md` for RSC boundaries, bundle size, and Suspense streaming in Next.js/React apps.
-- Always run project `typecheck`, unit/component tests, and production `build` after UI edits.
+- Keep fetching, validation and mutations outside presentational components.
+- Provide explicit loading, empty, error and success states; prevent CLS. Write actionable copy with cause and recovery. Confirm destructive actions where appropriate.
+- Preserve visible focus, semantic labels, keyboard/touch parity, `min-width: 0` on flexible text containers, mobile input font size >= 16px and >= 24x24 px targets (44x44 preferred for primary mobile controls).
+- Validate representative mobile (320/375/390px), tablet (768px) and desktop (1280/1366/1440px) widths, required themes, zoom, content expansion and overflow. Test realistic long text and critical flows.
+- For moving backgrounds, verify text contrast through all states or isolate text on a contrast-safe surface.
+
+## 6. Verification & Related Skills
+
+- Run WCAG 2.2 AA audits via [accessibility-engineering](../accessibility-engineering/SKILL.md) before shipping user-facing flows.
+- Use [vercel-react-best-practices](../vercel-react-best-practices/SKILL.md) for relevant React/Next.js work, not unrelated stacks.
+- Run applicable typecheck, tests, production build and browser checks. For substantial visual changes, inspect screenshots at target widths and interaction states; automated audits alone do not establish visual quality.
+- Measure performance before and after expensive effects. Report tested evidence, regressions, limitations and untested claims.
