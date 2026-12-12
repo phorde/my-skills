@@ -1,18 +1,18 @@
 ---
 name: frontend-ui-ux
-description: Design-system-first frontend architecture, art direction and accessible UI composition. Use for operational apps, editorial reading, learning, exploratory interfaces and marketing surfaces. Enforces domain-appropriate visual hierarchy, primitive reuse, semantic tokens, anti-slop craft, progressive enhancement, responsive verification and keyboard/ARIA ergonomics.
+description: Design-system-first frontend architecture, original art direction, cinematic/3D experiences and accessible UI composition. Use for operational apps, editorial reading, learning, exploratory interfaces and marketing surfaces. Enforces domain-appropriate visual hierarchy, primitive reuse, semantic tokens, anti-slop craft, progressive enhancement, responsive verification and keyboard/ARIA ergonomics.
 license: MIT
 metadata:
   author: phorde
-  version: 2.1.0
+  version: 3.0.0
   upstream: local (informed by anthropics/skills frontend-design & pbakaus/impeccable)
-  last_synced: '2026-12-11'
-  local_changes: Scope Operate defaults; add editorial, Learn/Explore and immersive art direction, purposeful motion and progressive enhancement; retain accessible primitive reuse and craft floor.
+  last_synced: '2026-12-12'
+  local_changes: Positive creative excellence, cinematic and spatial art direction, working prototypes and visual acceptance gates; retain mode-specific accessibility and engineering discipline.
 ---
 
 # Frontend UI & UX Architecture
 
-Compose established accessible primitives with intentional art direction, semantic theming and zero template slop. Design for the subject and user task, not the component catalog.
+Compose accessible primitives with intentional art direction and semantic theming. Avoiding AI slop is a minimum, not the goal. Design for the subject and user task, not the component catalog. For high-ambition public work, deliver a memorable authored experience, not merely a clean functional layout.
 
 ## 1. Pre-Build Plan (Subject & Mode First)
 
@@ -46,6 +46,14 @@ Read [references/craft-and-operate.md](references/craft-and-operate.md). Treat i
 - **Motion & immersive media:** Default to native scrolling and CSS/WAAPI for simple transitions. Choose one orchestration owner per animated property; justify additional libraries by measurable need. Use Canvas/WebGL, scroll narratives, shader effects, sound or spatial composition only when they convey content or meaningfully improve the experience. Never hide primary content behind a loader, animation, scroll hijack or audio consent gate. Use semantic DOM for content and controls.
 - **Progressive enhancement:** Preserve usable static/no-JS content where appropriate; honor reduced motion; never autoplay sound; provide explicit controls. Lazy-load expensive media, pause inactive work, release resources and validate real mobile performance. Degrade effects before legibility or functionality.
 - **Interactive content:** Use [interactive-content-engineering](../interactive-content-engineering/SKILL.md) for typed visualizations, educational widgets, simulations, synchronized audio and static fallbacks. Reuse domain models rather than constructing one-off decorative components.
+
+## 4A. Positive creative excellence
+
+For substantial redesigns, public-facing experiences, editorial/learning and immersive surfaces, read [references/creative-direction.md](references/creative-direction.md). Establish an original visual thesis; prototype competing directions in the browser, then refine a working vertical slice before scaling. Create at least one memorable signature moment for ambitious public work: spatial world, cinematic revelation, visual transformation, tactile editorial composition or explorable interaction, chosen by subject. Emotional and aesthetic value are legitimate reasons to invest in art direction and 3D; not every effect must be utilitarian. Never impose spectacle on dense clinical/ops workflows.
+
+Use deliberate camera/framing, light, materials, atmosphere, typographic rhythm, custom assets and interaction grammar as appropriate; choose rendering media and libraries by capability and device cost. A still frame must look authored before motion begins. Build for mobile, reduced motion, fallbacks and direct navigation from the start. Safira/Operate defaults apply only where appropriate; preserve project identity and semantic accessibility, not a uniform visual skin.
+
+For major visual changes, inspect actual before/after browser screenshots and motion evidence. Review against anchored identity, composition, signature, utility, responsive consistency and technical-finish criteria in the reference. Reject generic-but-functional results in high-ambition work. Iterate on specific observable defects; if visual review cannot run, mark it unverified. A build or accessibility score alone does not establish visual quality.
 
 ## 5. Ergonomics, Copy & Responsive Hardening
 

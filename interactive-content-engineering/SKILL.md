@@ -4,10 +4,10 @@ description: Design accessible documents, lessons, reports and conversational in
 license: MIT
 metadata:
   author: phorde
-  version: 1.0.0
+  version: 1.1.0
   upstream: local (phorde/my-skills)
-  last_synced: '2026-12-10'
-  local_changes: Declarative content contracts, deterministic models, safe registries, multimodal rendering and static export.
+  last_synced: '2026-12-12'
+  local_changes: Declarative content contracts, deterministic models, visual reasoning and authored multimodal interaction, safe registries and static export.
 ---
 
 # Interactive content engineering
@@ -21,6 +21,12 @@ Identify audience, intended insight or decision, source data, constraints and pu
 - Audio for audible phenomena, with appropriate visual/text alternatives.
 - Place the representation beside the explanation it supports. Explain controls, units, assumptions and interpretation. Avoid gratuitous dashboards, decorative motion and repeated cards.
 - For clinical or financial use, distinguish exploratory education from validated decision support.
+
+## 1A. Make understanding perceptible
+
+For high-ambition editorial and educational surfaces, design figures as authored experiences within the reading flow. Begin with a beautiful, meaningful initial state; do not require interaction to understand the basic claim. Design the sequence explanation → prediction → manipulation → observation → interpretation → application. Use continuous object transformations to expose invariants, synchronized multiple views, causal feedback, annotated comparisons and audio where meaningful. Controls belong near the affected representation; offer reset, stepping, accessible alternatives to drag and progressive disclosure of advanced parameters. A static figure may be the best solution; decide by pedagogical value, not widget count.
+
+For a major redesign inventory visual occurrences in source and rendered DOM, classify keep/refine/replace/merge/remove with reasons, record before/after states and test each reusable family plus representative occurrences. Reconcile coverage; do not treat an asset count as quality. Use the creative-direction reference in frontend-ui-ux to evaluate composition and signature moments. Art-directed, optional immersive chapter openings or spatial experiments may provide emotional engagement; distinguish artistic representations from scientific models where confusion is possible. Preserve reading, precision, and evaluation answer isolation.
 
 ## 2. Model once, render many times
 

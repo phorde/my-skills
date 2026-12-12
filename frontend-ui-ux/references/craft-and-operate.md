@@ -4,6 +4,8 @@ Distilled non-conflicting checks from `anthropics/skills` (`frontend-design`) an
 
 ## 1. Mode Calibration
 
+The rules below are a floor, not a ceiling. Operate constraints are not an aesthetic mandate for public/editorial/immersive experiences. For ambitious work read [creative-direction.md](creative-direction.md); deliberately authored depth, lighting, gradients, textures, motion and unconventional composition are allowed when coherent, not generic decoration.
+
 - **Operate Mode (Default for Clinical/Ops Apps, Dashboards, Settings, Tables):**
   - Restraint, scanability, and task velocity outrank visual novelty. The tool disappears into the workflow.
   - One primary sans family with a tight fixed `rem` scale (`1.125–1.2` step ratio); reserve monospace strictly for IDs, timestamps, code, and clinical/financial measurements.

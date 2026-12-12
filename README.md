@@ -22,6 +22,8 @@ Prefer scoped retrieval, stable interfaces, deterministic operations, small veri
 
 `UPSTREAM.json` tracks sources, pinned revisions, licenses, local adaptations and retired entries. Upstream-derived skills retain their attribution and applicable licenses. The catalog is curated, not a claim that every skill has demonstrated savings in production. New context and decision workflows are candidates until paired evaluations establish their value.
 
+For visual product work, `frontend-ui-ux` distinguishes operational clarity from authored editorial and immersive experiences. Its creative-direction reference establishes positive art direction and visual acceptance; `interactive-content-engineering` governs meaningful, deterministic multimodal content. These standards require rendered evidence, not just passing builds.
+
 ## Validation
 
 From the repository root:
