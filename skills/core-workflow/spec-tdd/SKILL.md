@@ -12,6 +12,8 @@ metadata:
 
 # Specification-driven engineering
 
+Canonical cross-project backing standard: `/home/ubuntu/projects/engineering-handbook` (`standards/software-engineering-standard.md`, `standards/ai-native-development.md`, `docs/adr/`).
+
 ## 1. Establish the contract
 
 - Inspect project instructions, actual code, existing specs, tests, runtime/toolchain and operational constraints before proposing changes. Do not ask for facts already available.

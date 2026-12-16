@@ -16,4 +16,4 @@ metadata:
 3. Run the applicable lint, type, unit, integration, build and end-to-end checks through the project’s verify:all entry point when available. Use disposable services and synthetic fixtures. Follow the project convention for visually checking affected flows.
 4. Record the exact commands, exit codes, observed assertions and any blocked or skipped required stage. A skipped required gate blocks completion. Record the affected criterion and carry on with independent checks.
 
-Use the [security and PostgreSQL gate](references/security-gate.md) and [disposable Compose template](references/docker-compose.test.yml) where applicable. Pin scanners and keep production data and credentials outside the test stack.
+Use the [security and PostgreSQL gate](references/security-gate.md) and [disposable Compose template](references/docker-compose.test.yml) where applicable. Pin scanners and keep production data and credentials outside the test stack. Canonical cross-project backing standard: `/home/ubuntu/projects/engineering-handbook` (`standards/security-and-observability.md`, `scripts/verify.sh`).

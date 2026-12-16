@@ -11,7 +11,7 @@ metadata:
 
 # Database Migration Patterns
 
-Execute safe, reversible, zero-downtime database schema evolutions.
+Execute safe, reversible, zero-downtime database schema evolutions. Canonical cross-project backing standard: `/home/ubuntu/projects/engineering-handbook` (`languages/sql.md`, `standards/software-engineering-standard.md`).
 
 ---
 

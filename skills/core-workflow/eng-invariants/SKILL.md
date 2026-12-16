@@ -11,7 +11,7 @@ metadata:
 
 # Software Engineering Fundamentals
 
-Apply durable engineering principles before coding or refactoring across Python, TypeScript/Bun, SQL, and shell tooling.
+Apply durable engineering principles before coding or refactoring across Python, TypeScript/Bun, SQL, and shell tooling. Canonical cross-project backing standard: `/home/ubuntu/projects/engineering-handbook` (`standards/software-engineering-standard.md`, `policies/language-and-technology-selection.md`).
 
 ## 1. Architecture, Cohesion & Dependency Direction
 

@@ -11,7 +11,7 @@ metadata:
 
 # API and Interface Design
 
-Design stable, contract-first interfaces that are hard to misuse across REST APIs, GraphQL schemas, module boundaries, and component props.
+Design stable, contract-first interfaces that are hard to misuse across REST APIs, GraphQL schemas, module boundaries, and component props. Canonical cross-project backing standard: `/home/ubuntu/projects/engineering-handbook` (`standards/software-engineering-standard.md`).
 
 Read [references/idempotency-and-patterns.md](references/idempotency-and-patterns.md) for worked idempotency, REST pagination/PATCH, and TypeScript discriminated-union/branded-ID patterns.
 

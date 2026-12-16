@@ -11,7 +11,7 @@ metadata:
 
 # Database & Storage Fundamentals
 
-Apply foundational relational and storage principles whenever modeling schemas, writing queries, tuning latency, or configuring persistence across PostgreSQL, SQLite, and Redis.
+Apply foundational relational and storage principles whenever modeling schemas, writing queries, tuning latency, or configuring persistence across PostgreSQL, SQLite, and Redis. Canonical cross-project backing standard: `/home/ubuntu/projects/engineering-handbook` (`languages/sql.md`, `standards/software-engineering-standard.md`).
 
 ## 1. Data Modeling & Normalization
 
