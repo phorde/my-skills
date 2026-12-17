@@ -290,9 +290,11 @@ CATALOG_SOURCE_PATHS = ("catalog.yaml", "skills", "scripts/opencode")
 
 
 def brain_catalog(repo: Path, catalog: dict) -> str:
+    git = ["git", "--no-optional-locks", "-C", str(repo)]
+    if subprocess.check_output([*git, "rev-parse", "--is-shallow-repository"], text=True).strip() == "true":
+        raise ValueError("Brain catalog provenance requires complete Git history")
     revision, date = subprocess.check_output([
-        "git", "--no-optional-locks", "-C", str(repo), "log", "-1",
-        "--format=%H%n%cs", "HEAD", "--", *CATALOG_SOURCE_PATHS,
+        *git, "log", "-1", "--format=%H%n%cs", "HEAD", "--", *CATALOG_SOURCE_PATHS,
     ], text=True).splitlines()
     return render_brain(catalog, revision, date)
 
@@ -378,7 +380,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.render_opencode_policy:
             print(json.dumps(opencode_policy(repo_root, paths), indent=2))
             return 0
-    except (OSError, ValueError, TypeError, KeyError, yaml.YAMLError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, subprocess.CalledProcessError, yaml.YAMLError) as exc:
         print(f"FAIL: invalid catalog or consumer configuration: {exc}", file=sys.stderr)
         return 1
     skill_dirs = list(paths.values())
@@ -453,8 +455,8 @@ def main(argv: list[str] | None = None) -> int:
         try:
             if args.check_brain.read_text(encoding="utf-8") != brain_catalog(repo_root, catalog):
                 errors.append("Brain catalog does not match this Git revision")
-        except (OSError, subprocess.CalledProcessError):
-            errors.append("cannot read Brain catalog or Git revision")
+        except (OSError, subprocess.CalledProcessError, ValueError):
+            errors.append("cannot read Brain catalog or verify Git source history")
         drift = subprocess.run(["git", "--no-optional-locks", "-C", str(repo_root),
                                 "diff", "HEAD", "--quiet", "--", *CATALOG_SOURCE_PATHS],
                                check=False)

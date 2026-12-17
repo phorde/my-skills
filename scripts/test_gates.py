@@ -44,6 +44,11 @@ class ValidateSkillsTests(unittest.TestCase):
             commit("catalog.yaml", "domains: {}\n# Revision\n")
             self.assertNotEqual(validate_skills.brain_catalog(root, catalog), baseline)
 
+            with tempfile.TemporaryDirectory() as clone:
+                subprocess.run(["git", "clone", "-q", "--depth=1", root.as_uri(), clone], check=True)
+                with self.assertRaisesRegex(ValueError, "requires complete Git history"):
+                    validate_skills.brain_catalog(pathlib.Path(clone), catalog)
+
     def test_repo_passes_strict_validation_without_host_env(self) -> None:
         rc = validate_skills.main(["--skip-harnesses"])
         self.assertEqual(rc, 0)
