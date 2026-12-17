@@ -1,5 +1,6 @@
 import importlib.util
 import pathlib
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -21,6 +22,28 @@ eng_gate = load_module("engineering_db_gate", "engineering-db-gate.py")
 
 
 class ValidateSkillsTests(unittest.TestCase):
+    def test_brain_catalog_tracks_source_changes_only(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+
+            def commit(path: str, text: str) -> None:
+                (root / path).write_text(text, encoding="utf-8")
+                subprocess.run(["git", "add", path], cwd=root, check=True)
+                subprocess.run([
+                    "git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                    "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null",
+                    "commit", "-qm", path,
+                ], cwd=root, check=True)
+
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            catalog = {"domains": {}, "opencode_profiles": {}}
+            commit("catalog.yaml", "domains: {}\n")
+            baseline = validate_skills.brain_catalog(root, catalog)
+            commit("README.md", "Tooling update\n")
+            self.assertEqual(validate_skills.brain_catalog(root, catalog), baseline)
+            commit("catalog.yaml", "domains: {}\n# Revision\n")
+            self.assertNotEqual(validate_skills.brain_catalog(root, catalog), baseline)
+
     def test_repo_passes_strict_validation_without_host_env(self) -> None:
         rc = validate_skills.main(["--skip-harnesses"])
         self.assertEqual(rc, 0)

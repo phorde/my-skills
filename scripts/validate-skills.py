@@ -286,15 +286,14 @@ def opencode_policy(repo: Path, paths: dict[str, Path]) -> dict:
     }
 
 
-def git_revision(repo: Path) -> str:
-    return subprocess.check_output(["git", "--no-optional-locks", "-C", str(repo),
-                                    "rev-parse", "HEAD"], text=True).strip()
+CATALOG_SOURCE_PATHS = ("catalog.yaml", "skills", "scripts/opencode")
 
 
 def brain_catalog(repo: Path, catalog: dict) -> str:
-    revision = git_revision(repo)
-    date = subprocess.check_output(["git", "--no-optional-locks", "-C", str(repo),
-                                    "show", "-s", "--format=%cs", revision], text=True).strip()
+    revision, date = subprocess.check_output([
+        "git", "--no-optional-locks", "-C", str(repo), "log", "-1",
+        "--format=%H%n%cs", "HEAD", "--", *CATALOG_SOURCE_PATHS,
+    ], text=True).splitlines()
     return render_brain(catalog, revision, date)
 
 
@@ -457,7 +456,7 @@ def main(argv: list[str] | None = None) -> int:
         except (OSError, subprocess.CalledProcessError):
             errors.append("cannot read Brain catalog or Git revision")
         drift = subprocess.run(["git", "--no-optional-locks", "-C", str(repo_root),
-                                "diff", "HEAD", "--quiet", "--", "skills", "catalog.yaml", "scripts/opencode"],
+                                "diff", "HEAD", "--quiet", "--", *CATALOG_SOURCE_PATHS],
                                check=False)
         if drift.returncode:
             errors.append("working catalog or skill files diverge from Git HEAD")
