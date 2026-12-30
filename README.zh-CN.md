@@ -153,20 +153,15 @@ uv run scripts/validate-skills.py --expect-count 48 --skip-harnesses --budget --
 
 ## 生命周期顺序
 
-各领域按研发工作在仓库中的推进顺序自上而下编号（采用纵向图，便于在手机上阅读）：
+各领域按研发工作在仓库中的推进顺序编号，从需求规划到文档沉淀，并通过复盘与 ADR 闭环反馈：
 
-```mermaid
-flowchart TD
-    D1["01 规划（6）"] --> D2["02 Token 成本控制（6）"]
-    D2 --> D3["03 智能体工程（6）"]
-    D3 --> D4["04 实现（4）"]
-    D4 --> D5["05 设计与 UI（5）"]
-    D4 --> D6["06 后端与基础设施（10）"]
-    D5 --> D7["07 安全与质量（5）"]
-    D6 --> D7
-    D7 --> D8["08 写作与知识（6）"]
-    D8 -.->|复盘与 ADR| D1
-```
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/lifecycle-zh-cn-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/lifecycle-zh-cn-light.svg" />
+  <img alt="生命周期顺序：01 规划、02 Token 成本控制、03 智能体工程、04 实现，并行进入 05 设计与 UI 与 06 后端与基础设施，再汇入 07 安全与质量、08 写作与知识，最后经复盘与 ADR 反馈至 01" src="assets/lifecycle-zh-cn-light.svg" width="100%" />
+</picture>
+</div>
 
 ---
 

@@ -153,20 +153,15 @@ uv run scripts/validate-skills.py --expect-count 48 --skip-harnesses --budget --
 
 ## Lifecycle Order
 
-Domains are numbered top to bottom in the order work flows through a repository (rendered vertically so it stays readable on phone screens):
+Domains are numbered in the order work flows through a repository, from initial scoping to docs and feedback:
 
-```mermaid
-flowchart TD
-    D1["01 Planning (6)"] --> D2["02 Token Economy (6)"]
-    D2 --> D3["03 Agent Engineering (6)"]
-    D3 --> D4["04 Implementation (4)"]
-    D4 --> D5["05 Design & UI (5)"]
-    D4 --> D6["06 Backend & Infra (10)"]
-    D5 --> D7["07 Security & Quality (5)"]
-    D6 --> D7
-    D7 --> D8["08 Writing & Knowledge (6)"]
-    D8 -.->|retro and ADRs| D1
-```
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/lifecycle-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/lifecycle-light.svg" />
+  <img alt="Lifecycle order: 01 Planning, 02 Token Economy, 03 Agent Engineering, 04 Implementation, parallel 05 Design &amp; UI and 06 Backend &amp; Infra, 07 Security &amp; Quality, 08 Writing &amp; Knowledge, with feedback loop via workflow-retro and decision-records back to 01" src="assets/lifecycle-light.svg" width="100%" />
+</picture>
+</div>
 
 ---
 

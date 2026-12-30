@@ -153,20 +153,15 @@ uv run scripts/validate-skills.py --expect-count 48 --skip-harnesses --budget --
 
 ## Ordem do Ciclo de Vida
 
-Os domínios seguem de cima para baixo a ordem natural de trabalho (formato vertical para não quebrar no celular):
+Os domínios seguem a ordem natural de trabalho em um repositório, do escopo inicial à documentação e ao retorno via retrospectiva:
 
-```mermaid
-flowchart TD
-    D1["01 Planejamento (6)"] --> D2["02 Economia de Tokens (6)"]
-    D2 --> D3["03 Eng. de Agentes (6)"]
-    D3 --> D4["04 Implementação (4)"]
-    D4 --> D5["05 Design e UI (5)"]
-    D4 --> D6["06 Backend e Infra (10)"]
-    D5 --> D7["07 Segurança e Qualidade (5)"]
-    D6 --> D7
-    D7 --> D8["08 Escrita e Conhecimento (6)"]
-    D8 -.->|retro e ADRs| D1
-```
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/lifecycle-pt-br-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/lifecycle-pt-br-light.svg" />
+  <img alt="Ordem do ciclo de vida: 01 Planejamento, 02 Economia de Tokens, 03 Eng. de Agentes, 04 Implementação, 05 Design e UI em paralelo com 06 Backend e Infra, 07 Segurança e Qualidade, 08 Escrita e Conhecimento, com retorno via workflow-retro e ADRs para 01" src="assets/lifecycle-pt-br-light.svg" width="100%" />
+</picture>
+</div>
 
 ---
 

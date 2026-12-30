@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-label="Ordem do ciclo de vida: 8 domínios e 48 Agent Skills com retorno via retro e ADRs">
+  <rect width="920" height="380" rx="16" fill="#F8FAFC"/>
+  <g stroke="#E2E8F0" stroke-width="1" fill="none">
+    <path d="M80 0V380M160 0V380M240 0V380M320 0V380M400 0V380M480 0V380M560 0V380M640 0V380M720 0V380M800 0V380M880 0V380"/>
+    <path d="M0 60H920M0 120H920M0 180H920M0 240H920M0 300H920M0 360H920"/>
+  </g>
+  <rect x="16" y="0" width="296" height="4" fill="#0284C7"/>
+  <rect x="312" y="0" width="296" height="4" fill="#059669"/>
+  <rect x="608" y="0" width="296" height="4" fill="#D97706"/>
+  <rect x="1" y="1" width="918" height="378" rx="15" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Forward connectors -->
+  <g stroke="#64748B" stroke-width="2" fill="none" stroke-linejoin="round">
+    <path d="M238 81 H256"/>
+    <path d="M458 81 H476"/>
+    <path d="M678 81 H696"/>
+    <path d="M800 124 V160 H140 V190"/>
+    <path d="M360 160 V190"/>
+    <path d="M458 239 H476"/>
+    <path d="M140 282 V306 H580 V288"/>
+    <path d="M678 239 H696"/>
+  </g>
+  <!-- Arrowheads -->
+  <polygon points="262,81 254,76.5 254,85.5" fill="#64748B"/>
+  <polygon points="482,81 474,76.5 474,85.5" fill="#64748B"/>
+  <polygon points="702,81 694,76.5 694,85.5" fill="#64748B"/>
+  <polygon points="140,196 135.5,188 144.5,188" fill="#64748B"/>
+  <polygon points="360,196 355.5,188 364.5,188" fill="#64748B"/>
+  <polygon points="482,239 474,234.5 474,243.5" fill="#64748B"/>
+  <polygon points="580,282 575.5,290 584.5,290" fill="#64748B"/>
+  <polygon points="702,239 694,234.5 694,243.5" fill="#64748B"/>
+  <circle cx="360" cy="160" r="3.5" fill="#64748B"/>
+
+  <!-- Feedback loop 08 -> 01 -->
+  <path d="M800 282 V344 H18 V81 H36" stroke="#475569" stroke-width="1.8" stroke-dasharray="6 5" fill="none" stroke-linejoin="round"/>
+  <polygon points="42,81 34,76.5 34,85.5" fill="#475569"/>
+  <rect x="362" y="331" width="196" height="26" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="460" y="348" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#334155">workflow-retro · ADRs</text>
+
+  <!-- Domain nodes -->
+  <g transform="translate(42, 38)">
+    <rect width="196" height="86" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.7"/>
+    <rect x="14" y="12" width="32" height="20" rx="6" fill="#E0F2FE"/>
+    <text x="30" y="26" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#0369A1">01</text>
+    <text x="182" y="26" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">6 skills</text>
+    <text x="14" y="54" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="13.0" font-weight="700" fill="#0F172A">Planejamento</text>
+    <text x="14" y="72" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748B">spec-tdd · goal-framing</text>
+  </g>
+  <g transform="translate(262, 38)">
+    <rect width="196" height="86" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="1.7"/>
+    <rect x="14" y="12" width="32" height="20" rx="6" fill="#D1FAE5"/>
+    <text x="30" y="26" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#047857">02</text>
+    <text x="182" y="26" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">6 skills</text>
+    <text x="14" y="54" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="13.0" font-weight="700" fill="#0F172A">Economia de Tokens</text>
+    <text x="14" y="72" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748B">context-budget · tiering</text>
+  </g>
+  <g transform="translate(482, 38)">
+    <rect width="196" height="86" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.7"/>
+    <rect x="14" y="12" width="32" height="20" rx="6" fill="#EDE9FE"/>
+    <text x="30" y="26" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#6D28D9">03</text>
+    <text x="182" y="26" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">6 skills</text>
+    <text x="14" y="54" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="13.0" font-weight="700" fill="#0F172A">Eng. de Agentes</text>
+    <text x="14" y="72" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748B">adversarial-review · mcp</text>
+  </g>
+  <g transform="translate(702, 38)">
+    <rect width="196" height="86" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.7"/>
+    <rect x="14" y="12" width="32" height="20" rx="6" fill="#DBEAFE"/>
+    <text x="30" y="26" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#1D4ED8">04</text>
+    <text x="182" y="26" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">4 skills</text>
+    <text x="14" y="54" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="13.0" font-weight="700" fill="#0F172A">Implementação</text>
+    <text x="14" y="72" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748B">minimal-change · debug</text>
+  </g>
+  <g transform="translate(42, 196)">
+    <rect width="196" height="86" rx="12" fill="#FFFFFF" stroke="#DB2777" stroke-width="1.7"/>
+    <rect x="14" y="12" width="32" height="20" rx="6" fill="#FCE7F3"/>
+    <text x="30" y="26" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#BE185D">05</text>
+    <text x="182" y="26" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">5 skills</text>
+    <text x="14" y="54" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="13.0" font-weight="700" fill="#0F172A">Design e UI</text>
+    <text x="14" y="72" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748B">interface-craft · a11y</text>
+  </g>
+  <g transform="translate(262, 196)">
+    <rect width="196" height="86" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="1.7"/>
+    <rect x="14" y="12" width="32" height="20" rx="6" fill="#FEF3C7"/>
+    <text x="30" y="26" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#B45309">06</text>
+    <text x="182" y="26" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">10 skills</text>
+    <text x="14" y="54" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="13.0" font-weight="700" fill="#0F172A">Backend e Infra</text>
+    <text x="14" y="72" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748B">api · db · docker · ci</text>
+  </g>
+  <g transform="translate(482, 196)">
+    <rect width="196" height="86" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.7"/>
+    <rect x="14" y="12" width="32" height="20" rx="6" fill="#FEE2E2"/>
+    <text x="30" y="26" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#B91C1C">07</text>
+    <text x="182" y="26" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">5 skills</text>
+    <text x="14" y="54" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="13.0" font-weight="700" fill="#0F172A">Segurança e Qualidade</text>
+    <text x="14" y="72" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748B">security · delivery-gate</text>
+  </g>
+  <g transform="translate(702, 196)">
+    <rect width="196" height="86" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.7"/>
+    <rect x="14" y="12" width="32" height="20" rx="6" fill="#CCFBF1"/>
+    <text x="30" y="26" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#0F766E">08</text>
+    <text x="182" y="26" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#475569">6 skills</text>
+    <text x="14" y="54" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="13.0" font-weight="700" fill="#0F172A">Escrita e Conhecimento</text>
+    <text x="14" y="72" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#64748B">natural-prose · docs</text>
+  </g>
+</svg>
