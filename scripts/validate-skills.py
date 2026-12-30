@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["pyyaml>=6.0"]
+# dependencies = ["pyyaml>=6.0", "tiktoken>=0.8"]
 # ///
 """Deterministic validation gate for the skills catalog and harness symlinks.
 
 Checks:
   1. Strict YAML frontmatter (no duplicate keys) & required Agent Skills fields
   2. SKILL.md line (<= 150), byte (<= 10240), and description (<= 160 B) budgets
-  3. Internal relative markdown links inside SKILL.md resolve on disk
-  4. UPSTREAM.json 100% coverage of retained skills & absence of pruned skills
-  5. Optional private-reference leak guard across public catalog files
-  6. Zero broken symlinks and exact parity across configured harness directories
+  3. Real BPE token accounting via tiktoken (o200k_base) across Tier 1 index
+     formats (compact bullet + Agent Skills XML) and Tier 2 SKILL.md body
+  4. Internal relative markdown links inside SKILL.md resolve on disk
+  5. UPSTREAM.json 100% coverage of retained skills & absence of pruned skills
+  6. Optional private-reference leak guard across public catalog files
+  7. Zero broken symlinks and exact parity across configured harness directories
 """
 
 from __future__ import annotations
@@ -26,6 +28,11 @@ import sys
 from pathlib import Path
 
 import yaml
+
+try:
+    import tiktoken  # type: ignore
+except ImportError:
+    tiktoken = None
 
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MD_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
@@ -44,6 +51,17 @@ PRIVATE_LEAK_RE = re.compile(
     r"(?:(?<![a-zA-Z0-9._-])(?:/home/[a-zA-Z0-9._-]+/|/Users/[a-zA-Z0-9._-]+/|C:\\Users\\[a-zA-Z0-9._-]+\\)|"
     r"\.local/state/|\bsk-[a-zA-Z0-9]{20,}|\bghp_[a-zA-Z0-9]{20,}|\bgithub_pat_[a-zA-Z0-9_]{20,})",
 )
+
+_ENCODER = tiktoken.get_encoding("o200k_base") if tiktoken is not None else None
+TOKENIZER_NAME = "o200k_base" if _ENCODER is not None else "fallback-bytes-div-4"
+
+
+def count_tokens(text: str) -> int:
+    if not text:
+        return 0
+    if _ENCODER is not None:
+        return len(_ENCODER.encode(text))
+    return math.ceil(len(text.encode("utf-8")) / 4)
 
 
 class _StrictSafeLoader(yaml.SafeLoader):
@@ -132,7 +150,16 @@ def validate_skill_dir(
     fm, fm_err = extract_frontmatter(raw)
     if fm_err or fm is None:
         errors.append(f"{skill_dir.name}: {fm_err}")
-        return errors, {"lines": len(lines), "bytes": nbytes, "desc_bytes": 0, "desc_tokens": 0}
+        return errors, {
+            "domain": skill_dir.parent.name,
+            "lines": len(lines),
+            "bytes": nbytes,
+            "desc_bytes": 0,
+            "desc_tokens": 0,
+            "index_bullet_tokens": 0,
+            "index_xml_tokens": 0,
+            "body_tokens": count_tokens(raw),
+        }
 
     name = fm.get("name")
     if not isinstance(name, str) or not NAME_RE.match(name) or len(name) > 64:
@@ -173,13 +200,24 @@ def validate_skill_dir(
         if not resolved.exists() or not resolved.is_relative_to(repo_root.resolve()):
             errors.append(f"{skill_dir.name}: broken relative link '{m.group(1)}'")
 
+    desc_str = desc if isinstance(desc, str) else ""
+    rel_loc = f"skills/{skill_dir.parent.name}/{skill_dir.name}/SKILL.md"
+    bullet_entry = f"- {skill_dir.name}: {desc_str}\n"
+    xml_entry = (
+        f"<skill>\n<name>{skill_dir.name}</name>\n"
+        f"<description>{desc_str}</description>\n"
+        f"<location>{rel_loc}</location>\n</skill>\n"
+    )
+
     return errors, {
         "domain": skill_dir.parent.name,
         "lines": len(lines),
         "bytes": nbytes,
         "desc_bytes": desc_bytes,
-        "desc_tokens": math.ceil(desc_bytes / 4) if desc_bytes else 0,
-        "body_tokens": math.ceil(nbytes / 4),
+        "desc_tokens": count_tokens(desc_str),
+        "index_bullet_tokens": count_tokens(bullet_entry),
+        "index_xml_tokens": count_tokens(xml_entry),
+        "body_tokens": count_tokens(raw),
     }
 
 
@@ -377,24 +415,47 @@ def check_workspace_skills(roots: list[Path]) -> list[str]:
 
 def compute_budget_summary(stats: dict[str, dict]) -> dict:
     by_domain: dict[str, dict] = {}
+    body_list: list[int] = []
     for _name, info in stats.items():
         dom = info.get("domain", "unknown")
         bucket = by_domain.setdefault(
-            dom, {"count": 0, "lines": 0, "bytes": 0, "desc_bytes": 0, "desc_tokens": 0}
+            dom,
+            {
+                "count": 0,
+                "lines": 0,
+                "bytes": 0,
+                "desc_bytes": 0,
+                "desc_tokens": 0,
+                "index_bullet_tokens": 0,
+                "index_xml_tokens": 0,
+                "body_tokens": 0,
+            },
         )
         bucket["count"] += 1
         bucket["lines"] += info.get("lines", 0)
         bucket["bytes"] += info.get("bytes", 0)
         bucket["desc_bytes"] += info.get("desc_bytes", 0)
         bucket["desc_tokens"] += info.get("desc_tokens", 0)
+        bucket["index_bullet_tokens"] += info.get("index_bullet_tokens", 0)
+        bucket["index_xml_tokens"] += info.get("index_xml_tokens", 0)
+        bt = info.get("body_tokens", 0)
+        bucket["body_tokens"] += bt
+        body_list.append(bt)
+    count = sum(b["count"] for b in by_domain.values())
     totals = {
-        "count": sum(b["count"] for b in by_domain.values()),
+        "count": count,
         "lines": sum(b["lines"] for b in by_domain.values()),
         "bytes": sum(b["bytes"] for b in by_domain.values()),
         "desc_bytes": sum(b["desc_bytes"] for b in by_domain.values()),
         "desc_tokens": sum(b["desc_tokens"] for b in by_domain.values()),
+        "index_bullet_tokens": sum(b["index_bullet_tokens"] for b in by_domain.values()),
+        "index_xml_tokens": sum(b["index_xml_tokens"] for b in by_domain.values()),
+        "body_tokens": sum(b["body_tokens"] for b in by_domain.values()),
+        "body_avg_tokens": round(sum(body_list) / count, 1) if count else 0.0,
+        "body_min_tokens": min(body_list) if body_list else 0,
+        "body_max_tokens": max(body_list) if body_list else 0,
     }
-    return {"by_domain": dict(sorted(by_domain.items())), "totals": totals}
+    return {"tokenizer": TOKENIZER_NAME, "by_domain": dict(sorted(by_domain.items())), "totals": totals}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -509,14 +570,22 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Harnesses checked: {len(harness_summary)}")
         if args.budget:
             t = budget["totals"]
+            avg_b = t["index_bullet_tokens"] / t["count"] if t["count"] else 0.0
+            avg_x = t["index_xml_tokens"] / t["count"] if t["count"] else 0.0
+            print(f"Tokenizer: {budget['tokenizer']}")
             print(
-                f"Fixed prompt budget (descriptions): {t['desc_bytes']} B (~{t['desc_tokens']} tok/turn) "
-                f"| Total SKILL.md: {t['lines']} lines / {t['bytes']} B"
+                f"Tier 1 compact index: {t['index_bullet_tokens']} tok ({avg_b:.1f}/skill) "
+                f"| XML index: {t['index_xml_tokens']} tok ({avg_x:.1f}/skill)"
+            )
+            print(
+                f"Tier 2 SKILL.md body (on-demand): avg {t['body_avg_tokens']:.0f} tok "
+                f"(range {t['body_min_tokens']}-{t['body_max_tokens']}, total {t['body_tokens']} tok)"
             )
             for dom, b in budget["by_domain"].items():
+                bavg = round(b["body_tokens"] / b["count"]) if b["count"] else 0
                 print(
-                    f"  {dom:22s} | {b['count']:2d} skills | {b['desc_bytes']:4d} B desc (~{b['desc_tokens']:3d} tok) "
-                    f"| {b['lines']:4d}L / {b['bytes']:5d} B"
+                    f"  {dom:22s} | {b['count']:2d} | {b['index_bullet_tokens']:3d} / {b['index_xml_tokens']:3d} tok idx "
+                    f"| {bavg:3d} tok avg body | {b['lines']:3d}L"
                 )
         for e in errors:
             print(f"  FAIL: {e}")

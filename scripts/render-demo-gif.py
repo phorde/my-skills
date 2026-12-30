@@ -16,7 +16,7 @@ OUT_PATH = REPO_ROOT / "assets" / "demo.gif"
 FONT_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 
-W, H = 960, 560
+W, H = 960, 600
 BG = (11, 17, 32)
 CHROME = (20, 29, 47)
 BORDER = (51, 65, 85)
@@ -42,7 +42,7 @@ def collect_outputs() -> tuple[list[str], list[str]]:
     )
     tests = subprocess.run(
         [
-            "uv", "run", "--with", "pyyaml", "python",
+            "uv", "run", "--with", "pyyaml", "--with", "tiktoken", "python",
             "-B", "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py",
         ],
         cwd=REPO_ROOT,
@@ -60,9 +60,9 @@ def line_color(text: str, is_cmd: bool = False) -> tuple[int, int, int]:
         return FG
     if text.startswith("Skills checked:") or text.startswith("OK") or "Errors: 0" in text:
         return GREEN
-    if text.startswith("Fixed prompt budget:"):
+    if text.startswith(("Tokenizer:", "Tier 1", "Tier 2")):
         return AMBER
-    if text.startswith("Ran ") or text.startswith("  ✓"):
+    if text.startswith(("Ran ", "  ✓")):
         return CYAN
     if text.startswith("  0"):
         return MUTED
@@ -73,7 +73,6 @@ def draw_frame(lines: list[tuple[str, bool, str]], font, font_sm, font_b, cursor
     img = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(img)
 
-    # Window chrome
     draw.rounded_rectangle((1, 1, W - 2, H - 2), radius=14, fill=BG, outline=BORDER, width=2)
     draw.rounded_rectangle((2, 2, W - 3, 44), radius=13, fill=CHROME)
     draw.rectangle((2, 28, W - 3, 44), fill=CHROME)
@@ -82,10 +81,10 @@ def draw_frame(lines: list[tuple[str, bool, str]], font, font_sm, font_b, cursor
     for idx, color in enumerate((RED, AMBER, GREEN)):
         cx = 26 + idx * 20
         draw.ellipse((cx - 6, 17, cx + 6, 29), fill=color)
-    draw.text((W // 2 - 120, 15), "phorde/my-skills — live gate", fill=MUTED, font=font_sm)
+    draw.text((W // 2 - 118, 15), "phorde/my-skills · live gate", fill=MUTED, font=font_sm)
 
-    y = 66
-    lh = 23
+    y = 62
+    lh = 22
     for prefix, is_cmd, text in lines:
         x = 28
         if prefix:
@@ -98,11 +97,10 @@ def draw_frame(lines: list[tuple[str, bool, str]], font, font_sm, font_b, cursor
             draw.rectangle((cx, y + 2, cx + 8, y + 17), fill=GREEN)
         y += lh
 
-    # Footer pill
-    draw.line((24, H - 40, W - 24, H - 40), fill=(30, 41, 59), width=1)
+    draw.line((24, H - 38, W - 24, H - 38), fill=(30, 41, 59), width=1)
     draw.text(
-        (28, H - 29),
-        "48 skills  ·  8 domains  ·  0 errors  ·  0 private leaks  ·  MIT",
+        (28, H - 27),
+        "48 skills  ·  8 domains  ·  o200k_base  ·  0 errors  ·  MIT",
         fill=MUTED,
         font=font_sm,
     )
@@ -111,13 +109,13 @@ def draw_frame(lines: list[tuple[str, bool, str]], font, font_sm, font_b, cursor
 
 def main() -> None:
     val_lines, test_lines = collect_outputs()
-    font = ImageFont.truetype(FONT_PATH, 14)
+    font = ImageFont.truetype(FONT_PATH, 13)
     font_sm = ImageFont.truetype(FONT_PATH, 12)
-    font_b = ImageFont.truetype(FONT_BOLD, 14)
+    font_b = ImageFont.truetype(FONT_BOLD, 13)
 
     cmd1 = "bunx skills add phorde/my-skills"
     cmd2 = "uv run scripts/validate-skills.py --budget --check-private-leaks"
-    cmd3 = "python3 -B -m unittest discover -s scripts -p 'test_*.py'"
+    cmd3 = "uv run --with pyyaml --with tiktoken python -B -m unittest discover -s scripts"
 
     frames: list[Image.Image] = []
     durations: list[int] = []
@@ -127,44 +125,39 @@ def main() -> None:
         frames.append(draw_frame(list(shown), font, font_sm, font_b, cursor=cursor))
         durations.append(duration_ms)
 
-    # Step 1: type install command
     shown.append(("$ ", True, ""))
     for i in range(1, len(cmd1) + 1, 3):
         shown[-1] = ("$ ", True, cmd1[:i])
-        push(55, cursor=True)
+        push(50, cursor=True)
     shown[-1] = ("$ ", True, cmd1)
-    push(350, cursor=False)
-    shown.append(("", False, "  ✓ 48 surgical skills ready across 8 lifecycle domains"))
-    push(550)
+    push(320)
+    shown.append(("", False, "  ✓ 48 skills across 8 lifecycle domains ready"))
+    push(500)
     shown.append(("", False, ""))
 
-    # Step 2: validate + budget (REAL output)
     shown.append(("$ ", True, ""))
     for i in range(1, len(cmd2) + 1, 4):
         shown[-1] = ("$ ", True, cmd2[:i])
-        push(45, cursor=True)
+        push(42, cursor=True)
     shown[-1] = ("$ ", True, cmd2)
-    push(300, cursor=False)
+    push(280)
     for ln in val_lines:
         shown.append(("", False, ln))
-        push(110)
+        push(105)
     shown.append(("", False, ""))
 
-    # Step 3: unit tests (REAL output)
     shown.append(("$ ", True, ""))
-    for i in range(1, len(cmd3) + 1, 4):
+    for i in range(1, len(cmd3) + 1, 5):
         shown[-1] = ("$ ", True, cmd3[:i])
-        push(45, cursor=True)
+        push(42, cursor=True)
     shown[-1] = ("$ ", True, cmd3)
-    push(280, cursor=False)
+    push(260)
     for ln in test_lines:
         shown.append(("", False, ln))
         push(220)
 
-    # Final hold
     push(3200, cursor=True)
 
-    # Quantize to shared adaptive palette for tiny crisp GIF
     pal_img = frames[-1].quantize(colors=64, method=Image.Quantize.MEDIANCUT)
     qframes = [f.quantize(palette=pal_img, dither=Image.Dither.NONE) for f in frames]
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)

@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
-  <img alt="my-skills — 覆盖 8 个生命周期域的 48 个精准 Agent 技能" src="assets/hero-light.svg" width="100%" />
+  <img alt="my-skills: 48 个精选 Agent Skills，覆盖 8 个生命周期领域" src="assets/hero-light.svg" width="100%" />
 </picture>
 
 <br />
@@ -14,15 +14,15 @@
   <strong>🇨🇳 简体中文</strong>
 </p>
 
-<h3>一套立场鲜明、经 CI 验证的技能套件,为想要更少返工、更低 token 账单、软件能真正上线的工程师而造。</h3>
+<h3>48 个经 CI 检查的短小 Agent Skills，覆盖真实仓库的规划、构建、审查、安全和文档环节。</h3>
 
 <p>
   <a href="https://github.com/phorde/my-skills/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/phorde/my-skills/ci.yml?branch=main&style=flat-square&label=CI&color=10B981" alt="CI 状态" /></a>
-  <a href="https://github.com/phorde/my-skills/stargazers"><img src="https://img.shields.io/github/stars/phorde/my-skills?style=flat-square&color=F59E0B" alt="GitHub Stars" /></a>
-  <img src="https://img.shields.io/badge/skills-48-0284C7?style=flat-square" alt="48 个技能" />
-  <img src="https://img.shields.io/badge/domains-8_lifecycle_stages-7C3AED?style=flat-square" alt="8 个生命周期域" />
-  <img src="https://img.shields.io/badge/fixed_cost-~1%2C337_tok%2Fturn-D97706?style=flat-square" alt="每轮约 1,337 tokens" />
-  <img src="https://img.shields.io/badge/size_cap-%E2%89%A4150L_%2F_skill-059669?style=flat-square" alt="每个技能 <=150 行" />
+  <a href="https://github.com/phorde/my-skills/stargazers"><img src="https://img.shields.io/github/stars/phorde/my-skills?style=flat-square&color=F59E0B" alt="GitHub Star 数" /></a>
+  <img src="https://img.shields.io/badge/skills-48-0284C7?style=flat-square" alt="48 个 Skills" />
+  <img src="https://img.shields.io/badge/domains-8-7C3AED?style=flat-square" alt="8 个领域" />
+  <img src="https://img.shields.io/badge/index_cost-1%2C366_tok_(o200k)-D97706?style=flat-square" alt="1,366 token 紧凑索引 (o200k_base)" />
+  <img src="https://img.shields.io/badge/size_cap-%E2%89%A4150L_%2F_skill-059669?style=flat-square" alt="每个 skill 最多 150 行" />
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/spec-Agent_Skills-0F172A?style=flat-square" alt="Agent Skills 规范" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-334155?style=flat-square" alt="MIT 许可证" /></a>
 </p>
@@ -31,332 +31,371 @@
 
 ---
 
-## 10 秒完成安装
+## 安装
 
 ```bash
 bunx skills add phorde/my-skills
 ```
 
-> 在用 npm?`npx skills add phorde/my-skills` 效果完全相同。Claude Code、Codex、Gemini CLI 和 OpenCode 的完整插件与 profile 配置见[快速上手(30秒)](#快速上手30秒)。
+用 npm 也一样：`npx skills add phorde/my-skills`。Claude Code、Codex、Gemini CLI 和 OpenCode 的插件命令见[快速开始](#快速开始)。
 
-| 更少返工 | 经过验证的 token 瘦身 | 随处即插即用 |
-| :--- | :--- | :--- |
-| 每个技能都修复一个**真实的失败模式**——隐藏的爆炸半径、过度设计、不稳定的测试、AI 垃圾 UI,或未经证实的结论。 | 全部 48 条描述合计仅 **5,281 B(约 1,337 tokens/轮)**——每次提交都在 CI 中自动强制校验。 | 纯 Markdown,遵循 Agent Skills 规范。零锁定;在 Claude Code、Codex、OpenCode、Cursor 和 Gemini CLI 之间通用。 |
+许多技能包会占用大量上下文，有的会一次载入 2,000 个仅做过粗略编辑的 Markdown 文件，有的会给单一厂商的工作流叠加繁琐的流程规则。本仓库收录 48 个简短文件，按实际开发顺序组织。CI 会严格检查每份 `SKILL.md` 的 YAML、相对链接、行数和字节数上限及敏感信息泄露，并使用 BPE 分词器实测 token 数。
 
-> **觉得有用?**如果这里哪怕只有一个技能帮你避免了一次痛苦的返工重构,或降低了每周的 token 消耗,请 **[给仓库点个 Star](https://github.com/phorde/my-skills)**,让更多工程师也能发现它。
+如果这些技能减少了反复调试的次数，或节省了上下文开销，可以[给仓库点个 Star](https://github.com/phorde/my-skills)，方便其他开发者找到它。
 
 <br />
 
 <div align="center">
-  <img src="assets/demo.gif" alt="终端实况:校验 48 个技能、精确 token 预算、泄漏防护与单元测试" width="900" />
+  <img src="assets/demo.gif" alt="终端实况运行：校验 48 个 skills、tiktoken o200k_base 计数、泄漏防护和单元测试" width="900" />
 </div>
 
 ---
 
 ## 目录
 
-- [选择你的技能组合](#选择你的技能组合)
-- [这些技能为何存在](#这些技能为何存在)
-- [精编目录 vs. 大而全技能包](#精编目录-vs-大而全技能包)
-- [生命周期架构](#生命周期架构)
-- [完整目录与用法示例(48个技能)](#完整目录与用法示例48个技能)
-- [快速上手(30秒)](#快速上手30秒)
-- [本仓库刻意不包含的内容](#本仓库刻意不包含的内容)
-- [将这套技能适配到你的工作流](#将这套技能适配到你的工作流)
-- [贡献与署名](#贡献与署名)
+- [选择起始组合](#选择起始组合)
+- [这些技能针对的六种 Agent 错误](#这些技能针对的六种-agent-错误)
+- [Token 成本到底怎么算（方法论）](#token-成本到底怎么算方法论)
+- [与大型技能包的对比](#与大型技能包的对比)
+- [生命周期顺序](#生命周期顺序)
+- [技能目录与用法示例（48 个 Skills）](#技能目录与用法示例48-个-skills)
+- [快速开始](#快速开始)
+- [本仓库不收录的内容](#本仓库不收录的内容)
+- [按你的工作流改造这套技能库](#按你的工作流改造这套技能库)
+- [贡献与致谢](#贡献与致谢)
 
 ---
 
-## 选择你的技能组合
+## 选择起始组合
 
-你**不必**在第一天就用上全部技能。按你的角色取用对应的一小块即可:
+可以安装整套，也可以从符合你日常工作的子集开始：
 
-| 角色画像 | 推荐核心技能集 | 主要收益 |
+| 角色 | 入门技能 | 适用场景 |
 | :--- | :--- | :--- |
-| **独立全栈 / 独立开发者** | `spec-tdd`, `minimal-change`, `interface-craft`, `api-design`, `db-design`, `delivery-gate`, `launch-pricing` | 快速交付,不必把 AI 意大利面式代码重写两遍 |
-| **AI 与 Agent 工程师** | `context-budget`, `terse-output`, `model-tiering`, `instruction-craft`, `model-evals`, `semantic-routing`, `workflow-retro` | 削减配额消耗,诚实地度量 prompt 与模型变更 |
-| **后端 / 平台 / DevOps** | `blast-radius`, `db-migrate`, `pg-tuning`, `container-hardening`, `ci-pipelines`, `gitops-deploy`, `service-telemetry`, `release-lifecycle` | 零停机变更、不可变部署、快速回滚 |
-| **安全 / 强监管 / 医疗健康** | `security-audit`, `pr-audit`, `supply-chain-audit`, `clinical-data-guard`, `source-verification`, `adversarial-review` | 默认失败的边界、零 PHI/PII 泄漏、真实证据 |
-| **开源维护者 / 技术写作者** | `issue-triage`, `decision-records`, `repo-storytelling`, `natural-prose`, `technical-clarity`, `obsidian-notes`, `obsidian-bases` | 工程师真正信任并愿意读的文档、ADR 和 README |
+| **单人全栈 / 独立开发者** | `spec-tdd`, `minimal-change`, `interface-craft`, `api-design`, `db-design`, `delivery-gate`, `launch-pricing` | 按能端到端验证的功能增量交付，省去重写凌乱初稿的工作 |
+| **AI 与 Agent 工程师** | `context-budget`, `terse-output`, `model-tiering`, `instruction-craft`, `model-evals`, `semantic-routing`, `workflow-retro` | 控制会话成本，用真实数据测试 prompt 和模型改动 |
+| **后端 / 平台 / DevOps** | `blast-radius`, `db-migrate`, `pg-tuning`, `container-hardening`, `ci-pipelines`, `gitops-deploy`, `service-telemetry`, `release-lifecycle` | 更安全的 schema 变更、可复现的容器部署、更快的回滚 |
+| **安全 / 受监管数据** | `security-audit`, `pr-audit`, `supply-chain-audit`, `clinical-data-guard`, `source-verification`, `adversarial-review` | 更严的信任边界、日志和 prompt 中零 PHI/PII 泄漏、附有出处的证据 |
+| **OSS 维护者 / 写作者** | `issue-triage`, `decision-records`, `repo-storytelling`, `natural-prose`, `technical-clarity`, `obsidian-notes`, `obsidian-bases` | 范围清晰的 issue、可读的 ADR、没有营销套话的清晰文档 |
 
 ---
 
-## 这些技能为何存在
+## 这些技能针对的六种 Agent 错误
 
-大多数编码 Agent 的事故都源于同样**六种可预见的失败模式**——而不是模型不够强:
+可预见的工作流疏漏，比模型能力不足更常导致 PR 出问题。
 
-| # | 失败模式 | 常见翻车现场 | 本套件的解法 |
+| # | 常见失败 | 典型症状 | 对应技能 |
 | :-: | :--- | :--- | :--- |
-| **1** | **快速造出了错的东西** | 模糊的 prompt 漏掉领域术语、爆炸半径和边界情况——直到评审之后你才发现已经坏了。 | [`spec-tdd`](skills/01-planning/spec-tdd/SKILL.md) · [`blast-radius`](skills/01-planning/blast-radius/SKILL.md) · [`decision-records`](skills/01-planning/decision-records/SKILL.md) |
-| **2** | **上下文腐烂与配额燃烧** | Agent 反复重读整个仓库、预加载 80 个工具、打断 prompt 缓存,还用啰嗦的废话墙回复你。 | [`context-budget`](skills/02-token-economy/context-budget/SKILL.md) · [`terse-output`](skills/02-token-economy/terse-output/SKILL.md) · [`model-tiering`](skills/02-token-economy/model-tiering/SKILL.md) · [`script-first-ops`](skills/02-token-economy/script-first-ops/SKILL.md) |
-| **3** | **返工与过度设计** | 投机式抽象、泄漏的包装层,以及在症状上不断叠补丁的重试循环。 | [`minimal-change`](skills/04-implementation/minimal-change/SKILL.md) · [`root-cause-debug`](skills/04-implementation/root-cause-debug/SKILL.md) · [`safe-refactoring`](skills/04-implementation/safe-refactoring/SKILL.md) |
-| **4** | **盲目的"我看没问题"** | 同一个模型会话评审自己的假设、跳过反向测试,然后宣布未经验证的代码"已完成"。 | [`adversarial-review`](skills/03-agent-engineering/adversarial-review/SKILL.md) · [`test-harness`](skills/04-implementation/test-harness/SKILL.md) · [`delivery-gate`](skills/07-security-quality/delivery-gate/SKILL.md) |
-| **5** | **千篇一律的 AI 垃圾 UI 与文案** | 一模一样的卡片栅格、布尔 prop 大杂烩、缺失的键盘/无障碍状态,以及满篇 *"无缝、颠覆性"* 的空洞文案。 | [`interface-craft`](skills/05-design-ui/interface-craft/SKILL.md) · [`a11y-audit`](skills/05-design-ui/a11y-audit/SKILL.md) · [`natural-prose`](skills/08-writing-knowledge/natural-prose/SKILL.md) · [`repo-storytelling`](skills/08-writing-knowledge/repo-storytelling/SKILL.md) |
-| **6** | **安全与数据盲区** | Prompt 注入直达工具、CI action 未固定版本、MCP 密钥明文存放,或敏感数据泄漏进日志。 | [`security-audit`](skills/07-security-quality/security-audit/SKILL.md) · [`pr-audit`](skills/07-security-quality/pr-audit/SKILL.md) · [`supply-chain-audit`](skills/07-security-quality/supply-chain-audit/SKILL.md) · [`clinical-data-guard`](skills/07-security-quality/clinical-data-guard/SKILL.md) |
+| **1** | **还没对齐范围就开始写代码** | 模糊的 prompt 漏掉领域术语、调用方和边界情况，到代码审查时，这些遗漏才集中暴露。 | [`spec-tdd`](skills/01-planning/spec-tdd/SKILL.md), [`blast-radius`](skills/01-planning/blast-radius/SKILL.md), [`decision-records`](skills/01-planning/decision-records/SKILL.md) |
+| **2** | **把上下文浪费在噪音上** | 反复读整个仓库、预加载用不到的工具、破坏 prompt 缓存、写冗长的回复。 | [`context-budget`](skills/02-token-economy/context-budget/SKILL.md), [`terse-output`](skills/02-token-economy/terse-output/SKILL.md), [`model-tiering`](skills/02-token-economy/model-tiering/SKILL.md), [`script-first-ops`](skills/02-token-economy/script-first-ops/SKILL.md) |
+| **3** | **过度工程和重试循环** | 没人要求的多余封装，以及对症状一遍遍打补丁。 | [`minimal-change`](skills/04-implementation/minimal-change/SKILL.md), [`root-cause-debug`](skills/04-implementation/root-cause-debug/SKILL.md), [`safe-refactoring`](skills/04-implementation/safe-refactoring/SKILL.md) |
+| **4** | **没验证就宣布代码完成** | 同一个会话审查自己生成的 diff，跳过异常场景测试，只凭 mock 测试通过就认定真实入口可用。 | [`adversarial-review`](skills/03-agent-engineering/adversarial-review/SKILL.md), [`test-harness`](skills/04-implementation/test-harness/SKILL.md), [`delivery-gate`](skills/07-security-quality/delivery-gate/SKILL.md) |
+| **5** | **千篇一律的 UI 和僵硬的文案** | 一模一样的卡片网格、布尔 prop 大杂烩、键盘焦点失效、满是流行词的填充文案。 | [`interface-craft`](skills/05-design-ui/interface-craft/SKILL.md), [`a11y-audit`](skills/05-design-ui/a11y-audit/SKILL.md), [`natural-prose`](skills/08-writing-knowledge/natural-prose/SKILL.md), [`repo-storytelling`](skills/08-writing-knowledge/repo-storytelling/SKILL.md) |
+| **6** | **安全和数据盲区** | 不可信文本触达特权工具、CI action 未固定版本、MCP 密钥明文存放、敏感信息进日志。 | [`security-audit`](skills/07-security-quality/security-audit/SKILL.md), [`pr-audit`](skills/07-security-quality/pr-audit/SKILL.md), [`supply-chain-audit`](skills/07-security-quality/supply-chain-audit/SKILL.md), [`clinical-data-guard`](skills/07-security-quality/clinical-data-guard/SKILL.md) |
 
 ---
 
-## 精编目录 vs. 大而全技能包
+## Token 成本到底怎么算（方法论）
 
-| 维度 | `phorde/my-skills`(48 个技能) | 典型大而全技能包(1,000–4,000+ 个技能) |
-| :--- | :--- | :--- |
-| **常驻加载的固定成本** | **~1,337 tok/轮**(描述合计 `5,281 B`) | 若全部加载,常见为 15,000–80,000+ tok/轮 |
-| **技能正文预算** | **<= 150 行 / 10 KiB**(平均 **40.9 行**) | 无上限(混入 300–1,000+ 行的长篇大论) |
-| **自动化 CI 闸门** | **有**——严格校验 YAML、链接、预算、泄漏防护、单元测试 | 很少被统一执行 |
-| **来源与许可证** | **SHA 固定**的 [`UPSTREAM.json`](UPSTREAM.json) · 100% 覆盖 | 复制粘贴来源混杂,漂移情况不明 |
-| **多宿主就绪** | `bunx skills`, Claude Code, Codex, Gemini CLI, OpenCode | 常与单一编辑器或 SaaS 包装层绑定 |
-| **私有数据卫生** | CI 中自动化的零泄漏正则防护 | 很容易不小心把硬编码路径带出去 |
-| **维护哲学** | 精挑细选、由失败驱动、激进裁剪 | 只增不删的垃圾堆 |
+不少技能仓库宣传一个拍脑袋的 `"~1,000 tokens"`，由 `bytes / 4` 推算而来。这掩盖了 agent harness 实际加载技能的方式。
 
-*估算基于英文描述约 `~4 bytes/token` 的假设,由 [`scripts/validate-skills.py`](scripts/validate-skills.py) 直接测量。*
+按照 [Agent Skills Specification](https://agentskills.io/specification) 的渐进披露模型，技能的 token 消耗分为**三个独立层级**：
 
----
+1. **Tier 1（始终载入系统提示词）：** 每轮只加载每个技能的 `name` 和 `description`（使用 XML 索引的运行环境还会加载路径）。
+2. **Tier 2（按需加载）：** 只有智能体激活该技能后，才加载完整的 `SKILL.md` 正文。
+3. **Tier 3（选择性加载）：** 只有某个步骤明确引用时，才加载 `references/` 下的对应文件（未引用时消耗 `0` token）。
 
-## 生命周期架构
+### 全部 48 个 Skills 的精确测量
 
-技能编号与真实软件的推进顺序完全一致:规划、用 token 立项、构建、打磨、部署、加固、再到文档化:
+以下所有计数由 [`scripts/validate-skills.py`](scripts/validate-skills.py) 用 OpenAI 的 BPE 分词器 [`tiktoken`](https://github.com/openai/tiktoken)（`o200k_base`）计算。用 `cl100k_base` 复核后，XML 索引的计数相差约 2.6% 以内（`cl100k_base` 为 `2,951`，`o200k_base` 为 `3,028`）。
 
-```mermaid
-flowchart LR
-    D1["01 · 规划<br/>(6 个技能)"] --> D2["02 · Token 经济<br/>(6 个技能)"]
-    D2 --> D3["03 · Agent 工程<br/>(6 个技能)"]
-    D3 --> D4["04 · 实现<br/>(4 个技能)"]
-    D4 --> D5["05 · 设计与 UI<br/>(5 个技能)"]
-    D4 --> D6["06 · 后端与基础设施<br/>(10 个技能)"]
-    D5 --> D7["07 · 安全与质量<br/>(5 个技能)"]
-    D6 --> D7
-    D7 --> D8["08 · 写作与知识<br/>(6 个技能)"]
-    D8 -. "workflow-retro / decision-records" .-> D1
+| 层级 | 测量格式 | 总计（全部 48 个） | 单技能均值 | 范围 | 规范建议 |
+| :--- | :--- | ---: | ---: | ---: | :--- |
+| **Tier 1A** | 仅原始 `description` | `1,125` tok | `23.4` tok | `19–36` tok | N/A |
+| **Tier 1B** | 紧凑列表（`- name: description\n`） | **`1,366` tok** | **`28.5` tok** | `22–41` tok | 低开销 |
+| **Tier 1C** | Agent Skills XML 块（`<skill>...</skill>`） | **`3,028` tok** | **`63.1` tok** | `55–76` tok | ~100 tok / skill |
+| **Tier 2** | 完整 `SKILL.md` 正文（按需） | `31,498` tok（*从不同时全部加载*） | **`656` tok** | `427–1,123` tok | `< 5,000` tok / skill |
+
+*（后续技能表中的**索引（tok）**对应 Tier 1B 和 Tier 1C，**正文**对应激活后加载的 Tier 2。）*
+
+### 真实场景 20 轮会话成本（含 prompt 缓存）
+
+在稳定的系统前缀下，prompt 缓存能大幅削减重复的 Tier 1 输入。采用 [Anthropic Prompt Caching](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching) 的倍率（第 1 轮缓存写入 `1.25×`，第 2 到 20 轮缓存读取 `0.1×`）：
+
+按未缓存的输入价格折算，`20 轮有效倍率 = 1.25 + (19 × 0.1) = 3.15×`。
+
+| 场景（安装全部 48 个 skills，20 轮，激活 2 个 skills） | 无缓存等效值 |
+| :--- | ---: |
+| 紧凑列表索引（`1,366 × 3.15`）+ 2 个技能的正文，按平均值估算（`2 × 656`） | **`~5,615` tokens**，整个 20 轮会话合计 |
+| Agent Skills XML 索引（`3,028 × 3.15`）+ 2 个技能的正文，按平均值估算（`2 × 656`） | **`~10,850` tokens**，整个 20 轮会话合计 |
+| 无缓存时，紧凑索引（`1,366 × 20`）+ 2 个正文 | `~28,632` tokens |
+
+*注意事项：* `o200k_base` 直接对应 GPT-4o、Codex 和 o 系列模型。Claude 原生分词器的计数与这里的英文 BPE 计数相比，通常落在 5–15% 的偏差范围内；精确计费检查请用 Anthropic 的 `messages.count_tokens` API。OpenAI 的缓存读取价格因模型档位而异。用以下命令可复现本 README 中的每个数字：
+
+```bash
+uv run scripts/validate-skills.py --expect-count 48 --skip-harnesses --budget --check-private-leaks
 ```
 
 ---
 
-## 完整目录与用法示例(48个技能)
+## 与大型技能包的对比
 
-> **触发方式说明:** **User** = 想用该模式时显式调用 · **Model** = 任务上下文匹配时自动加载 · **Both** = 两种方式皆可。
+| 维度 | `phorde/my-skills`（48） | 典型大型包（1,000–4,000+） |
+| :--- | :--- | :--- |
+| **常驻加载的 Tier 1 成本** | `1,366` 紧凑 / `3,028` XML tok（`o200k_base`） | 若一起加载，很容易达到 15,000–80,000+ tok |
+| **单个 `SKILL.md` 大小上限** | `<= 150` 行 / `10 KiB`（平均 **40.9** 行，**656** tok） | 无上限（常见 300–1,000+ 行） |
+| **自动化 CI 门禁** | 严格 YAML、链接、预算、泄漏防护、单元测试 | 很少对所有文件统一执行 |
+| **上游来源** | SHA 固定的 [`UPSTREAM.json`](UPSTREAM.json)，覆盖全部 48 个技能 | 混杂的复制文件，漂移情况不明 |
+| **跨 harness 安装** | `bunx skills`、Claude Code、Codex、OpenCode、Gemini CLI | 常绑定单一编辑器或 SaaS 封装 |
+| **私有路径泄露防护** | CI 使用正则检查私有路径泄漏 | 容易把硬编码的本地路径一并发布 |
+
 ---
 
-### <img src="assets/icons/01-planning.svg" width="22" align="absmiddle" alt="" /> `01-planning` — 先对齐，再写代码 *(6 个技能 · ~170 tok)*
+## 生命周期顺序
 
-| 技能 | 用途 | 触发 | 开销 |
-| :--- | :--- | :-: | ---: |
-| [`spec-tdd`](skills/01-planning/spec-tdd/SKILL.md) | 契约优先的规格、`GLOSSARY.md` 领域语言、一次性探针、切片测试 | 双方 | ~28 tok |
-| [`goal-framing`](skills/01-planning/goal-framing/SKILL.md) | 起草可验证的 `/goal` 提示词，明确通过条件与停止规则 | 用户 | ~28 tok |
-| [`blast-radius`](skills/01-planning/blast-radius/SKILL.md) | 编辑前的影响图：调用方、schema、CI、测试与文档 + 编辑后差异扫查 | 双方 | ~28 tok |
-| [`issue-triage`](skills/01-planning/issue-triage/SKILL.md) | 把原始缺陷报告或功能想法转化为带复现步骤、范围清晰的工单 | 双方 | ~29 tok |
-| [`decision-records`](skills/01-planning/decision-records/SKILL.md) | 简洁的 ADR：记录被否决的备选方案、权衡与可回退性判断 | 双方 | ~28 tok |
-| [`launch-pricing`](skills/01-planning/launch-pricing/SKILL.md) | 精准定位、2–3 个定价档位、单位经济效益与发布就绪度 | 用户 | ~29 tok |
+各领域按研发工作在仓库中的推进顺序自上而下编号（采用纵向图，便于在手机上阅读）：
+
+```mermaid
+flowchart TD
+    D1["01 规划（6）"] --> D2["02 Token 成本控制（6）"]
+    D2 --> D3["03 智能体工程（6）"]
+    D3 --> D4["04 实现（4）"]
+    D4 --> D5["05 设计与 UI（5）"]
+    D4 --> D6["06 后端与基础设施（10）"]
+    D5 --> D7["07 安全与质量（5）"]
+    D6 --> D7
+    D7 --> D8["08 写作与知识（6）"]
+    D8 -.->|复盘与 ADR| D1
+```
+
+---
+
+## 技能目录与用法示例（48 个 Skills）
+
+> **触发方式**：**手动**由用户显式调用。**自动**在任务匹配时加载。**手动或自动**支持这两种方式。
+> **Token 计数**：**索引（tok）**列出每个会话的紧凑列表与 XML 索引开销（`o200k_base`）。**正文**列出技能激活后才加载的正文开销。
+
+---
+
+### <img src="assets/icons/01-planning.svg" width="22" align="absmiddle" alt="" /> `01-planning` · 编码前先对齐 *(6 个技能 | 156 / 359 tok 索引 | 正文均值 637 tok)*
+
+| 技能 | 作用 | 触发 | 索引（tok） | 正文 |
+| :--- | :--- | :-: | ---: | ---: |
+| [`spec-tdd`](skills/01-planning/spec-tdd/SKILL.md) | 契约先行的规格、`GLOSSARY.md` 术语表、用完即弃的 spike、垂直切片测试 | 手动或自动 | 28 / 61 | 772 tok |
+| [`goal-framing`](skills/01-planning/goal-framing/SKILL.md) | 起草可直接复制的 `/goal` 提示词，包含明确的验收条件和停止规则 | 手动 | 28 / 62 | 492 tok |
+| [`blast-radius`](skills/01-planning/blast-radius/SKILL.md) | 改动前梳理调用方、schema、CI、测试和文档，改完后逐一核对 | 手动或自动 | 26 / 59 | 656 tok |
+| [`issue-triage`](skills/01-planning/issue-triage/SKILL.md) | 把模糊的 bug 报告和需求转成带复现、范围明确的工单 | 手动或自动 | 25 / 60 | 644 tok |
+| [`decision-records`](skills/01-planning/decision-records/SKILL.md) | 简短 ADR，记录背景、被否决的方案、权衡和可逆性 | 手动或自动 | 23 / 57 | 593 tok |
+| [`launch-pricing`](skills/01-planning/launch-pricing/SKILL.md) | 定位、2 到 3 档定价、单位经济模型和发布清单 | 手动 | 26 / 60 | 663 tok |
 
 <details>
-<summary><strong>全部 6 个规划技能的用法示例</strong></summary>
+<summary><strong>使用示例（6 个规划技能）</strong></summary>
 
-- **`spec-tdd`** — *“用 `spec-tdd` 为 webhook 重试起草简报、`GLOSSARY.md` 术语和纵向切片。”* → Agent 先检查仓库、定义不变量，就会产生分歧的权衡向你提问；如果状态转换不清晰，就先做一个一次性探针，然后按切片逐个红→绿推进。
-- **`goal-framing`** — *“帮我把这个耗时数小时的迁移整理成一条干净的 `/goal`。”* → Agent 询问你是否需要追问式细化，敲定通过检查与回滚标准，然后输出一段可直接复制的 `/goal` 代码块，且不会执行它。
-- **`blast-radius`** — *“把 `tenantId` 重命名为 `workspaceId` 之前，先用 `blast-radius` 画出影响范围。”* → Agent 用 grep 找出调用方、数据库 schema、缓存、测试夹具、CI 和文档，汇总成影响表；对“单向门”式的破坏提出警告，并在编辑后验证不再残留任何旧名称。
-- **`issue-triage`** — *“动手写代码前，用 `issue-triage` 对 issue #142 做分诊。”* → Agent 查重、对照代码库核实复现步骤、划分严重级别（`P0–P3`），并输出一份范围紧凑的工单，明确列出非目标与验收测试。
-- **`decision-records`** — *“用 `decision-records` 为这个服务的 SQLite WAL 与 Postgres 选型写一份 ADR。”* → Agent 创建 `docs/adr/0004-storage-engine.md`，记录背景、真实被否决的约束、后果，以及属于单向门还是双向门的判断。
-- **`launch-pricing`** — *“用 `launch-pricing` 为我的 CLI 监控 SaaS 设计发布定价档位。”* → Agent 用 4 行文字锁定定位、选定单一价值指标、核算 LLM/基础设施毛利，并交出一份 7 项发布清单。
+- **`spec-tdd`**：*“用 `spec-tdd` 为 webhook 重试拟定简要规格、`GLOSSARY.md` 和垂直切片。”* 智能体会先读现有代码，确定不变量，只就未定的权衡发问，状态流转不清晰时写个临时原型验证，然后逐个交付功能切片，每次先让测试失败，再实现到测试通过。
+- **`goal-framing`**：*“把这场耗时数小时的迁移整理成一条清晰的 `/goal` 指令。”* 智能体会询问是否需要交互式细化，锁定可度量的检查项和回滚边界，输出一段可直接复制的 `/goal`，但不会执行它。
+- **`blast-radius`**：*“把 `tenantId` 改名为 `workspaceId` 之前先检查 `blast-radius`。”* 它把调用方、数据库 schema、缓存、fixtures、CI 和文档整理成一张表，标出不可逆的破坏性变更，改完后重新 grep，确认没有残留旧名称。
+- **`issue-triage`**：*“写代码前先对 issue #142 跑一遍 `issue-triage`。”* 它会查重复项，在本地磁盘上复现 bug，设定严重级别（`P0` 到 `P3`），然后写出范围明确的工单，包含非目标和验收标准。
+- **`decision-records`**：*“用 `decision-records` 写一份 ADR，对比这里的 SQLite WAL 和 Postgres。”* 它会保存 `docs/adr/0004-storage-engine.md`，记录背景、导致方案被否决的实际约束、后果和可逆性。
+- **`launch-pricing`**：*“用 `launch-pricing` 给一个 CLI 监控工具规划定价档位。”* 它会写一份 4 行的定位摘要，选定一个价值指标，核算计入 LLM 和基础设施成本后的毛利，并输出一份 7 项的发布清单。
 
 </details>
 
 ---
 
-### <img src="assets/icons/02-token-economy.svg" width="22" align="absmiddle" alt="" /> `02-token-economy` — 让每一分额度产出更多 *(6 个技能 · ~174 tok)*
+### <img src="assets/icons/02-token-economy.svg" width="22" align="absmiddle" alt="" /> `02-token-economy` · 每个任务少花 token *(6 个技能 | 161 / 374 tok 索引 | 正文均值 656 tok)*
 
-| 技能 | 用途 | 触发 | 开销 |
-| :--- | :--- | :-: | ---: |
-| [`context-budget`](skills/02-token-economy/context-budget/SKILL.md) | 有界读取、保持前缀缓存稳定、可选的廉价模型批量卸载 | 模型 | ~28 tok |
-| [`terse-output`](skills/02-token-economy/terse-output/SKILL.md) | 可选开启的超精简回复模式：零废话，只给确切的代码/事实/证据 | 用户 | ~28 tok |
-| [`session-handoff`](skills/02-token-economy/session-handoff/SKILL.md) | 无损交接快照，让全新会话冷启动续接而不偏离方向 | 用户 | ~29 tok |
-| [`repo-atlas`](skills/02-token-economy/repo-atlas/SKILL.md) | 为陌生的大型仓库增量构建分层的 `codemap.md` 地图集 | 双方 | ~31 tok |
-| [`model-tiering`](skills/02-token-economy/model-tiering/SKILL.md) | 在确定性脚本、快速、标准与旗舰四档之间分配任务 | 双方 | ~29 tok |
-| [`script-first-ops`](skills/02-token-economy/script-first-ops/SKILL.md) | 用零 token 的 Python、SQLite 或 Typst 脚本取代重复的 LLM 工作 | 双方 | ~29 tok |
+| 技能 | 作用 | 触发 | 索引（tok） | 正文 |
+| :--- | :--- | :-: | ---: | ---: |
+| [`context-budget`](skills/02-token-economy/context-budget/SKILL.md) | 定向读取、稳定前缀缓存、可选的廉价模型分流 | 自动 | 28 / 62 | 743 tok |
+| [`terse-output`](skills/02-token-economy/terse-output/SKILL.md) | 可选的精简回复，零废话，代码和检查结果原样保留 | 手动 | 26 / 63 | 675 tok |
+| [`session-handoff`](skills/02-token-economy/session-handoff/SKILL.md) | 无损交接笔记，让新会话冷启动接手时不丢事实 | 手动 | 25 / 60 | 610 tok |
+| [`repo-atlas`](skills/02-token-economy/repo-atlas/SKILL.md) | 为大型陌生仓库维护增量式 `codemap.md` 地图 | 手动或自动 | 25 / 61 | 590 tok |
+| [`model-tiering`](skills/02-token-economy/model-tiering/SKILL.md) | 遵守隐私约束，在脚本以及快速、标准、前沿模型之间分配任务 | 手动或自动 | 29 / 64 | 637 tok |
+| [`script-first-ops`](skills/02-token-economy/script-first-ops/SKILL.md) | 用零 token 的 Python、SQLite 或 Typst 脚本替代重复的 LLM 工作 | 手动或自动 | 28 / 64 | 681 tok |
 
 <details>
-<summary><strong>全部 6 个 token 经济技能的用法示例</strong></summary>
+<summary><strong>使用示例（6 个 Token 开销优化技能）</strong></summary>
 
-- **`context-budget`** — *“这个会话开销越来越大了——启用 `context-budget`。”* → Agent 只读取目标行区间而非整个文件，保持工具/指令顺序稳定以利用前缀缓存；如果配置了廉价读取器 CLI，还会把超过 350 行的重扫描委派给它。
-- **`terse-output`** — *“这轮调试切换到 `terse-output`。”* → Agent 砍掉寒暄和废话墙，回复形如 `根因：config.yaml:14。修复：timeout 5s -> 30s。验证：pytest -> exit=0（18 项通过）。`
-- **`session-handoff`** — *“在我开新会话之前，先生成一份 `session-handoff`。”* → Agent 运行 `git status`，记录确切的提交、已完成事项、失败过且不要重试的尝试、各项验证状态，以及确切的下一步命令，全程不包含任何密钥。
-- **`repo-atlas`** — *“为 `src/` 构建一份 `repo-atlas`，让新来的 Agent 不再逐个目录扫描。”* → Agent 运行 `bun skills/02-token-economy/repo-atlas/scripts/codemap.mjs init`，梳理核心职责与流程，并在 `AGENTS.md` 中链接 `codemap.md`。
-- **`model-tiering`** — *“用 `model-tiering` 拆分这份待办清单。”* → Agent 把 lint/差异解析交给 Tier 0 脚本、批量摘要交给 Tier 1 快速模型、功能切片交给 Tier 2、安全/架构评审交给 Tier 3，同时遵守隐私门控。
-- **`script-first-ops`** — *“别再手动检查 frontmatter 链接了——用 `script-first-ops`。”* → Agent 会写一个可移植的 PEP 723 Python 脚本（`uv run`），带确定的退出码和单元测试，而不是每次运行都烧 token。
+- **`context-budget`**：*“这个对话开销越来越大了，应用 `context-budget`。”* 只读指定行段，并保持工具调用顺序稳定以利用前缀缓存。若已配置低成本的 CLI 读取工具，单次读取超过 350 行时就交给该工具。
+- **`terse-output`**：*“这轮调试用 `terse-output`。”* 寒暄和总结性文字消失：`Root cause: config.yaml:14. Fix: timeout 5s -> 30s. Check: pytest -> exit=0 (18 passed).`
+- **`session-handoff`**：*“在我开新对话之前创建一份 `session-handoff`。”* 它会检查 `git status`，记录提交、已完成的工作、不要重复的失败尝试、检查结果，以及确切的下一步命令，全程不含任何密钥。
+- **`repo-atlas`**：*“为 `src/` 生成一份 `repo-atlas`。”* 它会运行 `bun skills/02-token-economy/repo-atlas/scripts/codemap.mjs init`，写出简洁的目录地图，并在 `AGENTS.md` 里加一条短链接。
+- **`model-tiering`**：*“用 `model-tiering` 分配这批待办任务。”* Lint 检查交给 Tier 0 脚本，批量摘要交给 Tier 1 快速模型，功能切片交给 Tier 2，安全或架构评审交给 Tier 3。
+- **`script-first-ops`**：*“别再手动检查 frontmatter 链接了，用 `script-first-ops`。”* 它会写一个可移植的 PEP 723 Python 脚本（`uv run`），带行为明确、可重复的退出码和单元测试。
 
 </details>
 
 ---
 
-### <img src="assets/icons/03-agent-engineering.svg" width="22" align="absmiddle" alt="" /> `03-agent-engineering` — 构建可靠的 Agent 系统 *(6 个技能 · ~164 tok)*
+### <img src="assets/icons/03-agent-engineering.svg" width="22" align="absmiddle" alt="" /> `03-agent-engineering` · 可靠的智能体工作流 *(6 个技能 | 154 / 361 tok 索引 | 正文均值 619 tok)*
 
-| 技能 | 用途 | 触发 | 开销 |
-| :--- | :--- | :-: | ---: |
-| [`instruction-craft`](skills/03-agent-engineering/instruction-craft/SKILL.md) | 编写/审查精炼的 `SKILL.md`、`AGENTS.md` 与条件式 `<important if>` 规则 | 双方 | ~28 tok |
-| [`model-evals`](skills/03-agent-engineering/model-evals/SKILL.md) | 用真实指标对比提示词、技能与模型的回归评测框架 | 双方 | ~28 tok |
-| [`workflow-retro`](skills/03-agent-engineering/workflow-retro/SKILL.md) | 复盘已结束的会话，在 lint、脚本、术语表或技能之间排出修复优先级 | 用户 | ~27 tok |
-| [`semantic-routing`](skills/03-agent-engineering/semantic-routing/SKILL.md) | 封闭选项分类器，带弃权路径、留出集划分与 fail-closed 策略 | 双方 | ~28 tok |
-| [`worktrees`](skills/03-agent-engineering/worktrees/SKILL.md) | 在 Git worktree 中安全隔离并行写入者（附带配额池警告） | 双方 | ~26 tok |
-| [`adversarial-review`](skills/03-agent-engineering/adversarial-review/SKILL.md) | 全新上下文、跨模型的批评者，把创作与怀疑式审查分开 | 双方 | ~27 tok |
+| 技能 | 作用 | 触发 | 索引（tok） | 正文 |
+| :--- | :--- | :-: | ---: | ---: |
+| [`instruction-craft`](skills/03-agent-engineering/instruction-craft/SKILL.md) | 编写并审计精简的 `SKILL.md` 和 `AGENTS.md`，含 `<important if>` 块 | 手动或自动 | 30 / 65 | 657 tok |
+| [`model-evals`](skills/03-agent-engineering/model-evals/SKILL.md) | 回归评测，按准确率、成本、速度对比提示词、技能和模型 | 手动或自动 | 27 / 61 | 638 tok |
+| [`workflow-retro`](skills/03-agent-engineering/workflow-retro/SKILL.md) | 复盘过往会话，按优先级排列修复项：lint 门禁、脚本、术语表或技能 | 手动 | 26 / 61 | 570 tok |
+| [`semantic-routing`](skills/03-agent-engineering/semantic-routing/SKILL.md) | 封闭选项的分类器，带弃权路径、留出集划分和 fail-closed 默认值 | 手动或自动 | 24 / 58 | 623 tok |
+| [`worktrees`](skills/03-agent-engineering/worktrees/SKILL.md) | 用 Git worktree 隔离并行写入者（会提示共享的限流池） | 手动或自动 | 22 / 55 | 529 tok |
+| [`adversarial-review`](skills/03-agent-engineering/adversarial-review/SKILL.md) | 全新上下文、不同模型家族的评审者，独立于构建线程 | 手动或自动 | 25 / 61 | 699 tok |
 
 <details>
-<summary><strong>全部 6 个 Agent 工程技能的用法示例</strong></summary>
+<summary><strong>使用示例（6 个智能体工程技能）</strong></summary>
 
-- **`instruction-craft`** — *“用 `instruction-craft` 审查我们的 `AGENTS.md` 并砍掉冗余。”* → Agent 删掉泛泛的空话，把关键不变量包进 `<important if="...">` 条件块，并把散文式提醒转换成指向可运行检查的链接。
-- **`model-evals`** — *“用 `model-evals` 测试更便宜的模型能否胜任工单分诊。”* → Agent 固化 20 个真实案例并留出验证集，先做确定性评分，再测量 `pass@1`、token 数与延迟，一旦出现安全回归就阻止晋升。
-- **`workflow-retro`** — *“运行 `workflow-retro`，分析这个任务为什么重试了 5 轮。”* → Agent 输出最多 5 条按优先级排序的修复建议，在新增任何指引条款之前，优先考虑自动化 lint 门禁与脚本。
-- **`semantic-routing`** — *“为客服紧急程度设计一个 `semantic-routing` 分类器。”* → Agent 定义边界清晰的互斥标签、`escalate` 弃权路径、影子模式上线方案，并与纯规则基线做严格的校准/留出集对比。
-- **`worktrees`** — *“用 `worktrees` 把这两个互不相关的 API 修复拆开。”* → Agent 校验路径不相交、检查未提交的改动，在不复制 `.env` 的前提下创建干净的 worktree，并提醒并行工作者共享服务商的限流配额池。
-- **`adversarial-review`** — *“对我的认证迁移 diff 运行 `adversarial-review`。”* → Agent 把一份中性材料（diff 加不变量，不含带说服倾向的聊天历史）交给来自不同模型家族的全新上下文评审者，去搜捕 `Blocker` / `Major` 级缺陷。
+- **`instruction-craft`**：*“用 `instruction-craft` 审计 `AGENTS.md`，删掉噪音。”* 泛泛的建议被删除，脆弱的规则移入 `<important if="...">` 块，文字提醒变成指向可运行检查的链接。
+- **`model-evals`**：*“用 `model-evals` 看看更便宜的模型能否胜任工单分诊。”* 它锁定 20 个真实案例并做留出集划分，先做确定性评分，测量 `pass@1`、token 数和延迟，并阻断安全回归。
+- **`workflow-retro`**：*“跑一下 `workflow-retro`，分析这个修复为什么重试了 5 次。”* 它最多返回 5 条按优先级排列的修复建议，优先考虑自动化 lint 检查和小脚本，而不是堆文字规则。
+- **`semantic-routing`**：*“为客服紧急程度设计一个 `semantic-routing` 分类器。”* 它会定义边界清晰的标签、`escalate` 弃权路径、影子模式，以及与纯规则基线的对比。
+- **`worktrees`**：*“用 `worktrees` 把这两个互不相关的 API 修复分开做。”* 它会检查路径不相交，避免复制 `.env`，并提示并行工作者共享提供商的配额窗口。
+- **`adversarial-review`**：*“对这份 auth 迁移 diff 跑一遍 `adversarial-review`。”* 它把中立材料（diff 和不变量，不带原对话的偏向性信息）发给使用另一模型系列、从全新上下文开始的评审者，查找 `Blocker` 和 `Major` 级别的 bug。
 
 </details>
 
 ---
 
-### <img src="assets/icons/04-implementation.svg" width="22" align="absmiddle" alt="" /> `04-implementation` — 代码整洁，拒绝过度设计 *(4 个技能 · ~113 tok)*
+### <img src="assets/icons/04-implementation.svg" width="22" align="absmiddle" alt="" /> `04-implementation` · 用更少代码减少缺陷 *(4 个技能 | 106 / 241 tok 索引 | 正文均值 610 tok)*
 
-| 技能 | 用途 | 触发 | 开销 |
-| :--- | :--- | :-: | ---: |
-| [`minimal-change`](skills/04-implementation/minimal-change/SKILL.md) | 复用优先、最小完整改动、纯核心/IO 外壳、`shortcut:` 技术债标记 | 模型 | ~30 tok |
-| [`root-cause-debug`](skills/04-implementation/root-cause-debug/SKILL.md) | 最小复现、单假设追踪，以及 2–3 次尝试即熔断 | 双方 | ~26 tok |
-| [`safe-refactoring`](skills/04-implementation/safe-refactoring/SKILL.md) | 以特征测试为支撑、保持行为不变的结构重构 | 双方 | ~29 tok |
-| [`test-harness`](skills/04-implementation/test-harness/SKILL.md) | 高信噪比的单测/集成/契约测试，零不稳定的 mock 大杂烩 | 双方 | ~28 tok |
+| 技能 | 作用 | 触发 | 索引（tok） | 正文 |
+| :--- | :--- | :-: | ---: | ---: |
+| [`minimal-change`](skills/04-implementation/minimal-change/SKILL.md) | 复用优先、最小的完整 diff、纯核心加 I-O 壳层、`shortcut:` 技术债标签 | 自动 | 28 / 61 | 774 tok |
+| [`root-cause-debug`](skills/04-implementation/root-cause-debug/SKILL.md) | 最小复现，一次只验证一个假设，失败 2 到 3 次后停止 | 手动或自动 | 26 / 61 | 488 tok |
+| [`safe-refactoring`](skills/04-implementation/safe-refactoring/SKILL.md) | 结构性重构，动代码前先用特征化测试锁住行为 | 手动或自动 | 28 / 62 | 566 tok |
+| [`test-harness`](skills/04-implementation/test-harness/SKILL.md) | 快速的单元、集成和契约测试，不用脆弱的 mock 链 | 手动或自动 | 24 / 57 | 614 tok |
 
 <details>
-<summary><strong>全部 4 个实现技能的用法示例</strong></summary>
+<summary><strong>使用示例（4 个实现技能）</strong></summary>
 
-- **`minimal-change`** — *“用 `minimal-change` 修复分页。”* → Agent 复用现有的游标辅助函数、不添加投机性的包装文件、强制类型化的边界校验，给任何有意留下的捷径打上标记（`# shortcut:`），并运行 `scripts/engineering-db-gate.py`。
-- **`root-cause-debug`** — *“CI 在 webhook 测试上间歇性失败——用 `root-cause-debug`。”* → Agent 隔离第一个非法状态、每次只验证一个假设，2–3 次修补失败就熔断停止而不是白白重试，最终修的是源头不变量。
-- **`safe-refactoring`** — *“用 `safe-refactoring` 拍平这 4 层透传的 service 包装。”* → Agent 先针对未改动的代码补上特征测试，再以微小的“绿到绿”步骤深化模块，并证明行为完全一致。
-- **`test-harness`** — *“用 `test-harness` 为计费幂等性补测试。”* → Agent 通过公开入口触发真实的 SQLite/Postgres 约束，覆盖负例/重复/重试场景，并禁止靠 `sleep()` 碰时间运气。
+- **`minimal-change`**：*“用 `minimal-change` 修复分页。”* 复用现有的游标辅助函数，不做为假想需求预先添加的封装，明确校验分页边界，故意走的捷径打上 `# shortcut:` 标签，并运行 `scripts/engineering-db-gate.py`。
+- **`root-cause-debug`**：*“Webhook 测试在 CI 中偶发失败，用 `root-cause-debug`。”* 找出第一个非法状态，一次只测一个假设，补丁失败 2 到 3 次就停下而不是烧配额，在源头恢复被破坏的不变量。
+- **`safe-refactoring`**：*“用 `safe-refactoring` 合并这四个纯透传的包装函数。”* 先针对未改动的代码添加黑盒行为固定测试，再小步简化并确保测试持续通过，保持公开行为不变。
+- **`test-harness`**：*“用 `test-harness` 覆盖计费幂等性。”* 通过公开入口测试真实的 SQLite/Postgres 约束，覆盖重复/重试/错误场景，禁止用 `sleep()` 猜测时序。
 
 </details>
 
 ---
 
-### <img src="assets/icons/05-design-ui.svg" width="22" align="absmiddle" alt="" /> `05-design-ui` — 设计工艺，拒绝 AI 粗制滥造 *(5 个技能 · ~132 tok)*
+### <img src="assets/icons/05-design-ui.svg" width="22" align="absmiddle" alt="" /> `05-design-ui` · 真正好用的界面 *(5 个技能 | 148 / 317 tok 索引 | 正文均值 722 tok)*
 
-| 技能 | 用途 | 触发 | 开销 |
-| :--- | :--- | :-: | ---: |
-| [`interface-craft`](skills/05-design-ui/interface-craft/SKILL.md) | 版本化的 design token、干净的组合方式（不用布尔参数堆砌）、反粗糙的打磨 | 双方 | ~28 tok |
-| [`a11y-audit`](skills/05-design-ui/a11y-audit/SKILL.md) | 通过 `axe-core`/`pa11y` 做 WCAG 2.2 AA 审计：键盘、读屏器、对比度 | 双方 | ~24 tok |
-| [`perf-audit`](skills/05-design-ui/perf-audit/SKILL.md) | 测量优先的 CWV（`LCP`/`INP`/`CLS`）、React/Next.js 请求瀑布、数据库 N+1 | 双方 | ~26 tok |
-| [`interactive-explainers`](skills/05-design-ui/interactive-explainers/SKILL.md) | 无障碍的交互式图表、示意图、模拟与音频，附带降级方案 | 双方 | ~28 tok |
-| [`agent-browser`](skills/05-design-ui/agent-browser/SKILL.md) | 快速的无头 CDP 浏览器 CLI，用于 E2E 检查、表单与截图 | 双方 | ~26 tok |
-
-<details>
-<summary><strong>全部 5 个设计与 UI 技能的用法示例</strong></summary>
-
-- **`interface-craft`** — *“用 `interface-craft` 重新设计计费设置页面。”* → Agent 写出 4 行设计计划（`Operate` 模式、design token、字体排印、视觉焦点），避免 `<Card isCompact hasBorder />` 式的 prop 堆砌，补上加载/空态/错误态，并检查移动端与深色主题。
-- **`a11y-audit`** — *“对 `http://localhost:3000/checkout` 运行 `a11y-audit`。”* → Agent 运行锁定版本的 `bunx @axe-core/cli` 和 `pa11y`，检查键盘焦点恢复、`4.5:1` / `3:1` 对比度、`24x24` px 触控目标，并用原生 HTML 修根因。
-- **`perf-audit`** — *“我们的仪表盘卡顿——用 `perf-audit` 做性能分析。”* → Agent 先采集基线 CWV 与调用轨迹，干掉一个经验证的瓶颈（N+1 或客户端瀑布），只保留跑赢方差的真实改进，并把性能预算锁进 CI。
-- **`interactive-explainers`** — *“用 `interactive-explainers` 讲解复利与手续费的对比。”* → Agent 把纯计算与渲染分离，构建键盘可操作的 SVG/图表，附带有意义的静态降级、重置按钮，并支持 `prefers-reduced-motion`。
-- **`agent-browser`** — *“用 `agent-browser` 冒烟测试注册流程并截图错误现场。”* → Agent 加载 CLI 的实时 `skills get core` 指南，通过紧凑的 `@eN` 无障碍引用驱动 Chromium，干净地留存失败证据。
-
-</details>
----
-
-### <img src="assets/icons/06-backend-infra.svg" width="22" align="absmiddle" alt="" /> `06-backend-infra` — 高韧性 API、数据与生产运维 *(10 个技能 · ~269 tok)*
-
-| 技能 | 用途 | 触发 | 开销 |
-| :--- | :--- | :-: | ---: |
-| [`api-design`](skills/06-backend-infra/api-design/SKILL.md) | 契约优先的 REST/GraphQL、统一错误、分页、原子幂等 | 两者 | ~27 tok |
-| [`db-design`](skills/06-backend-infra/db-design/SKILL.md) | 3NF 建模、ACID、精确类型、Postgres/SQLite WAL+FTS5/Redis、备份 | 两者 | ~25 tok |
-| [`db-migrate`](skills/06-backend-infra/db-migrate/SKILL.md) | 零停机 expand-contract DDL、并发建索引、分批回填 | 两者 | ~27 tok |
-| [`pg-tuning`](skills/06-backend-infra/pg-tuning/SKILL.md) | PostgreSQL 查询计划、RLS、锁、`pgvector`、连接池(含规则引用) | 两者 | ~26 tok |
-| [`mcp-builder`](skills/06-backend-infra/mcp-builder/SKILL.md) | 用 TypeScript v2 或 Python 构建、测试和评估 MCP 服务器 | 两者 | ~26 tok |
-| [`container-hardening`](skills/06-backend-infra/container-hardening/SKILL.md) | 多阶段 Dockerfile、摘要固定、非 root 运行、只读文件系统、OOM 上限 | 两者 | ~27 tok |
-| [`ci-pipelines`](skills/06-backend-infra/ci-pipelines/SKILL.md) | 快速 GitHub Actions:SHA 固定 action、最小权限、安全缓存 | 两者 | ~28 tok |
-| [`gitops-deploy`](skills/06-backend-infra/gitops-deploy/SKILL.md) | 基于 `@sha256` 的不可变部署、代理安全、回滚、交互式安装向导 | 两者 | ~28 tok |
-| [`service-telemetry`](skills/06-backend-infra/service-telemetry/SKILL.md) | 结构化脱敏日志、SLO 信号、金丝雀观察、无指责复盘 | 两者 | ~27 tok |
-| [`release-lifecycle`](skills/06-backend-infra/release-lifecycle/SKILL.md) | SemVer 发版、变更日志、弃用窗口、干净环境冒烟测试 | 两者 | ~28 tok |
+| 技能 | 作用 | 触发 | 索引（tok） | 正文 |
+| :--- | :--- | :-: | ---: | ---: |
+| [`interface-craft`](skills/05-design-ui/interface-craft/SKILL.md) | 版本化的设计 token、干净的组件组合、明确的 UI 状态 | 手动或自动 | 27 / 60 | 874 tok |
+| [`a11y-audit`](skills/05-design-ui/a11y-audit/SKILL.md) | 用 `axe-core` 和 `pa11y` 做 WCAG 2.2 AA 审计，覆盖键盘、屏幕阅读器、对比度 | 手动或自动 | 37 / 71 | 757 tok |
+| [`perf-audit`](skills/05-design-ui/perf-audit/SKILL.md) | 度量优先的 CWV（`LCP`、`INP`、`CLS`）、React/Next.js 请求瀑布、数据库 N+1 | 手动或自动 | 32 / 66 | 771 tok |
+| [`interactive-explainers`](skills/05-design-ui/interactive-explainers/SKILL.md) | 文字加无障碍的交互式图表、示意图、模拟和音频 | 手动或自动 | 26 / 61 | 692 tok |
+| [`agent-browser`](skills/05-design-ui/agent-browser/SKILL.md) | 快速的无头 CDP 浏览器 CLI，用于 E2E 检查、表单和截图 | 手动或自动 | 26 / 59 | 517 tok |
 
 <details>
-<summary><strong>全部 10 个后端与基础设施技能的使用示例</strong></summary>
+<summary><strong>使用示例（5 个设计与 UI 技能）</strong></summary>
 
-- **`api-design`** — *“用 `api-design` 设计 `POST /api/invoices`。”* → 智能体定义带类型的输入/输出 schema、统一的 `{ error: { code, message } }` 错误结构，在列表路由上采用 keyset 分页，并对唯一约束冲突做基于 `Idempotency-Key` 的原子处理。
-- **`db-design`** — *“用 `db-design` 设计账本表。”* → 智能体用 `numeric(18, 4)` 存储金额、用 UTC 的 `timestamptz`、保持短事务、规划复合 B-tree 索引列顺序，并通过 `PRAGMA quick_check` / `pg_restore` 验证备份。
-- **`db-migrate`** — *“用 `db-migrate` 安全拆分 `users.full_name`。”* → 智能体按扩展(可空列 + 双写)→ 分批回填 1,000 行 → 收缩发布的顺序推进，并使用 `CREATE INDEX CONCURRENTLY` 和较短的 `lock_timeout`。
-- **`pg-tuning`** — *“这份 Postgres 报表为什么跑 4 秒？用 `pg-tuning` 查一下。”* → 智能体分析 `EXPLAIN (ANALYZE, BUFFERS)` 输出，调取对应的参考规则(`query-*`、`security-*`、`conn-*`),并用实测数据修正索引与 RLS 带来的开销。
-- **`mcp-builder`** — *“用 `mcp-builder` 搭建一个只读的 GitHub release MCP 服务器。”* → 智能体选用 TypeScript v2(`@modelcontextprotocol/server`),对响应分页以节省上下文，设置 `readOnlyHint: true`,并用 `bunx @modelcontextprotocol/inspector` 验证。
-- **`container-hardening`** — *“用 `container-hardening` 加固这个 Dockerfile 和 Compose 编排。”* → 智能体改用多阶段、按摘要固定的镜像，添加 UID `10001`、`read_only: true`、`cap_drop: ["ALL"]`、`mem_limit`,把数据库放入内部网络，并加入真实的 `/health` 健康检查。
-- **`ci-pipelines`** — *“用 `ci-pipelines` 审计并提速 `.github/workflows/ci.yml`。”* → 智能体设置 `permissions: contents: read`,把 action 固定到完整的 40 位 SHA,增加并发取消，移除 `pull_request_target` 陷阱，并让快速检查优先执行。
-- **`gitops-deploy`** — *“用 `gitops-deploy` 准备不可变部署和接入脚本。”* → 智能体按精确的 `@sha256` 摘要部署并附带验证过的回滚指针，同时生成幂等的交互式 `setup-wizard.sh`,把仅限人工操作的 DNS/OAuth 步骤纳入引导。
-- **`service-telemetry`** — *“用 `service-telemetry` 验证我们最近一次部署。”* → 智能体检查 `/health/ready`,实测关键 JSON/SSE 路由，扫描最近 5 分钟的结构化脱敏日志寻找新异常，并在故障后输出无指责复盘模板。
-- **`release-lifecycle`** — *“用 `release-lifecycle` 干净利落地发布 `v2.0.0`。”* → 智能体起草面向用户的 `Keep a Changelog` 更新说明，核实被移除开关的弃用窗口期，在干净环境中做冒烟测试，并附上回滚说明。
+- **`interface-craft`**：*“用 `interface-craft` 重做账单设置页。”* 先写一份 4 行的设计方案（`Operate` 模式、token、字号层级、视觉重心），避免 `<Card isCompact hasBorder />` 这种布尔 prop 堆砌，接好加载/空态/错误状态，并检查移动端和深色模式。
+- **`a11y-audit`**：*“对 `http://localhost:3000/checkout` 跑一遍 `a11y-audit`。”* 执行锁定版本的 `bunx @axe-core/cli` 和 `pa11y`，检查焦点返回、`4.5:1` / `3:1` 对比度、`24x24` px 触控目标，并用原生 HTML 修复根因。
+- **`perf-audit`**：*“仪表盘感觉慢，用 `perf-audit` 做性能分析。”* 记录基线指标，修一个真实瓶颈（N+1 查询或客户端瀑布），若测得的收益没有超过测量噪声，就撤回该改动，并加入 CI 预算。
+- **`interactive-explainers`**：*“用 `interactive-explainers` 交互式展示按复利方式累积的费用。”* 纯数学计算与渲染分离，提供可访问的静态替代版本、键盘控制、重置按钮和 `prefers-reduced-motion` 支持。
+- **`agent-browser`**：*“用 `agent-browser` 冒烟测试注册流程并抓取报错。”* 运行 CLI 的 `skills get core` 读取当前文档，再用无障碍树中的简短 `@eN` 元素引用执行点击，并保存截图证据。
 
 </details>
 
 ---
 
-### <img src="assets/icons/07-security-quality.svg" width="22" align="absmiddle" alt="" /> `07-security-quality` — 信任边界与硬性关卡 *(5 个技能 · ~144 tok)*
+### <img src="assets/icons/06-backend-infra.svg" width="22" align="absmiddle" alt="" /> `06-backend-infra` · API、存储与生产运维 *(10 个技能 | 索引 299 / 653 tok | 正文均值 661 tok)*
 
-| 技能 | 用途 | 触发 | 开销 |
-| :--- | :--- | :-: | ---: |
-| [`security-audit`](skills/07-security-quality/security-audit/SKILL.md) | 覆盖认证、注入、CI、智能体与 MCP 的 12 领域威胁建模与审计 | 两者 | ~29 tok |
-| [`pr-audit`](skills/07-security-quality/pr-audit/SKILL.md) | 抵御不可信内容的 PR 审查：论断台账、可视化摘要、单向/双向门风险、依赖升级快速通道 | 两者 | ~30 tok |
-| [`supply-chain-audit`](skills/07-security-quality/supply-chain-audit/SKILL.md) | 拦截 typo 仿冒包、不可信来源、install 钩子和锁文件漂移 | 两者 | ~28 tok |
-| [`clinical-data-guard`](skills/07-security-quality/clinical-data-guard/SKILL.md) | HIPAA/LGPD/GDPR 的 PHI/PII 边界、RLS、审计轨迹与临床计算安全 | 两者 | ~30 tok |
-| [`delivery-gate`](skills/07-security-quality/delivery-gate/SKILL.md) | 在判定完成/合并之前，经由真实入口点取得端到端验证证据 | 两者 | ~27 tok |
+| 技能 | 作用 | 触发 | 索引（tok） | 正文 |
+| :--- | :--- | :-: | ---: | ---: |
+| [`api-design`](skills/06-backend-infra/api-design/SKILL.md) | 契约优先的 REST/GraphQL、统一错误格式、分页、原子幂等 | 手动或自动 | 27 / 61 | 697 tok |
+| [`db-design`](skills/06-backend-infra/db-design/SKILL.md) | 第三范式（3NF）建模、ACID、精确类型、Postgres/SQLite WAL+FTS5/Redis、备份 | 手动或自动 | 31 / 65 | 723 tok |
+| [`db-migrate`](skills/06-backend-infra/db-migrate/SKILL.md) | 零停机 DDL 迁移（先扩展、后收缩）、并发创建索引、分批回填 | 手动或自动 | 27 / 62 | 661 tok |
+| [`pg-tuning`](skills/06-backend-infra/pg-tuning/SKILL.md) | PostgreSQL 查询计划、RLS、锁、`pgvector` 与连接池规则 | 手动或自动 | 32 / 69 | 565 tok |
+| [`mcp-builder`](skills/06-backend-infra/mcp-builder/SKILL.md) | 使用 TypeScript 版 MCP SDK v2 或 Python SDK 构建、测试并评估 MCP 服务器 | 手动或自动 | 30 / 65 | 597 tok |
+| [`container-hardening`](skills/06-backend-infra/container-hardening/SKILL.md) | 多阶段 Dockerfile、摘要锁定、非 root 用户、只读文件系统、OOM 限制 | 手动或自动 | 30 / 66 | 777 tok |
+| [`ci-pipelines`](skills/06-backend-infra/ci-pipelines/SKILL.md) | 快速的 GitHub Actions：固定 action SHA、最小权限、缓存 | 手动或自动 | 29 / 65 | 701 tok |
+| [`gitops-deploy`](skills/06-backend-infra/gitops-deploy/SKILL.md) | 不可变 `@sha256` 部署、反向代理规范、回滚、初始化配置向导 | 手动或自动 | 29 / 65 | 671 tok |
+| [`service-telemetry`](skills/06-backend-infra/service-telemetry/SKILL.md) | 结构化脱敏日志、SLO 信号、灰度发布监控、无责复盘 | 手动或自动 | 34 / 69 | 660 tok |
+| [`release-lifecycle`](skills/06-backend-infra/release-lifecycle/SKILL.md) | Semver 发版、变更日志、弃用窗口、干净环境冒烟测试 | 手动或自动 | 30 / 66 | 561 tok |
 
 <details>
-<summary><strong>全部 5 个安全与质量技能的使用示例</strong></summary>
+<summary><strong>使用示例（10 个后端与基础设施技能）</strong></summary>
 
-- **`security-audit`** — *“用 `security-audit` 全面检查我们的 webhook 处理器和 MCP 配置。”* → 智能体执行 `scripts/security-surface.sh`,把仓库/PR 文本视为不可信数据，检查提示词注入汇聚点和明文 MCP 密钥，并报告已核实的问题与剩余风险。
-- **`pr-audit`** — *“合并前用 `pr-audit` 审计 PR #84。”* → 智能体在 checkout 前核验 `HEAD_SHA`,将 PR 中的每条论断与真实证据对照，先给出紧凑的可视化 diff 和 `单向门 / 双向门` 判定，并对干净的 Dependabot 升级走快速通道。
-- **`supply-chain-audit`** — *“用 `supply-chain-audit` 审查这次 `bun.lock` 升级。”* → 智能体在批准任何安装之前，以 `--ignore-scripts` 方式检查注册表来源、传递依赖的生命周期脚本和原生二进制校验和。
-- **`clinical-data-guard`** — *“用 `clinical-data-guard` 审计患者入院登记 API。”* → 智能体核验 URL/日志/LLM 提示中零 PHI,用跨租户反向测试验证 Postgres RLS,确认审计轨迹仅可追加，并检查确定性的十进制给药计算。
-- **`delivery-gate`** — *“在标记该功能完成之前先跑 `delivery-gate`。”* → 智能体列出必须证明的事项，用合成数据运行真实的 `verify:all` / 构建 / E2E 入口，记录精确的退出码，任何必需检查被跳过都会阻止标记完成。
+- **`api-design`**：*“用 `api-design` 设计 `POST /api/invoices`。”* 定义带类型的 schema、`{ error: { code, message } }`、列表接口的 keyset 分页，以及唯一约束下的原子 `Idempotency-Key` 处理。
+- **`db-design`**：*“用 `db-design` 建模账本表。”* 金额用 `numeric(18, 4)`，时间用 UTC `timestamptz`，事务保持短小，为复合 B-tree 索引明确指定列顺序，并验证备份（`PRAGMA quick_check` 或 `pg_restore`）。
+- **`db-migrate`**：*“用 `db-migrate` 安全拆分 `users.full_name`。”* 先扩展表结构（新增可空列并启用双写），再按每批 1,000 行回填，最后发布收缩阶段的变更，并使用 `CREATE INDEX CONCURRENTLY` 和较短的 `lock_timeout`。
+- **`pg-tuning`**：*“这份 Postgres 报表为什么耗时 4 秒？用 `pg-tuning` 查一下。”* 执行 `EXPLAIN (ANALYZE, BUFFERS)`，只加载相关的 `query-*` / `security-*` / `conn-*` 规则，并验证优化效果。
+- **`mcp-builder`**：*“用 `mcp-builder` 构建一个只读的 GitHub release MCP 服务器。”* 选用 TypeScript 版 MCP SDK v2（`@modelcontextprotocol/server`），对响应分页，设置 `readOnlyHint: true`，并用 `bunx @modelcontextprotocol/inspector` 测试。
+- **`container-hardening`**：*“用 `container-hardening` 加固这个 Dockerfile 和 Compose 栈。”* 改为多阶段、按摘要锁定的镜像，UID `10001`、`read_only: true`、`cap_drop: ["ALL"]`、`mem_limit`，数据库走内部网络，并配置 `/health` 健康检查端点。
+- **`ci-pipelines`**：*“用 `ci-pipelines` 审计 `.github/workflows/ci.yml`。”* 设置 `permissions: contents: read`，固定 40 位 action SHA，配置同组任务的并发取消策略，移除 `pull_request_target` 风险，并先跑开销小的检查。
+- **`gitops-deploy`**：*“用 `gitops-deploy` 搭建不可变部署和上手流程。”* 按精确的 `@sha256` 摘要部署并保留回滚指针，为需要手工操作的 DNS/OAuth 步骤生成幂等的交互式 `setup-wizard.sh`。
+- **`service-telemetry`**：*“用 `service-telemetry` 检查最近一次部署。”* 请求 `/health/ready`，测试关键 JSON/SSE 路由，扫描 5 分钟内的结构化脱敏日志找新异常，故障时提供无责复盘模板。
+- **`release-lifecycle`**：*“用 `release-lifecycle` 规范发布 `v2.0.0`。”* 按 `Keep a Changelog` 格式起草面向用户的变更说明，核对弃用窗口，在干净环境冒烟测试，并附带回滚说明。
 
 </details>
 
 ---
 
-### <img src="assets/icons/08-writing-knowledge.svg" width="22" align="absmiddle" alt="" /> `08-writing-knowledge` — 清晰文档、调研与 PKM *(6 个技能 · ~171 tok)*
+### <img src="assets/icons/07-security-quality.svg" width="22" align="absmiddle" alt="" /> `07-security-quality` · 信任边界与可执行的质量门禁 *(5 个技能 | 索引 165 / 335 tok | 正文均值 715 tok)*
 
-| 技能 | 用途 | 触发 | 开销 |
-| :--- | :--- | :-: | ---: |
-| [`technical-clarity`](skills/08-writing-knowledge/technical-clarity/SKILL.md) | 简练的 ASD-STE100(~80%)运维手册、主动语态和 6 状态验证分类 | 两者 | ~28 tok |
-| [`natural-prose`](skills/08-writing-knowledge/natural-prose/SKILL.md) | 去除机械的 AI 痕迹、营销腔和废话，同时保留每一条技术事实 | 用户 | ~28 tok |
-| [`source-verification`](skills/08-writing-knowledge/source-verification/SKILL.md) | 一手来源调研、对抗性事实核查、事实与推断标签区分 | 两者 | ~30 tok |
-| [`repo-storytelling`](skills/08-writing-knowledge/repo-storytelling/SKILL.md) | 产品级 README、Mermaid 流程图、演示和易于落地采用的文档 | 用户 | ~28 tok |
-| [`obsidian-notes`](skills/08-writing-knowledge/obsidian-notes/SKILL.md) | 合法的 Obsidian 风味 Markdown(wikilink、嵌入、callout、属性) | 两者 | ~28 tok |
-| [`obsidian-bases`](skills/08-writing-knowledge/obsidian-bases/SKILL.md) | 带公式与汇总的 Obsidian `.base` 表格、卡片、列表和看板视图 | 两者 | ~29 tok |
+| 技能 | 作用 | 触发 | 索引（tok） | 正文 |
+| :--- | :--- | :-: | ---: | ---: |
+| [`security-audit`](skills/07-security-quality/security-audit/SKILL.md) | 覆盖 12 个领域的威胁建模与审计（代码、CI、agent 和 MCP 服务器） | 手动或自动 | 32 / 65 | 837 tok |
+| [`pr-audit`](skills/07-security-quality/pr-audit/SKILL.md) | 防恶意输入的 PR 审查：断言核对清单、视觉 diff、合并可逆性判断、依赖更新快速通道 | 手动或自动 | 33 / 66 | 1,123 tok |
+| [`supply-chain-audit`](skills/07-security-quality/supply-chain-audit/SKILL.md) | 拦截拼写仿冒包、不可信来源、安装钩子和 lockfile 漂移 | 手动或自动 | 32 / 67 | 427 tok |
+| [`clinical-data-guard`](skills/07-security-quality/clinical-data-guard/SKILL.md) | HIPAA/LGPD/GDPR 的 PHI/PII 边界、RLS、审计日志、安全的临床数值计算 | 手动或自动 | 41 / 76 | 738 tok |
+| [`delivery-gate`](skills/07-security-quality/delivery-gate/SKILL.md) | 标记完成前，通过真实入口做端到端检查 | 手动或自动 | 27 / 61 | 451 tok |
 
 <details>
-<summary><strong>全部 6 个写作与知识管理技能的使用示例</strong></summary>
+<summary><strong>使用示例（5 个安全与质量技能）</strong></summary>
 
-- **`technical-clarity`** — *“用 `technical-clarity` 重写这份故障处置手册。”* → 智能体把句子压缩到 15–25 个词，改用祈使动词，使用规范标识符，并用 6 状态验证分类法为每个条目标注状态。
-- **`natural-prose`** — *“对我们的发布博客草稿跑一遍 `natural-prose`。”* → 智能体删除 *"In today's fast-paced world"* 和 *"seamless, game-changing"* 这类套话，调整句式节奏，并完整保留所有基准数据、注意事项和链接。
-- **`source-verification`** — *“用 `source-verification` 核查这 6 条关于 HTTP/3 和 TLS 1.3 的论断。”* → 智能体拆解论断，优先检索 RFC 原文与勘误加以证伪，并输出表格，将每条标注为 `Verified`、`Inference` 或 `Unverified`。
-- **`repo-storytelling`** — *“用 `repo-storytelling` 升级我们 CLI 的 README。”* → 智能体构建深色/浅色自适应的 `<picture>` 头图、单行安装命令、真实演示 GIF、故障模式表、Mermaid 图、`<details>` 折叠区块，以及坦诚的非目标说明。
-- **`obsidian-notes`** — *“用 `obsidian-notes` 创建一篇带链接的架构笔记。”* → 智能体写入合法的 YAML 属性，转义表格中的 wikilink 竖线(`[[Note\|Alias]]`),添加可折叠的 `> [!tip]-` callout,并按文件名而非裸别名建立链接。
-- **`obsidian-bases`** — *“用 `obsidian-bases` 为进行中的项目搭建看板 `.base` 视图。”* → 智能体写入合法的 `note.` 属性键、安全的 `.days.round(0)` Duration 公式、大写的 `ASC`/`DESC` 排序，以及规范的 YAML 引号写法。
+- **`security-audit`**：*“对我们的 webhook 和 MCP 配置跑一遍 `security-audit`。”* 执行 `scripts/security-surface.sh`，把仓库和 PR 文本当不可信数据处理，检查提示注入路径和明文 MCP 密钥，并列出残余风险。
+- **`pr-audit`**：*“合并前用 `pr-audit` 审查 PR #84。”* 在 checkout 前固定 `HEAD_SHA`，逐条对照证据核查断言，先给出简短的可视化摘要，再判断合并是否可逆，确认无风险的 Dependabot 依赖升级走简化审查流程。
+- **`supply-chain-audit`**：*“用 `supply-chain-audit` 检查这次 `bun.lock` 升级。”* 核查包来源、传递依赖的安装脚本和二进制文件的校验和。检查期间使用 `--ignore-scripts` 禁用安装脚本。
+- **`clinical-data-guard`**：*“用 `clinical-data-guard` 审查患者登记 API。”* 确认 URL/日志/LLM 提示中零 PHI，跨租户测试 Postgres RLS，检查只追加的审计日志，并强制使用十进制数进行剂量计算。
+- **`delivery-gate`**：*“在把这个功能标记为完成前，先运行 `delivery-gate`。”* 列出必须证明的内容，用人工构造的测试数据执行 `verify:all`、构建和端到端测试，记录真实退出码，若必经关卡被跳过则阻止标记完成。
 
 </details>
 
 ---
 
-## 快速开始(30 秒)
+### <img src="assets/icons/08-writing-knowledge.svg" width="22" align="absmiddle" alt="" /> `08-writing-knowledge` · 清晰文档、研究与 PKM *(6 个技能 | 索引 177 / 388 tok | 正文均值 631 tok)*
 
-每个 Agent 只选 **一种** 安装方式(同时安装两种会产生重复技能)。
+| 技能 | 作用 | 触发 | 索引（tok） | 正文 |
+| :--- | :--- | :-: | ---: | ---: |
+| [`technical-clarity`](skills/08-writing-knowledge/technical-clarity/SKILL.md) | 编写简明的运维手册，约 80% 遵循 ASD-STE100，使用主动语态，按六类状态汇报 | 手动或自动 | 31 / 67 | 616 tok |
+| [`natural-prose`](skills/08-writing-knowledge/natural-prose/SKILL.md) | 删除 AI 套话、营销腔和填充词，同时保留全部技术事实 | 手动 | 25 / 60 | 571 tok |
+| [`source-verification`](skills/08-writing-knowledge/source-verification/SKILL.md) | 一手来源研究、对抗式事实核查、事实与推断标注 | 手动或自动 | 26 / 60 | 581 tok |
+| [`repo-storytelling`](skills/08-writing-knowledge/repo-storytelling/SKILL.md) | 清晰的 README：真实演示、图示、快速上手，如实说明项目范围 | 手动 | 28 / 63 | 589 tok |
+| [`obsidian-notes`](skills/08-writing-knowledge/obsidian-notes/SKILL.md) | 符合规范的 Obsidian Flavored Markdown（wikilink、嵌入、callout、属性） | 手动或自动 | 32 / 68 | 698 tok |
+| [`obsidian-bases`](skills/08-writing-knowledge/obsidian-bases/SKILL.md) | Obsidian `.base` 的表格、卡片、列表和看板视图，带公式与汇总 | 手动或自动 | 35 / 70 | 729 tok |
+
+<details>
+<summary><strong>使用示例（6 个写作与知识技能）</strong></summary>
+
+- **`technical-clarity`**：*“用 `technical-clarity` 压缩这份事故 runbook。”* 句子压到 15 到 25 词，用祈使动词，统一使用规范标识符，并用 6 状态分类标注状态。
+- **`natural-prose`**：*“用 `natural-prose` 清理这篇发布公告。”* 删掉填充式开头和流行词，调整句式节奏，所有数字、注意事项和链接保持不变。
+- **`source-verification`**：*“用 `source-verification` 核实这六条 HTTP/3 和 TLS 1.3 断言。”* 先查一手 RFC 和勘误表找反例，再逐条标注 `Verified`、`Inference` 或 `Unverified`。
+- **`repo-storytelling`**：*“用 `repo-storytelling` 重写我 CLI 的 README。”* 加入适配深色和浅色主题的首屏主图、一行安装命令、真实演示 GIF、故障模式表、纵向 Mermaid 图、`<details>` 块，并明确列出项目范围之外的事项。
+- **`obsidian-notes`**：*“用 `obsidian-notes` 建一篇架构笔记。”* 编写有效的 YAML 属性，转义表格内 wikilink 的竖线（`[[Note\|Alias]]`），加可折叠 callout，并按文件名建立链接。
+- **`obsidian-bases`**：*“用 `obsidian-bases` 给进行中的项目建看板 `.base` 视图。”* 使用 `note.` 属性前缀、安全的 `.days.round(0)` Duration 公式、大写 `ASC`/`DESC` 排序，以及正确的 YAML 引号用法。
+
+</details>
+
+---
+
+## 快速开始
+
+每个 agent 只选 **一种** 安装方式，避免加载重复副本。
 
 <details open>
-<summary><strong>任意 Agent — <code>bunx skills</code>(推荐，文件可直接编辑)</strong></summary>
+<summary><strong>任意 Agent：<code>bunx skills</code>（可编辑文件）</strong></summary>
 
 ```bash
-# 安装全部 48 个技能(交互式选择器可挑选技能包)
 bunx skills add phorde/my-skills
-
-# 或指定目标 Agent
 bunx skills add phorde/my-skills -a claude-code
 
-# npm 兜底方案
+# npm 兜底
 npx skills add phorde/my-skills
 ```
 
 </details>
 
 <details>
-<summary><strong>Claude Code(插件市场 — 自动更新)</strong></summary>
+<summary><strong>Claude Code（插件市场）</strong></summary>
 
 ```bash
 claude plugin marketplace add phorde/my-skills
@@ -366,7 +405,7 @@ claude plugin install my-skills@phorde-skills
 </details>
 
 <details>
-<summary><strong>Codex CLI(插件清单)</strong></summary>
+<summary><strong>Codex CLI（插件清单）</strong></summary>
 
 ```bash
 codex plugin marketplace add phorde/my-skills
@@ -376,73 +415,73 @@ codex plugin add my-skills@phorde-skills
 </details>
 
 <details>
-<summary><strong>本地克隆 + 符号链接(零拷贝，经 CI 验证)</strong></summary>
+<summary><strong>本地克隆 + 符号链接（经 CI 验证）</strong></summary>
 
 ```bash
 git clone https://github.com/phorde/my-skills.git ~/projects/skills
 cd ~/projects/skills
 
-# 校验全部 48 个技能、token 预算与零私有信息泄露(经 uv 使用 PEP 723)
+# 校验全部 48 个技能、真实 tiktoken 计数，并确保无私有信息泄露
 uv run scripts/validate-skills.py --expect-count 48 --skip-harnesses --budget --check-private-leaks
 
-# 或使用纯 Python 3 + PyYAML
+# 纯 Python 3（安装 pyyaml 和 tiktoken 以获得精确 BPE 计数）
 python3 -B scripts/validate-skills.py --expect-count 48 --skip-harnesses --budget --check-private-leaks
 
-# 按 catalog.yaml 中配置的精选 harness 目录同步符号链接
+# 按 catalog.yaml 列出的 harness 目录同步符号链接
 uv run scripts/validate-skills.py --sync-links
 ```
 
 </details>
 
 <details>
-<summary><strong>OpenCode 最小权限配置档</strong></summary>
+<summary><strong>OpenCode 最小权限配置</strong></summary>
 
-[`catalog.yaml`](catalog.yaml) 内置可直接改用的 `opencode_profiles` 允许清单，让只读探索者、实现者、审查者和设计者**只**拿到各自角色所需的技能(降低上下文成本，落实最小权限)。可用 `scripts/opencode/skill-origin/` 验证每个已加载技能都解析到经审批的目录入口。
+[`catalog.yaml`](catalog.yaml) 提供可直接改用的 `opencode_profiles` 白名单，让 `explorer`、`implementer`、`reviewer` 和 `designer` agent 只看到自己角色的技能。配合 `scripts/opencode/skill-origin/` 使用，确保每个加载的技能都解析到已批准的入口。
 
 </details>
 
 ---
 
-## 本仓库刻意不收录的内容
+## 本仓库不收录的内容
 
-敢于说 **不**,这套技能才能保持快速与可信。完整准入门槛见 [`SCOPE.md`](SCOPE.md)。
+为控制技能目录的规模，仓库只收录符合条件的内容。完整的收录规则见 [`SCOPE.md`](SCOPE.md)。
 
-| 排除类别 | 排除原因 |
+| 不收录的内容 | 原因 |
 | :--- | :--- |
-| **800+ 个 SaaS API 封装** | 属于 MCP 服务器或厂商插件，而非常驻加载的技能提示词。 |
-| **重流程仪式框架** | 僵化的多阶段流程会掩盖简单缺陷，并成倍推高 token 成本。 |
-| **当红框架速成教程** | 迅速过时的框架堆砌会淹没持久的工程不变量。 |
-| **原样照搬的技能包** | 这里的每个技能都精炼且规范化；真正经策展的上游以 SHA 固定记录在 [`UPSTREAM.json`](UPSTREAM.json)。 |
-| **私有机器运维手册** | 个人服务器、内部域名和私密凭据放在 Git 之外的本地 overlay 中。 |
+| **数百个 SaaS API 封装** | 该放进 MCP 服务器或厂商插件，不该变成常驻加载的 skill prompt。 |
+| **重流程框架** | 僵化的多阶段流程掩盖简单 bug，还推高 token 账单。 |
+| **追逐流行框架的教程** | 过时快，挤掉可长期复用的工程习惯。 |
+| **原样照搬的技能包** | 每个文件都遵循同一套紧凑标准；纳入的上游项目都在 [`UPSTREAM.json`](UPSTREAM.json) 中记录，并固定到具体的提交 SHA。 |
+| **个人服务器运维手册** | 私有主机、内部域名和凭据放在 Git 之外的本地 overlay 里。 |
 
 ---
 
-## 将这套技能适配到你的工作流
+## 按你的工作流改造这套技能库
 
-这套技能开箱即用；在不制造合并冲突的前提下为团队做干净定制，效果还会更上一层楼：
+五个快速调整，帮你定制技能目录，减少合并上游更新时的冲突：
 
-1. **锚定项目词汇(`GLOSSARY.md` + `AGENTS.md`)。**
-   花 5 分钟在 `GLOSSARY.md`(`spec-tdd`)中列出领域内的精确名词和禁用同义词，并把 `AGENTS.md` 控制在 120 行以内(`instruction-craft`)。每个技能立刻变得更精准，每轮 token 开销也更低。
-2. **私有运维内容放入本地 overlay。**
-   干净克隆本仓库作为公开上游，再把公司专用的部署脚本、内部主机名或个人工作流放到 `~/.config/<your-team>-skills-overlay/skills/`。在本地校验器或 harness 符号链接中合并两条路径，确保私有上下文绝不泄漏到公开 PR。
-3. **按角色裁剪允许清单。**
-   单人开发者可以挂载全部 48 个技能(每轮 ~1,337 tok)。多智能体配置则只从 `catalog.yaml` 暴露对应切片(`explorer`、`implementer`、`reviewer`、`designer`),让每个 worker 保持专注且低开销。
-4. **收紧或调整 CI 预算。**
-   Fork 可以在 [`scripts/validate-skills.py`](scripts/validate-skills.py) 内调整 `--max-lines`、`--max-bytes`、`--max-desc-bytes` 和 `PRIVATE_LEAK_RE`,以执行贵组织自己的 token 上限和禁用词。
-5. **每月用 `workflow-retro` 修剪一次。**
-   追踪哪些技能真正避免了缺陷或减少了重试；把冗余规则合并进 lint 检查或脚本(`script-first-ops`),删掉无人触发的技能。
+1. **添加 `GLOSSARY.md`，保持 `AGENTS.md` 简短。**
+   在 `GLOSSARY.md`（`spec-tdd`）里列出精确的领域名词和禁用同义词，让 `AGENTS.md` 少于 120 行（`instruction-craft`）。精简并统一术语，可以减少每轮对话里的歧义。
+2. **私有工作流放在本地 overlay。**
+   保留一份原样克隆，用于跟踪公开上游。内部部署、公司域名或个人流程放进 `~/.config/<team>-skills-overlay/skills/`，只在本地符号链接或校验器里合并两条路径。
+3. **只向每个智能体提供其角色所需的技能。**
+   单人工作可以挂载全部 48 个技能（compact 格式 1,366 / XML 格式 3,028 token）。多 agent 环境应按 `catalog.yaml` 映射 `explorer`、`implementer`、`reviewer` 和 `designer` 的白名单。
+4. **按你的组织调整 CI 限制。**
+   在 fork 里调整 [`scripts/validate-skills.py`](scripts/validate-skills.py) 的 `--max-lines`、`--max-bytes`、`--max-desc-bytes` 和 `--deny-pattern`，匹配自己的预算和内部禁用词。
+5. **每月用 `workflow-retro` 清理技能目录。**
+   留意哪些技能真的抓到过 bug 或省掉过重试。把机械性规则下沉到 lint 检查或脚本（`script-first-ops`），删掉没人触发的技能。
 
 ---
 
-## 贡献与署名
+## 贡献与致谢
 
-- **给仓库点 Star:** 如果这套技能帮你用更少的 token 交付更干净的代码，一个 ⭐ 能让更多人发现它。
-- **提议新技能：** 使用 [Propose a Skill](.github/ISSUE_TEMPLATE/propose-skill.md) 模板——先讲一个真实观察到的失败模式，而不是堆砌流行词。
-- **提交 PR:** 遵循 [`CONTRIBUTING.md`](CONTRIBUTING.md),并同时通过 `validate-skills.py --budget --check-private-leaks` 和 `unittest`。
-- **翻译：** 保持 [`README.pt-BR.md`](README.pt-BR.md) 与 [`README.zh-CN.md`](README.zh-CN.md) 同步更新的 PR 始终欢迎。
-- **开源署名：** 经策展的上游技能与概念灵感来源都透明记录在 [`UPSTREAM.json`](UPSTREAM.json)。
+- **给仓库点 Star：** 如果它帮你省了 token 或避免了一次糟糕重构，一个 ⭐ 能让更多开发者找到它。
+- **提议新技能：** 用 [Propose a Skill](.github/ISSUE_TEMPLATE/propose-skill.md) 模板开 issue，先讲清楚你遇到的真实故障。
+- **提交 PR：** 遵循 [`CONTRIBUTING.md`](CONTRIBUTING.md)，通过 `validate-skills.py --budget --check-private-leaks` 和 `unittest`。
+- **翻译：** 欢迎提交保持 [`README.pt-BR.md`](README.pt-BR.md) 和 [`README.zh-CN.md`](README.zh-CN.md) 同步的 PR。
+- **致谢：** 精选的上游仓库和概念来源记录在 [`UPSTREAM.json`](UPSTREAM.json)。
 
 <div align="center">
   <br />
-  <sub>基于 <a href="LICENSE">MIT 许可证</a> 发布(各上游技能在前言中保留其声明的许可证)。为度量每一次交付的工程师而打造。</sub>
+  <sub><a href="LICENSE">MIT 许可证</a>。各上游技能保留其 frontmatter 中声明的许可证。</sub>
 </div>

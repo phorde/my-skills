@@ -81,6 +81,26 @@ class ValidateSkillsTests(unittest.TestCase):
             errs = validate_skills.check_private_leaks(root, deny_patterns=[r"acme-prod\.internal"])
             self.assertTrue(any("acme-prod.internal" in e for e in errs))
 
+    def test_token_accounting_populates_all_tiers(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            sdir = root / "skills" / "01-planning" / "sample"
+            sdir.mkdir(parents=True)
+            (sdir / "SKILL.md").write_text(
+                "---\nname: sample\ndescription: Short description for testing token accounting.\n"
+                "license: MIT\nmetadata:\n  author: a\n  version: 1.0.0\n  upstream: local\n"
+                "  last_synced: '2026-12-30'\n  local_changes: test\n---\n# Sample\n\nBody text here.\n",
+                encoding="utf-8",
+            )
+            errs, stat = validate_skills.validate_skill_dir(sdir, root, 150, 10240)
+            self.assertEqual(errs, [])
+            self.assertGreater(stat["index_xml_tokens"], stat["index_bullet_tokens"])
+            self.assertGreaterEqual(stat["index_bullet_tokens"], stat["desc_tokens"])
+            self.assertGreater(stat["body_tokens"], stat["index_xml_tokens"])
+            summary = validate_skills.compute_budget_summary({"sample": stat})
+            self.assertIn(summary["tokenizer"], {"o200k_base", "fallback-bytes-div-4"})
+            self.assertEqual(summary["totals"]["index_bullet_tokens"], stat["index_bullet_tokens"])
+
     def test_harness_rejects_swapped_symlink_target(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
