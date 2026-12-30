@@ -1,7 +1,7 @@
 import { realpathSync } from "node:fs";
 
 export default {
-  id: "marvin-skill-origin",
+  id: "catalog-skill-origin",
 
   async setup(ctx) {
     const entrypoints = ctx.options.entrypoints;
@@ -22,7 +22,7 @@ export default {
 
       if (!approved) {
         event.effect = "deny";
-        event.message = "Skill origin differs from the approved Marvin catalog";
+        event.message = "Skill origin differs from the approved skills catalog";
       }
     });
   },

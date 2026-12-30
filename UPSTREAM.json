@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-30",
   "upstreams": [
     {
       "repo": "anthropics/skills",
@@ -13,11 +13,11 @@
         "mcp-builder": {
           "upstream_path": "skills/mcp-builder",
           "mode": "curated-upstream",
-          "local_changes": "Removed legacy node_mcp_server.md (v1), adapted npx->bunx, trimmed duplicate reference footer."
+          "local_changes": "Removed legacy v1 guide, switched npx to bunx, trimmed duplicate footer, and cross-linked security-audit."
         }
       },
       "informed_skills": [
-        "ui-craft"
+        "interface-craft"
       ]
     },
     {
@@ -29,7 +29,7 @@
       "license": "Apache-2.0",
       "skills": {},
       "informed_skills": [
-        "ui-craft"
+        "interface-craft"
       ]
     },
     {
@@ -39,7 +39,12 @@
       "sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "date": "2026-11-20",
       "license": "MIT",
-      "skills": {}
+      "skills": {},
+      "informed_skills": [
+        "interface-craft",
+        "natural-prose",
+        "perf-audit"
+      ]
     },
     {
       "repo": "supabase/agent-skills",
@@ -52,7 +57,7 @@
         "pg-tuning": {
           "upstream_path": "skills/supabase-postgres-best-practices",
           "mode": "curated-upstream",
-          "local_changes": "Renamed from supabase-postgres-best-practices; omitted _contributing/_template; cross-linked database-fundamentals & database-migrations."
+          "local_changes": "Renamed to pg-tuning; omitted contributor templates; cross-linked db-design, db-migrate, and clinical-data-guard."
         }
       }
     },
@@ -64,15 +69,15 @@
       "date": "2026-11-26",
       "license": "MIT",
       "skills": {
-        "vault-bases": {
+        "obsidian-bases": {
           "upstream_path": "plugins/obsidian/skills/obsidian-bases",
           "mode": "curated-upstream",
-          "local_changes": "Extracted functions into references/FUNCTIONS_REFERENCE.md and added Brain Vault .md-only indexing note."
+          "local_changes": "Renamed to obsidian-bases; extracted function reference into references/FUNCTIONS_REFERENCE.md."
         },
-        "vault-md": {
+        "obsidian-notes": {
           "upstream_path": "plugins/obsidian/skills/obsidian-markdown",
           "mode": "curated-upstream",
-          "local_changes": "Added Brain Vault artifacts/ guard cross-linking ../brain-artifacts/SKILL.md."
+          "local_changes": "Renamed to obsidian-notes; tightened body and kept full reference files."
         }
       }
     },
@@ -87,7 +92,7 @@
         "agent-browser": {
           "upstream_path": "skills/agent-browser",
           "mode": "curated-upstream",
-          "local_changes": "Concise description, bun add -g preference, and T3 preview_* precedence rule."
+          "local_changes": "Bun-first install/run defaults and host-neutral interactive preview precedence rule."
         }
       }
     },
@@ -102,19 +107,26 @@
         "a11y-audit": {
           "upstream_path": "skills/accessibility-engineering",
           "mode": "curated-upstream",
-          "local_changes": "Cross-linked ui-craft, pinned accessibility scanners, and aligned UI checks with Marvin tokens."
+          "local_changes": "Cross-linked interface-craft, pinned accessibility scanners, and switched npx defaults to bunx."
         },
         "api-design": {
           "upstream_path": "skills/api-and-interface-design",
           "mode": "refactored-split",
-          "local_changes": "Replaced deprecation-and-migration link with Deprecation/Sunset + database-migrations; split worked patterns to references/idempotency-and-patterns.md."
+          "local_changes": "Cross-linked release-lifecycle and db-migrate; moved worked patterns into references/idempotency-and-patterns.md."
         },
         "perf-audit": {
           "upstream_path": "skills/performance-optimization",
           "mode": "refactored-split",
-          "local_changes": "Split diagnostic trees/budgets/rationalizations to references/measurement-and-triage.md; cross-linked vercel-react-best-practices and database-fundamentals."
+          "local_changes": "Split diagnostic trees into references/measurement-and-triage.md and folded in React/Next.js checks."
         }
-      }
+      },
+      "informed_skills": [
+        "adversarial-review",
+        "ci-pipelines",
+        "minimal-change",
+        "release-lifecycle",
+        "service-telemetry"
+      ]
     },
     {
       "repo": "alvinunreal/oh-my-opencode-slim",
@@ -124,28 +136,27 @@
       "date": "2026-11-29",
       "license": "MIT",
       "skills": {
-        "codemap": {
+        "repo-atlas": {
           "upstream_path": "src/skills/codemap",
           "mode": "curated-upstream",
-          "local_changes": "Scoped discovery, incremental maps and optional bounded delegation; Bun/Node runner."
+          "local_changes": "Renamed to repo-atlas; scoped discovery, incremental maps, and Bun-first runner."
         },
-        "verify-gate": {
+        "delivery-gate": {
           "upstream_path": "src/skills/verification-planning",
           "mode": "curated-upstream",
-          "local_changes": "Standardized frontmatter metadata."
+          "local_changes": "Renamed to delivery-gate; standardized metadata and host-neutral Compose fixture."
         },
         "worktrees": {
           "upstream_path": "src/skills/worktrees",
           "mode": "curated-upstream",
-          "local_changes": "Retain T3-managed isolation and use the existing scheduler’s checkout and cleanup protocol."
+          "local_changes": "Generalized Git worktree isolation for parallel agents with quota-pool warning."
         }
       },
       "pruned_skills": [
         "ai-estimates",
         "clonedeps",
         "deepwork"
-      ],
-      "notes": "Upstream reflect session scraper remains excluded; local reflect is an original workflow."
+      ]
     },
     {
       "repo": "cloudflare/security-audit-skill",
@@ -158,51 +169,69 @@
         "security-audit": {
           "upstream_path": "skills/security-audit",
           "mode": "adapted",
-          "local_changes": "Adapted for Marvin with scripts/security-surface.sh, prompt-injection boundary, and split Phases 3-6 + GitHub alerts into references/."
+          "local_changes": "Added scripts/security-surface.sh, agent/MCP hardening, prompt-injection boundaries, and reference splits."
         }
       }
     }
   ],
   "local_skills": [
-    "brain-artifacts",
-    "context-economy",
+    "adversarial-review",
+    "blast-radius",
+    "ci-pipelines",
+    "clinical-data-guard",
+    "container-hardening",
+    "context-budget",
     "db-design",
     "db-migrate",
-    "decision-models",
-    "dep-audit",
-    "deterministic-pipelines",
-    "dual-review",
-    "eng-invariants",
-    "fleet-routing",
-    "interactive-content-engineering",
-    "marvin-finish",
+    "decision-records",
+    "gitops-deploy",
+    "goal-framing",
+    "instruction-craft",
+    "interactive-explainers",
+    "interface-craft",
+    "issue-triage",
+    "launch-pricing",
+    "minimal-change",
+    "model-evals",
+    "model-tiering",
+    "natural-prose",
     "pr-audit",
-    "root-debug",
+    "release-lifecycle",
+    "repo-storytelling",
+    "root-cause-debug",
+    "safe-refactoring",
+    "script-first-ops",
+    "semantic-routing",
+    "service-telemetry",
+    "session-handoff",
+    "source-verification",
     "spec-tdd",
-    "tech-write",
-    "ui-craft",
-    "vps-deploy"
+    "supply-chain-audit",
+    "technical-clarity",
+    "terse-output",
+    "test-harness",
+    "workflow-retro"
   ],
   "pruned_skills": [
     {
       "name": "ai-estimates",
       "upstream": "alvinunreal/oh-my-opencode-slim",
-      "reason": "Broken YAML frontmatter and generic non-actionable truism (skill encostada)."
+      "reason": "Broken YAML frontmatter and generic non-actionable truisms."
     },
     {
       "name": "clonedeps",
       "upstream": "alvinunreal/oh-my-opencode-slim",
-      "reason": "240L OpenCode-only .slim/clonedeps ceremony unused on Marvin; deps already inspectable in node_modules/.venv."
+      "reason": "Verbose tool-specific ceremony; dependencies are already inspectable locally."
     },
     {
       "name": "context-engineering",
       "upstream": "addyosmani/agent-skills",
-      "reason": "353L (15.5 KB) generic tutorial competing with Marvin AGENTS.md and vps-handbook."
+      "reason": "353-line generic tutorial superseded by compact context-budget and instruction-craft."
     },
     {
       "name": "deepwork",
       "upstream": "alvinunreal/oh-my-opencode-slim",
-      "reason": "134L .slim/deepwork workflow overlapping with spec-tdd, verify-gate, and T3 /plan /goal."
+      "reason": "Overlaps heavily with spec-tdd, delivery-gate, and native planning workflows."
     }
   ],
   "incorporated": {
@@ -217,11 +246,11 @@
       "source": {
         "upstream_path": "skills/react-best-practices",
         "mode": "curated-upstream",
-        "local_changes": "Pointed references to rules/ directory instead of compiled AGENTS.md; standardized metadata."
+        "local_changes": "Pointed references directly to rules/ directory and standardized metadata."
       }
     },
     "simplify": {
-      "into": "eng-invariants",
+      "into": "minimal-change",
       "provenance": {
         "repo": "alvinunreal/oh-my-opencode-slim",
         "url": "https://github.com/alvinunreal/oh-my-opencode-slim",
@@ -231,11 +260,11 @@
       "source": {
         "upstream_path": "src/skills/simplify",
         "mode": "curated-upstream",
-        "local_changes": "Generalized final section to Cross-Stack Guidance (TS/Bun, Python, SQL, Bash) and cross-linked deep-modules."
+        "local_changes": "Distilled into reuse-first and smallest-complete-change discipline across stacks."
       }
     },
     "step-back": {
-      "into": "root-debug",
+      "into": "root-cause-debug",
       "provenance": {
         "repo": "alvinunreal/oh-my-opencode-slim",
         "url": "https://github.com/alvinunreal/oh-my-opencode-slim",
@@ -245,47 +274,25 @@
       "source": {
         "upstream_path": "src/skills/step-back + src/skills/deanchor",
         "mode": "consolidated",
-        "local_changes": "Merged step-back and deanchor into one compact skill with cross-links to deep-modules and simplify."
+        "local_changes": "Merged into the 2-3 attempt circuit breaker inside root-cause-debug."
       }
     },
     "deep-modules": {
-      "into": "eng-invariants",
-      "provenance": "Local my-skills history"
+      "into": "minimal-change",
+      "provenance": "Original repository history"
     },
     "reflect": {
-      "into": "root-debug",
-      "provenance": "Local my-skills history"
+      "into": "workflow-retro",
+      "provenance": "Original repository history"
     }
   },
-  "reconciled_lineage": {
-    "repo": "phorde/my-skills",
-    "url": "https://github.com/phorde/my-skills",
-    "source_revision": "e868fc1915602e546fe7ecf61e95ea2f969dc881",
-    "source_date": "2026-12-12",
-    "license": "MIT",
-    "note": "Reconciliation from the flat phorde/my-skills lineage into Marvin's grouped catalog without renaming installed IDs. Local skills include Marvin adaptations and are not claimed byte-identical to source_revision unless explicitly noted.",
-    "mappings": {
-      "frontend-ui-ux": {
-        "installed_id": "ui-craft",
-        "installed_path": "skills/frontend-design/ui-craft",
-        "version": "3.0.0",
-        "mode": "reconciled-in-place",
-        "local_changes": "Reconciled creative-direction and visual acceptance gates with Marvin Design System craft floor; linked creative-direction.md to interactive-content-engineering."
-      },
-      "interactive-content-engineering": {
-        "installed_id": "interactive-content-engineering",
-        "installed_path": "skills/frontend-design/interactive-content-engineering",
-        "version": "1.1.0",
-        "mode": "imported-adapted",
-        "local_changes": "Imported references/architecture.md verbatim and SKILL.md into frontend-design with cross-skill links aligned to Marvin catalog IDs."
-      },
-      "spec-driven-tdd": {
-        "installed_id": "spec-tdd",
-        "installed_path": "skills/core-workflow/spec-tdd",
-        "version": "2.1.0",
-        "mode": "reconciled-in-place",
-        "local_changes": "Reconciled v2.1.0 contract-first and adaptive SDD guidance in place; preserved installed ID spec-tdd, Marvin docs anchors, AGENTS.md/Blackboard routing, and Marvin catalog cross-links."
-      }
-    }
-  }
+  "conceptual_influences": [
+    "mattpocock/skills (failure-mode framing, GLOSSARY.md, retro, handoff, interactive wizard, writing-for-agents)",
+    "DietrichGebert/ponytail (smallest complete change and shortcut debt ledger)",
+    "humanlayer/skills (conditional instruction triggers and visual PR outline)",
+    "affaan-m/ECC (blast-radius, evals, container hardening, canary checks, healthcare privacy, literature review)",
+    "akitaonrails/my-skills (prose cleanup, skeptical fact-check, release discipline, deliberate exclusions)",
+    "max4c/skills (cross-model adversarial critique and divergent UI exploration)",
+    "sickn33/agentic-awesome-skills (postmortem structure and launch pricing patterns)"
+  ]
 }

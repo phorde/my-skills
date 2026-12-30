@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["pyyaml>=6.0"]
+# ///
 """Deterministic validation gate for the skills catalog and harness symlinks.
 
 Checks:
-  1. Strict YAML frontmatter & agentskills.io required/standardized fields
-  2. SKILL.md line (<= 150) and byte (<= 10240) progressive-disclosure budgets
+  1. Strict YAML frontmatter (no duplicate keys) & required Agent Skills fields
+  2. SKILL.md line (<= 150), byte (<= 10240), and description (<= 160 B) budgets
   3. Internal relative markdown links inside SKILL.md resolve on disk
   4. UPSTREAM.json 100% coverage of retained skills & absence of pruned skills
-  5. Zero broken symlinks and exact skill parity across all configured harnesses
+  5. Optional private-reference leak guard across public catalog files
+  6. Zero broken symlinks and exact parity across configured harness directories
 """
 
 from __future__ import annotations
@@ -14,11 +19,10 @@ from __future__ import annotations
 import argparse
 import glob
 import json
+import math
 import os
 import re
 import sys
-import subprocess
-import tomllib
 from pathlib import Path
 
 import yaml
@@ -26,10 +30,20 @@ import yaml
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MD_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 REQUIRED_META_KEYS = ("version", "upstream", "last_synced", "local_changes")
-NATIVE_CODEX = {"create-statusline", "imagegen", "openai-docs", "review-agent",
-                "skill-creator", "skill-installer"}
-# Bundled in newer Codex versions. Keep the current and preceding layouts valid.
+NATIVE_CODEX = {
+    "create-statusline",
+    "imagegen",
+    "openai-docs",
+    "review-agent",
+    "skill-creator",
+    "skill-installer",
+}
 OPTIONAL_NATIVE_CODEX = {"match-settings-to-the-task"}
+
+PRIVATE_LEAK_RE = re.compile(
+    r"(?:(?<![a-zA-Z0-9._-])(?:/home/[a-zA-Z0-9._-]+/|/Users/[a-zA-Z0-9._-]+/|C:\\Users\\[a-zA-Z0-9._-]+\\)|"
+    r"\.local/state/|\bsk-[a-zA-Z0-9]{20,}|\bghp_[a-zA-Z0-9]{20,}|\bgithub_pat_[a-zA-Z0-9_]{20,})",
+)
 
 
 class _StrictSafeLoader(yaml.SafeLoader):
@@ -73,12 +87,14 @@ def extract_frontmatter(text: str) -> tuple[dict | None, str | None]:
 
 
 def read_catalog(repo_root: Path) -> dict:
-    return yaml.load((repo_root / "catalog.yaml").read_text(encoding="utf-8"),
-                     Loader=_StrictSafeLoader)
+    return yaml.load(
+        (repo_root / "catalog.yaml").read_text(encoding="utf-8"),
+        Loader=_StrictSafeLoader,
+    )
 
 
 def catalog_paths(repo_root: Path, catalog: dict) -> dict[str, Path]:
-    result = {}
+    result: dict[str, Path] = {}
     for domain, names in catalog["domains"].items():
         if not NAME_RE.fullmatch(domain):
             raise ValueError(f"invalid domain: {domain}")
@@ -86,7 +102,7 @@ def catalog_paths(repo_root: Path, catalog: dict) -> dict[str, Path]:
             if not NAME_RE.fullmatch(name) or name in result:
                 raise ValueError(f"invalid or duplicate catalog ID: {name}")
             result[name] = repo_root / "skills" / domain / name
-    for profile, names in catalog["opencode_profiles"].items():
+    for profile, names in catalog.get("opencode_profiles", {}).items():
         if len(names) != len(set(names)) or not set(names) <= result.keys():
             raise ValueError(f"invalid OpenCode allowlist: {profile}")
     return result
@@ -97,6 +113,7 @@ def validate_skill_dir(
     repo_root: Path,
     max_lines: int,
     max_bytes: int,
+    max_desc_bytes: int = 160,
 ) -> tuple[list[str], dict]:
     errors: list[str] = []
     skill_md = skill_dir / "SKILL.md"
@@ -115,7 +132,7 @@ def validate_skill_dir(
     fm, fm_err = extract_frontmatter(raw)
     if fm_err or fm is None:
         errors.append(f"{skill_dir.name}: {fm_err}")
-        return errors, {"lines": len(lines), "bytes": nbytes}
+        return errors, {"lines": len(lines), "bytes": nbytes, "desc_bytes": 0, "desc_tokens": 0}
 
     name = fm.get("name")
     if not isinstance(name, str) or not NAME_RE.match(name) or len(name) > 64:
@@ -124,8 +141,13 @@ def validate_skill_dir(
         errors.append(f"{skill_dir.name}: frontmatter 'name' ({name}) != directory name")
 
     desc = fm.get("description")
-    if not isinstance(desc, str) or not desc.strip() or len(desc) > 1024:
-        errors.append(f"{skill_dir.name}: invalid or oversized 'description'")
+    desc_bytes = len(desc.encode("utf-8")) if isinstance(desc, str) else 0
+    if not isinstance(desc, str) or not desc.strip():
+        errors.append(f"{skill_dir.name}: missing or empty 'description'")
+    elif desc_bytes > max_desc_bytes:
+        errors.append(
+            f"{skill_dir.name}: 'description' is {desc_bytes} bytes (budget <= {max_desc_bytes})"
+        )
 
     lic = fm.get("license")
     if not isinstance(lic, str) or not lic.strip():
@@ -140,7 +162,6 @@ def validate_skill_dir(
             if not isinstance(val, str) or not val.strip():
                 errors.append(f"{skill_dir.name}: metadata.{k} missing or empty")
 
-    # Check relative file links inside SKILL.md (skip URLs, anchors, and fenced code blocks)
     stripped = re.sub(r"```.*?```", "", raw, flags=re.DOTALL)
     for m in MD_LINK_RE.finditer(stripped):
         target = m.group(1).strip().split("#", 1)[0]
@@ -152,7 +173,44 @@ def validate_skill_dir(
         if not resolved.exists() or not resolved.is_relative_to(repo_root.resolve()):
             errors.append(f"{skill_dir.name}: broken relative link '{m.group(1)}'")
 
-    return errors, {"lines": len(lines), "bytes": nbytes}
+    return errors, {
+        "domain": skill_dir.parent.name,
+        "lines": len(lines),
+        "bytes": nbytes,
+        "desc_bytes": desc_bytes,
+        "desc_tokens": math.ceil(desc_bytes / 4) if desc_bytes else 0,
+        "body_tokens": math.ceil(nbytes / 4),
+    }
+
+
+def check_private_leaks(repo_root: Path, deny_patterns: list[str] | None = None) -> list[str]:
+    errors: list[str] = []
+    extra_res = [re.compile(pat, re.IGNORECASE) for pat in (deny_patterns or [])]
+    patterns = [PRIVATE_LEAK_RE, *extra_res]
+    scan_targets = [
+        repo_root / "skills",
+        repo_root / "catalog.yaml",
+        repo_root / "UPSTREAM.json",
+    ]
+    skip_suffixes = {".png", ".gif", ".jpg", ".jpeg", ".webp", ".ico", ".pyc"}
+    for target in scan_targets:
+        if not target.exists():
+            continue
+        files = [target] if target.is_file() else sorted(target.rglob("*"))
+        for fpath in files:
+            if not fpath.is_file() or "__pycache__" in fpath.parts or fpath.suffix.lower() in skip_suffixes:
+                continue
+            try:
+                text = fpath.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                continue
+            for idx, line in enumerate(text.splitlines(), 1):
+                matched = next((p.search(line) for p in patterns if p.search(line)), None)
+                if matched:
+                    rel = fpath.relative_to(repo_root)
+                    errors.append(f"private leak in {rel}:{idx}: matched {matched.group(0)!r}")
+                    break
+    return errors
 
 
 def validate_upstream(repo_root: Path, skill_names: set[str]) -> list[str]:
@@ -209,8 +267,7 @@ def consumer_paths(catalog: dict, home: Path) -> list[tuple[Path, str]]:
     return roots
 
 
-def validate_harnesses(roots: list[tuple[Path, str]],
-                       paths: dict[str, Path]) -> tuple[list[str], dict]:
+def validate_harnesses(roots: list[tuple[Path, str]], paths: dict[str, Path]) -> tuple[list[str], dict]:
     errors, summary = [], {}
     for root, mode in roots:
         if not root.is_dir():
@@ -240,8 +297,7 @@ def validate_harnesses(roots: list[tuple[Path, str]],
     return errors, summary
 
 
-def sync_links(repo_root: Path, roots: list[tuple[Path, str]], paths: dict[str, Path],
-               retired: set[str]) -> None:
+def sync_links(repo_root: Path, roots: list[tuple[Path, str]], paths: dict[str, Path], retired: set[str]) -> None:
     """Only replace symlinks owned by this catalog. Validate before any write."""
     changes = {}
     for root, mode in roots:
@@ -278,55 +334,24 @@ def opencode_policy(repo: Path, paths: dict[str, Path]) -> dict:
     decisions = [("*", "deny"), *((name, "allow") for name in sorted(paths))]
     return {
         "skills": [str(repo / "skills")],
-        "plugins": [{"package": "/etc/opencode/skill-origin",
-                     "options": {"entrypoints": {name: str(path / "SKILL.md")
-                                                for name, path in sorted(paths.items())}}}],
-        "policies": [{"action": "skill.use", "resource": name, "effect": effect}
-                     for name, effect in decisions],
+        "plugins": [
+            {
+                "package": "/etc/opencode/skill-origin",
+                "options": {
+                    "entrypoints": {name: str(path / "SKILL.md") for name, path in sorted(paths.items())}
+                },
+            }
+        ],
+        "policies": [{"action": "skill.use", "resource": name, "effect": effect} for name, effect in decisions],
     }
-
-
-CATALOG_SOURCE_PATHS = ("catalog.yaml", "skills", "scripts/opencode")
-
-
-def brain_catalog(repo: Path, catalog: dict) -> str:
-    git = ["git", "--no-optional-locks", "-C", str(repo)]
-    if subprocess.check_output([*git, "rev-parse", "--is-shallow-repository"], text=True).strip() == "true":
-        raise ValueError("Brain catalog provenance requires complete Git history")
-    revision, date = subprocess.check_output([
-        *git, "log", "-1", "--format=%H%n%cs", "HEAD", "--", *CATALOG_SOURCE_PATHS,
-    ], text=True).splitlines()
-    return render_brain(catalog, revision, date)
-
-
-def render_brain(catalog: dict, revision: str, date: str) -> str:
-    lines = [
-        "---", "id: marvin-skill-catalog", "type: policy",
-        "title: Catálogo de skills da Marvin", "tags: [infra, ia, skills]",
-        "scope: local-vps", "audience: both", "domain: ai-fleet",
-        "relevance: high", "status: active", f'updated_at: "{date}"',
-        "aliases: [catalogo-de-skills]",
-        "sources: [30_infra_e_ia/orquestracao-ia-marvin.md]", "---", "",
-        "# Catálogo de skills da Marvin", "",
-        f"Fonte Git `phorde/my-skills` no SHA `{revision}`.", "",
-        "| Domínio | IDs aprovados |", "|---|---|",
-    ]
-    for domain, names in catalog["domains"].items():
-        lines.append(f"| {domain} | " + ", ".join(f"`{name}`" for name in names) + " |")
-    lines.extend(["", "OpenCode aplica deny por padrão e libera IDs por perfil.",
-                  "O Blackboard delimita as skills de cada tarefa.",
-                  "As skills nativas do Codex e do Antigravity seguem a versão do fornecedor.",
-                  "O catálogo de plugins do cliente gerenciado tem controle separado.", "",
-                  "| Perfil OpenCode | IDs permitidos |", "|---|---|"])
-    for profile, names in catalog["opencode_profiles"].items():
-        lines.append(f"| {profile} | " + ", ".join(f"`{name}`" for name in names) + " |")
-    return "\n".join(lines) + "\n"
 
 
 def check_workspace_skills(roots: list[Path]) -> list[str]:
     errors = []
-    skip = {".git", ".cache", ".venv", "venv", "site-packages", ".marvin", "_archive",
-            "node_modules", "vendor", "dist", "build", "__pycache__"}
+    skip = {
+        ".git", ".cache", ".venv", "venv", "site-packages", "_archive",
+        "node_modules", "vendor", "dist", "build", "__pycache__",
+    }
     for root in roots:
         if not root.is_dir():
             continue
@@ -350,22 +375,45 @@ def check_workspace_skills(roots: list[Path]) -> list[str]:
     return errors
 
 
+def compute_budget_summary(stats: dict[str, dict]) -> dict:
+    by_domain: dict[str, dict] = {}
+    for _name, info in stats.items():
+        dom = info.get("domain", "unknown")
+        bucket = by_domain.setdefault(
+            dom, {"count": 0, "lines": 0, "bytes": 0, "desc_bytes": 0, "desc_tokens": 0}
+        )
+        bucket["count"] += 1
+        bucket["lines"] += info.get("lines", 0)
+        bucket["bytes"] += info.get("bytes", 0)
+        bucket["desc_bytes"] += info.get("desc_bytes", 0)
+        bucket["desc_tokens"] += info.get("desc_tokens", 0)
+    totals = {
+        "count": sum(b["count"] for b in by_domain.values()),
+        "lines": sum(b["lines"] for b in by_domain.values()),
+        "bytes": sum(b["bytes"] for b in by_domain.values()),
+        "desc_bytes": sum(b["desc_bytes"] for b in by_domain.values()),
+        "desc_tokens": sum(b["desc_tokens"] for b in by_domain.values()),
+    }
+    return {"by_domain": dict(sorted(by_domain.items())), "totals": totals}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Validate skills catalog and harness symlinks.")
     parser.add_argument("--repo", default=str(Path(__file__).resolve().parent.parent))
     parser.add_argument("--max-lines", type=int, default=150)
-    parser.add_argument("--expect-count", type=int)
     parser.add_argument("--max-bytes", type=int, default=10240)
+    parser.add_argument("--max-desc-bytes", type=int, default=160)
+    parser.add_argument("--expect-count", type=int)
     parser.add_argument("--skip-harnesses", action="store_true")
+    parser.add_argument("--budget", action="store_true")
+    parser.add_argument("--check-private-leaks", action="store_true")
+    parser.add_argument("--deny-pattern", action="append", default=[], help="Extra regex disallowed in public files.")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--home", default=str(Path.home()))
     parser.add_argument("--sync-links", action="store_true")
-    parser.add_argument("--render-brain", action="store_true")
-    parser.add_argument("--check-brain", type=Path)
     parser.add_argument("--render-opencode-policy", action="store_true")
     parser.add_argument("--check-opencode-policy", type=Path)
     parser.add_argument("--check-opencode-profiles", type=Path)
-    parser.add_argument("--check-codex-config", type=Path)
     parser.add_argument("--check-workspace", type=Path, action="append", default=[])
     args = parser.parse_args(argv)
 
@@ -374,41 +422,42 @@ def main(argv: list[str] | None = None) -> int:
         catalog = read_catalog(repo_root)
         paths = catalog_paths(repo_root, catalog)
         roots = [] if args.skip_harnesses else consumer_paths(catalog, Path(args.home))
-        if args.render_brain:
-            print(brain_catalog(repo_root, catalog), end="")
-            return 0
         if args.render_opencode_policy:
             print(json.dumps(opencode_policy(repo_root, paths), indent=2))
             return 0
-    except (OSError, ValueError, TypeError, KeyError, subprocess.CalledProcessError, yaml.YAMLError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, yaml.YAMLError) as exc:
         print(f"FAIL: invalid catalog or consumer configuration: {exc}", file=sys.stderr)
         return 1
+
     skill_dirs = list(paths.values())
     skill_names = set(paths)
-
     present = set(repo_root.glob("skills/**/SKILL.md"))
     expected = {path / "SKILL.md" for path in skill_dirs}
     errors = [f"orphan entrypoint: {path}" for path in sorted(present - expected)]
-    warnings = []
+
     if args.expect_count is not None and len(skill_names) != args.expect_count:
         errors.append(f"expected {args.expect_count} skills; found {len(skill_names)}")
+
     stats: dict[str, dict] = {}
     for sd in skill_dirs:
-        s_errs, s_stat = validate_skill_dir(sd, repo_root, args.max_lines, args.max_bytes)
+        s_errs, s_stat = validate_skill_dir(sd, repo_root, args.max_lines, args.max_bytes, args.max_desc_bytes)
         errors.extend(s_errs)
         stats[sd.name] = s_stat
 
     errors.extend(validate_upstream(repo_root, skill_names))
+    if args.check_private_leaks:
+        errors.extend(check_private_leaks(repo_root, args.deny_pattern))
 
     harness_summary: dict = {}
     if args.sync_links and not errors:
         try:
-            sync_links(repo_root, roots, paths, set(catalog["merged"]))
+            sync_links(repo_root, roots, paths, set(catalog.get("merged", {})))
         except (OSError, ValueError) as exc:
             errors.append(f"cannot sync harness links: {exc}")
     if not args.skip_harnesses:
         h_errs, harness_summary = validate_harnesses(roots, paths)
         errors.extend(h_errs)
+
     errors.extend(check_workspace_skills(args.check_workspace))
     if args.check_opencode_policy:
         try:
@@ -416,60 +465,39 @@ def main(argv: list[str] | None = None) -> int:
             if managed != opencode_policy(repo_root, paths):
                 errors.append("OpenCode managed skill policy diverges from the catalog")
             guard = args.check_opencode_policy.parent / "skill-origin"
-            if any((guard / name).read_bytes() != (repo_root / "scripts/opencode/skill-origin" / name).read_bytes()
-                   for name in ("index.js", "package.json")):
+            if any(
+                (guard / name).read_bytes() != (repo_root / "scripts/opencode/skill-origin" / name).read_bytes()
+                for name in ("index.js", "package.json")
+            ):
                 errors.append("OpenCode skill origin guard diverges from the catalog")
         except (OSError, ValueError):
             errors.append("cannot read the OpenCode managed skill policy")
+
     if args.check_opencode_profiles:
-        for profile, names in catalog["opencode_profiles"].items():
+        for profile, names in catalog.get("opencode_profiles", {}).items():
             try:
                 text = (args.check_opencode_profiles / f"{profile}.md").read_text(encoding="utf-8")
                 frontmatter, parse_error = extract_frontmatter(text)
                 if parse_error or frontmatter is None:
                     raise ValueError("missing or invalid frontmatter")
-                actual = {rule["resource"] for rule in frontmatter.get("permissions", [])
-                          if rule.get("action") == "skill" and rule.get("effect") == "allow"}
+                actual = {
+                    rule["resource"]
+                    for rule in frontmatter.get("permissions", [])
+                    if rule.get("action") == "skill" and rule.get("effect") == "allow"
+                }
                 if actual != set(names):
                     errors.append(f"OpenCode skill allowlist divergence: {profile}")
             except (OSError, KeyError, ValueError):
                 errors.append(f"cannot inspect OpenCode skill allowlist: {profile}")
-    if args.check_codex_config:
-        try:
-            config = tomllib.loads(args.check_codex_config.read_text(encoding="utf-8"))
-            if config.get("features", {}).get("remote_plugin") is not False:
-                errors.append("Codex remote plugin discovery is not explicitly disabled")
-            allowed = set(catalog.get("codex_local_plugins", []))
-            active = {name for name, status in config.get("plugins", {}).items()
-                      if status.get("enabled", True)}
-            if active - allowed:
-                errors.append("Codex has an enabled plugin outside the allowlist")
-            remote_cache = args.check_codex_config.parent / "plugins/cache/openai-curated-remote"
-            if (remote_cache / "superpowers").exists():
-                errors.append("Removed Superpowers cache has reappeared")
-            elif remote_cache.is_dir() and any(remote_cache.iterdir()):
-                warnings.append("Managed client recreated remote cache; local discovery remains disabled")
-        except (OSError, ValueError):
-            errors.append("cannot inspect Codex plugin policy")
-    if args.check_brain:
-        try:
-            if args.check_brain.read_text(encoding="utf-8") != brain_catalog(repo_root, catalog):
-                errors.append("Brain catalog does not match this Git revision")
-        except (OSError, subprocess.CalledProcessError, ValueError):
-            errors.append("cannot read Brain catalog or verify Git source history")
-        drift = subprocess.run(["git", "--no-optional-locks", "-C", str(repo_root),
-                                "diff", "HEAD", "--quiet", "--", *CATALOG_SOURCE_PATHS],
-                               check=False)
-        if drift.returncode:
-            errors.append("working catalog or skill files diverge from Git HEAD")
 
+    budget = compute_budget_summary(stats)
     report = {
         "repo": str(repo_root),
         "skill_count": len(skill_dirs),
         "error_count": len(errors),
         "errors": errors,
-        "warnings": warnings,
         "harnesses": harness_summary,
+        "budget": budget,
         "skills": stats,
     }
 
@@ -479,8 +507,17 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Skills checked: {len(skill_dirs)} | Errors: {len(errors)}")
         if harness_summary:
             print(f"Harnesses checked: {len(harness_summary)}")
-        for warning in warnings:
-            print(f"  WARN: {warning}")
+        if args.budget:
+            t = budget["totals"]
+            print(
+                f"Fixed prompt budget (descriptions): {t['desc_bytes']} B (~{t['desc_tokens']} tok/turn) "
+                f"| Total SKILL.md: {t['lines']} lines / {t['bytes']} B"
+            )
+            for dom, b in budget["by_domain"].items():
+                print(
+                    f"  {dom:22s} | {b['count']:2d} skills | {b['desc_bytes']:4d} B desc (~{b['desc_tokens']:3d} tok) "
+                    f"| {b['lines']:4d}L / {b['bytes']:5d} B"
+                )
         for e in errors:
             print(f"  FAIL: {e}")
 

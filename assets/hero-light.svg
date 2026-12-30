@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="my-skills — 48 Surgical Agent Skills across 8 lifecycle domains">
+  <rect width="1280" height="360" rx="18" fill="#F8FAFC"/>
+
+  <!-- Subtle architectural gridlines (universally rendered, no pattern quirks) -->
+  <g stroke="#E2E8F0" stroke-width="1" fill="none">
+    <path d="M80 0V360M160 0V360M240 0V360M320 0V360M400 0V360M480 0V360M560 0V360M640 0V360M720 0V360M800 0V360M880 0V360M960 0V360M1040 0V360M1120 0V360M1200 0V360"/>
+    <path d="M0 60H1280M0 120H1280M0 180H1280M0 240H1280M0 300H1280"/>
+  </g>
+
+  <!-- Subtle geometric accent rings -->
+  <circle cx="1052" cy="180" r="196" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+  <circle cx="1052" cy="180" r="242" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Top accent bar -->
+  <rect x="0" y="0" width="427" height="5" fill="#0284C7"/>
+  <rect x="427" y="0" width="427" height="5" fill="#059669"/>
+  <rect x="854" y="0" width="426" height="5" fill="#D97706"/>
+  <rect x="1" y="1" width="1278" height="358" rx="17" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Right architectural lifecycle motif -->
+  <g transform="translate(866, 62)">
+    <path d="M 46 52 L 166 52 L 286 52 M 46 126 L 166 126 L 286 126 M 46 200 L 166 200 M 166 52 L 166 126 L 166 200 M 286 52 L 286 126" stroke="#CBD5E1" stroke-width="2" fill="none"/>
+    <path d="M 46 52 C 106 52, 106 126, 166 126 C 226 126, 226 52, 286 52" stroke="#0284C7" stroke-width="2.2" fill="none"/>
+    <path d="M 166 126 C 226 126, 226 200, 286 200" stroke="#059669" stroke-width="2.2" fill="none"/>
+    <g font-family="DejaVu Sans Mono, monospace" font-weight="700" text-anchor="middle">
+      <rect x="12" y="28" width="68" height="48" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+      <text x="46" y="49" fill="#0369A1" font-size="12">01</text><text x="46" y="65" fill="#475569" font-size="9">PLAN</text>
+
+      <rect x="132" y="28" width="68" height="48" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+      <text x="166" y="49" fill="#047857" font-size="12">02</text><text x="166" y="65" fill="#475569" font-size="9">TOKEN</text>
+
+      <rect x="252" y="28" width="68" height="48" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+      <text x="286" y="49" fill="#6D28D9" font-size="12">03</text><text x="286" y="65" fill="#475569" font-size="9">AGENT</text>
+
+      <rect x="12" y="102" width="68" height="48" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+      <text x="46" y="123" fill="#1D4ED8" font-size="12">04</text><text x="46" y="139" fill="#475569" font-size="9">BUILD</text>
+
+      <rect x="132" y="102" width="68" height="48" rx="10" fill="#FFFFFF" stroke="#DB2777" stroke-width="1.6"/>
+      <text x="166" y="123" fill="#BE185D" font-size="12">05</text><text x="166" y="139" fill="#475569" font-size="9">DESIGN</text>
+
+      <rect x="252" y="102" width="68" height="48" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+      <text x="286" y="123" fill="#B45309" font-size="12">06</text><text x="286" y="139" fill="#475569" font-size="9">INFRA</text>
+
+      <rect x="12" y="176" width="68" height="48" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6"/>
+      <text x="46" y="197" fill="#B91C1C" font-size="12">07</text><text x="46" y="213" fill="#475569" font-size="9">SECURE</text>
+
+      <rect x="132" y="176" width="68" height="48" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6"/>
+      <text x="166" y="197" fill="#0F766E" font-size="12">08</text><text x="166" y="213" fill="#475569" font-size="9">WRITE</text>
+
+      <rect x="252" y="176" width="68" height="48" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+      <text x="286" y="197" fill="#047857" font-size="12">CI</text><text x="286" y="213" fill="#065F46" font-size="9">PASS</text>
+    </g>
+  </g>
+
+  <!-- Left editorial typography -->
+  <g transform="translate(72, 64)">
+    <rect x="0" y="0" width="234" height="28" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <circle cx="16" cy="14" r="4.5" fill="#059669"/>
+    <text x="30" y="18" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#334155">AGENT SKILLS · V2.0</text>
+
+    <text x="0" y="102" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="68" font-weight="700" fill="#0F172A">my-skills</text>
+    <text x="0" y="144" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#334155">Surgical Agent Skills · Zero Bloat · Evidence-Gated</text>
+    <text x="0" y="178" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#475569">$ bunx skills add phorde/my-skills</text>
+
+    <g transform="translate(0, 206)" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700">
+      <rect x="0" y="0" width="136" height="36" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.2"/>
+      <text x="68" y="23" text-anchor="middle" fill="#0369A1">48 Skills</text>
+
+      <rect x="150" y="0" width="144" height="36" rx="8" fill="#D1FAE5" stroke="#059669" stroke-width="1.2"/>
+      <text x="222" y="23" text-anchor="middle" fill="#047857">8 Domains</text>
+
+      <rect x="308" y="0" width="186" height="36" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+      <text x="401" y="23" text-anchor="middle" fill="#92400E">~1,337 tok/turn</text>
+
+      <rect x="508" y="0" width="164" height="36" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.2"/>
+      <text x="590" y="23" text-anchor="middle" fill="#5B21B6">&lt;=150L / Skill</text>
+    </g>
+  </g>
+</svg>

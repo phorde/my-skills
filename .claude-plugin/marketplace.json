@@ -1,0 +1,30 @@
+{
+  "name": "phorde-skills",
+  "owner": {
+    "name": "phorde",
+    "url": "https://github.com/phorde"
+  },
+  "metadata": {
+    "description": "48 surgical, token-diet Agent Skills organized across 8 engineering lifecycle domains.",
+    "version": "2.0.0"
+  },
+  "plugins": [
+    {
+      "name": "my-skills",
+      "source": "./",
+      "description": "48 surgical Agent Skills across planning, token economy, agent engineering, implementation, design, backend/infra, security/quality, and writing.",
+      "version": "2.0.0",
+      "license": "MIT",
+      "category": "engineering",
+      "keywords": [
+        "agent-skills",
+        "engineering",
+        "token-economy",
+        "security",
+        "design",
+        "observability",
+        "evals"
+      ]
+    }
+  ]
+}

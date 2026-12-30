@@ -1,47 +1,82 @@
 domains:
-  core-workflow:
-  - codemap
-  - context-economy
-  - decision-models
-  - deterministic-pipelines
-  - dual-review
-  - eng-invariants
-  - fleet-routing
-  - marvin-finish
-  - root-debug
+  01-planning:
   - spec-tdd
+  - goal-framing
+  - blast-radius
+  - issue-triage
+  - decision-records
+  - launch-pricing
+  02-token-economy:
+  - context-budget
+  - terse-output
+  - session-handoff
+  - repo-atlas
+  - model-tiering
+  - script-first-ops
+  03-agent-engineering:
+  - instruction-craft
+  - model-evals
+  - workflow-retro
+  - semantic-routing
   - worktrees
-  frontend-design:
+  - adversarial-review
+  04-implementation:
+  - minimal-change
+  - root-cause-debug
+  - safe-refactoring
+  - test-harness
+  05-design-ui:
+  - interface-craft
   - a11y-audit
-  - agent-browser
-  - interactive-content-engineering
   - perf-audit
-  - ui-craft
-  backend-infra:
+  - interactive-explainers
+  - agent-browser
+  06-backend-infra:
   - api-design
   - db-design
   - db-migrate
-  - mcp-builder
   - pg-tuning
-  - vps-deploy
-  security-verify:
-  - dep-audit
-  - pr-audit
+  - mcp-builder
+  - container-hardening
+  - ci-pipelines
+  - gitops-deploy
+  - service-telemetry
+  - release-lifecycle
+  07-security-quality:
   - security-audit
-  - verify-gate
-  brain-docs:
-  - brain-artifacts
-  - tech-write
-  - vault-bases
-  - vault-md
+  - pr-audit
+  - supply-chain-audit
+  - clinical-data-guard
+  - delivery-gate
+  08-writing-knowledge:
+  - technical-clarity
+  - natural-prose
+  - source-verification
+  - repo-storytelling
+  - obsidian-notes
+  - obsidian-bases
 merged:
-  deep-modules: eng-invariants
-  simplify: eng-invariants
+  deep-modules: minimal-change
+  simplify: minimal-change
   react-audit: perf-audit
-  step-back: root-debug
-  reflect: root-debug
+  step-back: root-cause-debug
+  reflect: workflow-retro
+  codemap: repo-atlas
+  context-economy: context-budget
+  decision-models: semantic-routing
+  dual-review: adversarial-review
+  eng-invariants: minimal-change
+  goal-coach: goal-framing
+  root-debug: root-cause-debug
+  ui-craft: interface-craft
+  interactive-content-engineering: interactive-explainers
+  dep-audit: supply-chain-audit
+  verify-gate: delivery-gate
+  tech-write: technical-clarity
+  vault-md: obsidian-notes
+  vault-bases: obsidian-bases
 upstream_mappings:
-  frontend-ui-ux: ui-craft
+  frontend-ui-ux: interface-craft
   spec-driven-tdd: spec-tdd
 harnesses:
   ~/.agents/skills: curated
@@ -49,43 +84,48 @@ harnesses:
   ~/.codex/skills: native-only
   ~/.config/opencode/skills: native-only
   ~/.gemini/config/skills: curated
-  ~/.gemini/antigravity-cli/skills: native-only
 opencode_profiles:
   explorer:
   - api-design
-  - codemap
-  - eng-invariants
-  - root-debug
+  - blast-radius
+  - minimal-change
+  - repo-atlas
+  - root-cause-debug
   - security-audit
-  - verify-gate
+  - source-verification
   implementer:
   - a11y-audit
   - api-design
+  - blast-radius
+  - container-hardening
   - db-design
   - db-migrate
-  - eng-invariants
+  - delivery-gate
+  - interface-craft
   - mcp-builder
+  - minimal-change
   - perf-audit
   - pg-tuning
-  - root-debug
+  - root-cause-debug
+  - safe-refactoring
   - spec-tdd
-  - ui-craft
-  - verify-gate
+  - test-harness
   reviewer:
   - a11y-audit
-  - dep-audit
-  - dual-review
-  - eng-invariants
-  - marvin-finish
+  - adversarial-review
+  - ci-pipelines
+  - clinical-data-guard
+  - delivery-gate
+  - minimal-change
   - perf-audit
   - pr-audit
   - security-audit
-  - verify-gate
+  - supply-chain-audit
   designer:
   - a11y-audit
   - agent-browser
-  - interactive-content-engineering
+  - interactive-explainers
+  - interface-craft
+  - natural-prose
   - perf-audit
-  - ui-craft
-codex_local_plugins:
-- visualize@openai-bundled
+  - repo-storytelling

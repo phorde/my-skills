@@ -1,6 +1,5 @@
 import importlib.util
 import pathlib
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -22,35 +21,10 @@ eng_gate = load_module("engineering_db_gate", "engineering-db-gate.py")
 
 
 class ValidateSkillsTests(unittest.TestCase):
-    def test_brain_catalog_tracks_source_changes_only(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = pathlib.Path(tmp)
-
-            def commit(path: str, text: str) -> None:
-                (root / path).write_text(text, encoding="utf-8")
-                subprocess.run(["git", "add", path], cwd=root, check=True)
-                subprocess.run([
-                    "git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
-                    "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null",
-                    "commit", "-qm", path,
-                ], cwd=root, check=True)
-
-            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
-            catalog = {"domains": {}, "opencode_profiles": {}}
-            commit("catalog.yaml", "domains: {}\n")
-            baseline = validate_skills.brain_catalog(root, catalog)
-            commit("README.md", "Tooling update\n")
-            self.assertEqual(validate_skills.brain_catalog(root, catalog), baseline)
-            commit("catalog.yaml", "domains: {}\n# Revision\n")
-            self.assertNotEqual(validate_skills.brain_catalog(root, catalog), baseline)
-
-            with tempfile.TemporaryDirectory() as clone:
-                subprocess.run(["git", "clone", "-q", "--depth=1", root.as_uri(), clone], check=True)
-                with self.assertRaisesRegex(ValueError, "requires complete Git history"):
-                    validate_skills.brain_catalog(pathlib.Path(clone), catalog)
-
     def test_repo_passes_strict_validation_without_host_env(self) -> None:
-        rc = validate_skills.main(["--skip-harnesses"])
+        rc = validate_skills.main(
+            ["--expect-count", "48", "--skip-harnesses", "--budget", "--check-private-leaks"]
+        )
         self.assertEqual(rc, 0)
 
     def test_broken_yaml_and_duplicate_keys_rejected(self) -> None:
@@ -62,15 +36,50 @@ class ValidateSkillsTests(unittest.TestCase):
                 "---\nname: bad-skill\ndescription: fails: here\n---\n# Bad\n",
                 encoding="utf-8",
             )
-            errs, _ = validate_skills.validate_skill_dir(sdir, root, 220, 10240)
+            errs, _ = validate_skills.validate_skill_dir(sdir, root, 150, 10240)
             self.assertTrue(any("YAML parse error" in e for e in errs))
 
             (sdir / "SKILL.md").write_text(
-                "---\nname: bad-skill\nname: dup\ndescription: ok\nlicense: MIT\nmetadata:\n  author: a\n  version: 1.0.0\n  upstream: local\n  last_synced: '2026-11-29'\n  local_changes: x\n---\n# Bad\n",
+                "---\nname: bad-skill\nname: dup\ndescription: ok\nlicense: MIT\n"
+                "metadata:\n  author: a\n  version: 1.0.0\n  upstream: local\n"
+                "  last_synced: '2026-12-30'\n  local_changes: x\n---\n# Bad\n",
                 encoding="utf-8",
             )
-            errs2, _ = validate_skills.validate_skill_dir(sdir, root, 220, 10240)
+            errs2, _ = validate_skills.validate_skill_dir(sdir, root, 150, 10240)
             self.assertTrue(any("duplicate key" in e for e in errs2))
+
+    def test_description_budget_enforced(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            sdir = root / "verbose-skill"
+            sdir.mkdir()
+            long_desc = "word " * 40
+            (sdir / "SKILL.md").write_text(
+                f"---\nname: verbose-skill\ndescription: {long_desc}\nlicense: MIT\n"
+                "metadata:\n  author: a\n  version: 1.0.0\n  upstream: local\n"
+                "  last_synced: '2026-12-30'\n  local_changes: x\n---\n# Verbose\n",
+                encoding="utf-8",
+            )
+            errs, _ = validate_skills.validate_skill_dir(sdir, root, 150, 10240, max_desc_bytes=160)
+            self.assertTrue(any("description" in e and "budget <= 160" in e for e in errs))
+
+    def test_private_leak_guard_catches_hardcoded_home_path(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            sdir = root / "skills" / "01-planning" / "demo"
+            sdir.mkdir(parents=True)
+            (sdir / "SKILL.md").write_text("Read /home/alice/secret.txt\n", encoding="utf-8")
+            errs = validate_skills.check_private_leaks(root)
+            self.assertTrue(any("/home/alice/" in e for e in errs))
+
+    def test_private_leak_guard_supports_custom_deny_pattern(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            sdir = root / "skills" / "01-planning" / "demo"
+            sdir.mkdir(parents=True)
+            (sdir / "SKILL.md").write_text("Internal host acme-prod.internal\n", encoding="utf-8")
+            errs = validate_skills.check_private_leaks(root, deny_patterns=[r"acme-prod\.internal"])
+            self.assertTrue(any("acme-prod.internal" in e for e in errs))
 
     def test_harness_rejects_swapped_symlink_target(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -87,7 +96,6 @@ class ValidateSkillsTests(unittest.TestCase):
             )
             self.assertTrue(any("invalid or dangling symlink alpha" in e for e in errs))
 
-
     def test_reports_unknown_skill_even_without_a_symlink(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
@@ -101,7 +109,8 @@ class EngineeringDbGateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             (root / "app.py").write_text(
-                'def q(uid):\n    return f"SELECT * FROM users WHERE id = {uid}"\n\ntry:\n    pass\nexcept Exception:\n    pass\n',
+                'def q(uid):\n    return f"SELECT * FROM users WHERE id = {uid}"\n\n'
+                "try:\n    pass\nexcept Exception:\n    pass\n",
                 encoding="utf-8",
             )
             (root / "safe.ts").write_text(

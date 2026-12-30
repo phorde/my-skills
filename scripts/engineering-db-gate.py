@@ -43,7 +43,7 @@ CODE_EXTS = {".py", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"}
 SQL_EXTS = {".sql"}
 PRISMA_EXTS = {".prisma"}
 
-SQL_KEYWORDS = r"(?:SELECT|INSERT\s+INTO|UPDATE|DELETE\s+FROM|WITH)\b"
+SQL_KEYWORDS = r"(?:SELECT\s+[^\"'`\n]+\s+FROM|INSERT\s+INTO\s+[A-Za-z_][A-Za-z0-9_.\"]*|UPDATE\s+[A-Za-z_][A-Za-z0-9_.\"]*\s+SET|DELETE\s+FROM\s+[A-Za-z_][A-Za-z0-9_.\"]*)\b"
 
 UNPARAM_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     (

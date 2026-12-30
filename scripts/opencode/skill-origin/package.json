@@ -1,8 +1,6 @@
 {
-  "name": "marvin-skill-origin",
+  "name": "catalog-skill-origin",
   "version": "1.0.0",
   "type": "module",
-  "exports": {
-    ".": "./index.js"
-  }
+  "main": "./index.js"
 }

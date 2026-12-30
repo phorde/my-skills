@@ -17,7 +17,7 @@ permissions:
 jobs:
   validate:
     name: Validate Skills and Gates
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -31,8 +31,8 @@ jobs:
       - name: Install PyYAML
         run: python -m pip install --no-cache-dir pyyaml
 
-      - name: Validate skills catalog
-        run: python -B scripts/validate-skills.py --expect-count 30 --skip-harnesses
+      - name: Validate skills catalog, budget, and leak guard
+        run: python -B scripts/validate-skills.py --expect-count 48 --skip-harnesses --budget --check-private-leaks
 
       - name: Run gate unit tests
         run: python -B -m unittest discover -s scripts -p 'test_*.py'

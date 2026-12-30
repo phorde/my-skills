@@ -4,6 +4,9 @@
 *.key
 *.pem
 *token*
+!assets/icons/02-token-economy.svg
+!skills/02-token-economy/
+!skills/02-token-economy/**
 *secret*
 id_*
 
